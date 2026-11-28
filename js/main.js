@@ -145,3 +145,6 @@ if (minibar) {
   }, { rootMargin: "-80px 0px 0px 0px" }).observe(document.querySelector(".hero-wrap"));
 }
 
+
+// Example pages: scale each live preview to fit its card
+(function(){const shots=document.querySelectorAll('.work-shot');if(!shots.length)return;const fit=()=>shots.forEach(s=>s.style.setProperty('--work-scale',s.clientWidth/1280));fit();addEventListener('resize',fit)})();

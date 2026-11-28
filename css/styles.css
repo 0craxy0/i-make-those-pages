@@ -536,3 +536,17 @@ details[open]>summary{margin-bottom:10px}
 .brief{background:rgb(22 22 22 / .985)}
 .brief i{border-radius:4px}
 
+
+/* Example pages */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.work-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--card-r);background:var(--paper);color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .2s}
+.work-card:hover,.work-card:focus-visible{border-color:var(--gold)}
+.work-shot{position:relative;aspect-ratio:16/11;overflow:hidden;border-bottom:1px solid var(--line);background:var(--field)}
+.work-shot iframe{position:absolute;top:0;left:0;width:1280px;height:880px;border:0;transform-origin:0 0;transform:scale(var(--work-scale,.3));pointer-events:none}
+.work-meta{display:flex;flex-direction:column;gap:8px;padding:22px;flex:1}
+.work-meta h3{font:700 1.35rem var(--display);letter-spacing:-.02em}
+.work-meta p{color:var(--muted);font-size:.95rem}
+.work-tag{align-self:flex-start;font-size:.78rem;color:var(--gold);border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.work-price{margin-top:auto;padding-top:10px;font-weight:600}
+.work-note{color:var(--muted);font-size:.9rem;margin-top:20px}
+@media(max-width:900px){.work-grid{grid-template-columns:1fr}}
