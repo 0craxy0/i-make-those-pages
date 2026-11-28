@@ -3,150 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fade Street Barbers, Watford High Street</title>
-<meta name="description" content="Fades, cuts and beard trims on Watford High Street. Book a chair online.">
+<title>Fade Street Barbers: High Street, Watford</title>
+<meta name="description" content="Fades, scissor cuts and beard work on Watford High Street. Walk in or book a chair online. New shop opens 12 December.">
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--black:#0A0A0A;--white:#F5F5F0;--grey:#8A8A85;--line:#262626;--hi:#FFE14D}
+:root{--tile:#2F5D50;--tile-d:#244A40;--felt:#1A1A1A;--chrome:#C8CCCF;--pole:#B3261E;--white:#F7F7F4;--ink:#16221E;--soft:#55625D;--rule:#D9DCD6}
 *{box-sizing:border-box;margin:0}
-body{background:var(--black);color:var(--white);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.cond{font-family:Impact,"Haettenschweiler","Arial Narrow Bold","Franklin Gothic Bold",sans-serif;text-transform:uppercase;letter-spacing:.01em;font-weight:400}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
-.logo{font-size:26px;line-height:1}
-.logo span{color:var(--hi)}
-nav ul{display:flex;gap:28px;list-style:none;padding:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-nav a{color:var(--white);text-decoration:none} nav a:hover{color:var(--hi)}
-.btn{display:inline-block;background:var(--hi);color:var(--black);padding:14px 26px;font:700 14px/1 inherit;font-family:inherit;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
-.btn:hover{background:var(--white)}
-.hero{padding:64px 0 0;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(84px,17vw,230px);line-height:.84;letter-spacing:-.01em}
-.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--white)}
-.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;padding:36px 0 56px}
-.hero-row p{max-width:40ch;font-size:19px;color:#CFCFC9}
-.opening{background:var(--hi);color:var(--black);overflow:hidden;white-space:nowrap;padding:14px 0}
-.opening div{display:inline-block;animation:slide 22s linear infinite;font-size:26px}
-@keyframes slide{to{transform:translateX(-50%)}}
-section{padding:96px 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(52px,8vw,104px);line-height:.9;margin-bottom:44px}
-h2 span{color:var(--hi)}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
-.item{display:flex;align-items:baseline;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
-.item b{font-size:20px} .item small{display:block;color:var(--grey);font-size:14px;font-weight:400}
-.item .dots{flex:1;border-bottom:2px dotted #3A3A3A;transform:translateY(-5px)}
-.item .p{font-size:30px}
-.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.barber{border:1px solid var(--line)}
-.face{aspect-ratio:4/5;background:#151515;display:grid;place-items:center;font-size:120px;color:#222;position:relative;overflow:hidden}
-.face::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 18px,#121212 18px 36px)}
-.face span{position:relative}
-.barber div:last-child{padding:20px}
-.barber h3{font-size:34px;line-height:1}
-.barber p{color:var(--grey);font-size:14px;margin-top:6px}
-.book{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
-.book form{display:grid;gap:16px}
-label{display:grid;gap:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
-.book>*,.row>*,.menu>*{min-width:0}
-input:not([type=radio]),select{width:100%;min-width:0;background:#121212;border:1px solid #333;color:var(--white);padding:14px;font:16px inherit;font-family:inherit;border-radius:0}
-input:focus,select:focus{outline:2px solid var(--hi);outline-offset:-1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+body{background:var(--white);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pole);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,.mark{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;letter-spacing:-.015em}
+.btn{display:inline-block;background:var(--pole);color:#fff;font:600 16px Archivo,sans-serif;padding:14px 24px;border-radius:3px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#951D17}
+
+/* Hero on tiles */
+.top{color:var(--white);background-color:var(--tile);background-image:linear-gradient(var(--tile-d) 2px,transparent 2px),linear-gradient(90deg,var(--tile-d) 2px,transparent 2px);background-size:96px 48px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.mark{font-size:24px;text-decoration:none}
+header nav{display:flex;gap:26px;align-items:center;font-weight:500}
+header nav a:not(.btn){text-decoration:none;opacity:.85}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:40px 0 96px}
+.hero-text{background:var(--tile);padding:8px 0}
+h1{font-size:clamp(46px,6.2vw,84px);line-height:.95}
+.lede{font-size:20px;margin:22px 0 30px;max-width:32ch;opacity:.92}
+.open{display:inline-block;margin-top:22px;font-weight:600;border-top:3px solid var(--white);padding-top:10px}
+
+/* The letter board */
+.board{background:var(--chrome);padding:14px;border-radius:4px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.felt{background-color:var(--felt);background-image:repeating-linear-gradient(180deg,#232323 0 2px,#141414 2px 9px);padding:28px 26px 30px;color:#F4F4F0;font:600 clamp(15px,1.7vw,20px)/1 Archivo,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.felt .t{text-align:center;margin-bottom:22px;line-height:1.6}
+.felt .row{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.felt .row .name{white-space:nowrap}
+.felt .row .gap{flex:1;border-bottom:2px dotted rgba(244,244,240,.35);transform:translateY(-4px)}
+.felt .row .p{white-space:nowrap}
+.felt .note{margin-top:20px;text-align:center;font-size:.8em;opacity:.85}
+.felt span.l{display:inline-block}
+
+/* Photo */
+.photo{margin:0;position:relative}
+.photo img{display:block;width:100%;height:min(62vw,620px);object-fit:cover}
+.photo figcaption{position:absolute;left:24px;bottom:20px;background:var(--white);color:var(--ink);padding:8px 14px;font-size:15px;font-weight:500;border-radius:2px}
+
+section{padding:96px 0}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1}
+.crew .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.crew img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.people{margin-top:32px;border-top:3px solid var(--ink)}
+.people div{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.people b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:22px}
+.people p{color:var(--soft)}
+
+/* Booking */
+.book{background:var(--tile);color:var(--white)}
+.book .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+.book .intro{opacity:.9;margin-top:16px;max-width:30ch}
+form{display:grid;gap:18px;background:var(--white);color:var(--ink);padding:28px;border-radius:4px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{width:100%;min-width:0;font:16px Archivo,sans-serif;padding:12px;border:2px solid var(--rule);border-radius:3px;background:#fff;color:var(--ink)}
+input:focus,select:focus{border-color:var(--tile);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:600;font-size:15px;margin-bottom:6px}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots label,.slots .taken{display:block;position:relative;text-align:center;font-weight:500;border:2px solid var(--rule);border-radius:3px;padding:10px 0;cursor:pointer}
 .slots input{position:absolute;opacity:0;width:1px;height:1px}
-.slots label{position:relative}
-.slots label{color:var(--white);letter-spacing:.04em;text-align:center;border:1px solid #333;padding:12px 0;cursor:pointer;font-size:14px}
-.slots input:checked+span{color:var(--black)}
-.slots label:has(input:checked){background:var(--hi);border-color:var(--hi);color:var(--black)}
-.slots label.gone{color:#444;text-decoration:line-through;cursor:not-allowed}
-.done{border:2px solid var(--hi);padding:28px;font-size:18px}
-.hours{list-style:none;padding:0;margin-top:8px}
-.hours li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
-.hours li span:last-child{color:var(--grey)}
-.addr{font-size:40px;line-height:1;margin-top:40px}
-footer{padding:36px 0;font-size:13px;color:var(--grey);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-@media(max-width:860px){.menu,.book{grid-template-columns:1fr}.crew{grid-template-columns:1fr}nav ul{display:none}.slots{grid-template-columns:repeat(3,1fr)}}
-@media(prefers-reduced-motion:reduce){.opening div{animation:none}}
+.slots label:has(input:checked){background:var(--tile);border-color:var(--tile);color:#fff}
+.slots label:has(input:focus-visible){outline:3px solid var(--pole);outline-offset:2px}
+.slots .taken{color:#A6ABA5;text-decoration:line-through;cursor:default;background:#F0F1EE}
+.done{background:var(--white);color:var(--ink);padding:28px;border-radius:4px;font-size:19px}
+
+.hours .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.hours address{font-style:normal;font-size:22px;margin-top:18px;line-height:1.4}
+.times div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--rule)}
+.times div span:last-child{color:var(--soft)}
+footer{border-top:1px solid var(--rule);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px}
+
+@media(max-width:900px){.hero,.crew .wrap,.book .wrap,.hours .wrap{grid-template-columns:1fr}.hero{gap:40px;padding-top:12px}header nav a:not(.btn){display:none}.slots{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.people div{grid-template-columns:1fr;gap:2px}}
+@media(max-width:420px){.felt{padding:22px 16px;letter-spacing:.04em}.felt .row{gap:6px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav><span class="logo cond">Fade<span>/</span>Street</span>
-    <ul><li><a href="#menu">Prices</a></li><li><a href="#crew">Barbers</a></li><li><a href="#hours">Hours</a></li></ul>
-    <a class="btn" href="#book">Book</a>
-  </nav>
-  <header class="hero">
-    <h1 class="cond">Sharp<br><span class="out">Every</span><br>Time.</h1>
-    <div class="hero-row">
-      <p>Fades, cuts and beard work on Watford High Street. Walk in or book a chair, you're out in 40 minutes.</p>
-      <a class="btn" href="#book">Book a chair</a>
+<div class="top"><div class="wrap">
+  <header><a class="mark" href="#">Fade Street</a><nav><a href="#crew">Barbers</a><a href="#hours">Hours</a><a class="btn" href="#book">Book a chair</a></nav></header>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Fresh cut, no waiting about.</h1>
+      <p class="lede">Fades, scissor cuts and beard work on Watford High Street. Book a time, or walk in and grab whoever's free.</p>
+      <a class="btn" href="#book">Book a chair</a><br>
+      <span class="open">Our second shop opens 12 December</span>
     </div>
-  </header>
-</div>
-<div class="opening cond" aria-label="Second shop opens 12 December"><div>New shop opens 12 December &nbsp;/&nbsp; High Street, Watford &nbsp;/&nbsp; Book now &nbsp;/&nbsp; New shop opens 12 December &nbsp;/&nbsp; High Street, Watford &nbsp;/&nbsp; Book now &nbsp;/&nbsp;&nbsp;</div></div>
-
-<section id="menu"><div class="wrap">
-  <h2 class="cond">The <span>menu</span></h2>
-  <div class="menu">
-    <div class="item"><div><b>Skin fade</b><small>Clippers to zero, scissors on top</small></div><span class="dots"></span><span class="p cond">£22</span></div>
-    <div class="item"><div><b>Scissor cut</b><small>All scissors, any length</small></div><span class="dots"></span><span class="p cond">£24</span></div>
-    <div class="item"><div><b>Clipper cut</b><small>One or two grades all over</small></div><span class="dots"></span><span class="p cond">£15</span></div>
-    <div class="item"><div><b>Beard trim and line-up</b><small>Shaped, lined, hot towel</small></div><span class="dots"></span><span class="p cond">£12</span></div>
-    <div class="item"><div><b>Fade and beard</b><small>The full job</small></div><span class="dots"></span><span class="p cond">£30</span></div>
-    <div class="item"><div><b>Kids' cut</b><small>Under 12s</small></div><span class="dots"></span><span class="p cond">£14</span></div>
+    <div class="board" role="img" aria-label="Price list: skin fade £22, scissor cut £24, clipper cut £15, beard and line-up £12, fade and beard £30, kids under 12 £14. Card or cash.">
+      <div class="felt" id="felt" aria-hidden="true">
+        <p class="t">Fade Street<br>Price list</p>
+        <div class="row"><span class="name">Skin fade</span><span class="gap"></span><span class="p">£22</span></div>
+        <div class="row"><span class="name">Scissor cut</span><span class="gap"></span><span class="p">£24</span></div>
+        <div class="row"><span class="name">Clipper cut</span><span class="gap"></span><span class="p">£15</span></div>
+        <div class="row"><span class="name">Beard and line-up</span><span class="gap"></span><span class="p">£12</span></div>
+        <div class="row"><span class="name">Fade and beard</span><span class="gap"></span><span class="p">£30</span></div>
+        <div class="row"><span class="name">Kids under 12</span><span class="gap"></span><span class="p">£14</span></div>
+        <p class="note">Card or cash</p>
+      </div>
+    </div>
   </div>
-</div></section>
+</div></div>
 
-<section id="crew"><div class="wrap">
-  <h2 class="cond">The <span>crew</span></h2>
-  <div class="crew">
-    <div class="barber"><div class="face cond"><span>D</span></div><div><h3 class="cond">Dev</h3><p>Owner. Fades and anything tricky.</p></div></div>
-    <div class="barber"><div class="face cond"><span>K</span></div><div><h3 class="cond">Kwame</h3><p>Scissor work and textured hair.</p></div></div>
-    <div class="barber"><div class="face cond"><span>L</span></div><div><h3 class="cond">Leo</h3><p>Beards, line-ups, hot towel shaves.</p></div></div>
-  </div>
-</div></section>
+<figure class="photo"><img src="interior.jpg" alt="Inside the shop: two leather barber chairs, green tiled walls and a chequered floor" width="1376" height="768"><figcaption>The new shop on the High Street</figcaption></figure>
 
-<section id="book"><div class="wrap book">
+<section class="crew" id="crew"><div class="wrap">
   <div>
-    <h2 class="cond">Book a <span>chair</span></h2>
-    <p style="color:#CFCFC9;font-size:18px;max-width:36ch">Pick a service, a barber and a time. Pay in the shop. Running late? Call us and we'll move you.</p>
+    <h2>Three barbers. Ask for one, or take who's free.</h2>
+    <div class="people">
+      <div><b>Dev</b><p>Owns the place. Skin fades and anything you've seen on Instagram.</p></div>
+      <div><b>Kwame</b><p>Scissor work, curls and textured hair. In Tuesday to Saturday.</p></div>
+      <div><b>Leo</b><p>Beards, line-ups and hot towel shaves. In Thursday to Sunday.</p></div>
+    </div>
   </div>
+  <img src="tools.jpg" alt="Clippers, a straight razor, a comb and a towel on a green tiled counter" loading="lazy" width="1376" height="768">
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div><h2>Book a chair</h2><p class="intro">Pick a cut, a barber and a time. You pay in the shop. Running late? Ring us and we'll move you.</p></div>
   <form id="bookForm">
-    <label>Service<select required><option>Skin fade, £22</option><option>Scissor cut, £24</option><option>Clipper cut, £15</option><option>Beard trim and line-up, £12</option><option>Fade and beard, £30</option><option>Kids' cut, £14</option></select></label>
-    <div class="row">
-      <label>Barber<select><option>Anyone free</option><option>Dev</option><option>Kwame</option><option>Leo</option></select></label>
+    <label>Cut<select required><option>Skin fade, £22</option><option>Scissor cut, £24</option><option>Clipper cut, £15</option><option>Beard and line-up, £12</option><option>Fade and beard, £30</option><option>Kids under 12, £14</option></select></label>
+    <div class="two">
+      <label>Barber<select><option>Whoever's free</option><option>Dev</option><option>Kwame</option><option>Leo</option></select></label>
       <label>Day<input type="date" required></label>
     </div>
-    <fieldset style="border:0;padding:0"><label style="margin-bottom:6px">Time</label>
+    <fieldset><legend>Time</legend>
       <div class="slots">
-        <label><input type="radio" name="t" required>10:00</label><label class="gone">10:40</label><label><input type="radio" name="t">11:20</label><label><input type="radio" name="t">12:00</label>
-        <label class="gone">13:20</label><label><input type="radio" name="t">14:00</label><label><input type="radio" name="t">14:40</label><label class="gone">15:20</label>
+        <label><input type="radio" name="t" value="10:00" required>10:00</label><span class="taken">10:40<span class="sr"> taken</span></span><label><input type="radio" name="t" value="11:20">11:20</label><label><input type="radio" name="t" value="12:00">12:00</label>
+        <span class="taken">13:20<span class="sr"> taken</span></span><label><input type="radio" name="t" value="14:00">14:00</label><label><input type="radio" name="t" value="14:40">14:40</label><span class="taken">15:20<span class="sr"> taken</span></span>
       </div>
     </fieldset>
-    <div class="row">
+    <div class="two">
       <label>Name<input required autocomplete="name"></label>
-      <label>Phone<input type="tel" required autocomplete="tel"></label>
+      <label>Mobile<input type="tel" required autocomplete="tel"></label>
     </div>
-    <button class="btn" style="justify-self:start">Book it</button>
+    <button class="btn" type="submit" style="justify-self:start">Book my chair</button>
   </form>
 </div></section>
 
-<section id="hours"><div class="wrap book">
-  <div>
-    <h2 class="cond">Opening <span>hours</span></h2>
-    <p class="addr cond">High Street<br>Watford</p>
+<section class="hours" id="hours"><div class="wrap">
+  <div><h2>Opening hours</h2><address>41 High Street<br>Watford</address></div>
+  <div class="times">
+    <div><span>Monday</span><span>Closed</span></div>
+    <div><span>Tuesday to Friday</span><span>10:00 to 19:00</span></div>
+    <div><span>Saturday</span><span>9:00 to 18:00</span></div>
+    <div><span>Sunday</span><span>10:00 to 15:00</span></div>
   </div>
-  <ul class="hours">
-    <li><span>Monday</span><span>Closed</span></li>
-    <li><span>Tuesday to Friday</span><span>10:00 to 19:00</span></li>
-    <li><span>Saturday</span><span>9:00 to 18:00</span></li>
-    <li><span>Sunday</span><span>10:00 to 15:00</span></li>
-  </ul>
 </div></section>
 
-<div class="wrap"><footer><span>Fade Street Barbers</span><span>Concept page by I Make Those Pages. Fade Street Barbers is not a real business.</span></footer></div>
+<footer><div class="wrap"><span>Fade Street Barbers</span><span>Concept page by I Make Those Pages. Fade Street Barbers is not a real business, and the photos are AI generated.</span></div></footer>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
 <script>
+// Plastic letters never sit perfectly straight on a felt board
+(function(){let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280-.5;
+document.querySelectorAll('#felt .t,#felt .name,#felt .p,#felt .note').forEach(el=>{
+  const parts=el.innerHTML.split(/(<br>)/);el.innerHTML=parts.map(p=>p==='<br>'?p:[...p].map(c=>c===' '?' ':`<span class="l" style="transform:translateY(${(rnd()*2.4).toFixed(1)}px) rotate(${(rnd()*4).toFixed(1)}deg)">${c}</span>`).join('')).join('');
+});})();
 const f=document.getElementById('bookForm');
 f.querySelector('input[type=date]').min=new Date().toISOString().slice(0,10);
-f.addEventListener('submit',e=>{e.preventDefault();const t=f.querySelector('input[name=t]:checked').parentElement.textContent;const d=document.createElement('div');d.className='done';d.textContent=`Booked for ${t}. See you then. We'll text you a reminder the day before.`;f.replaceWith(d)});
+f.addEventListener('submit',e=>{e.preventDefault();const t=f.querySelector('input[name=t]:checked').value;const d=document.createElement('p');d.className='done';d.textContent=`Booked for ${t}. We'll text you a reminder the day before.`;f.replaceWith(d)});
 </script>
 </body>
 </html>
