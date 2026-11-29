@@ -74,8 +74,8 @@ All of it is off under `prefers-reduced-motion`.
 - **HoloMosaic contact background** (`js/holo-mosaic.js`): React Bits' HoloMosaic, ported to plain JS. Toned down from its defaults: `pearl` spectrum, low saturation, little glitter, lavender metal, edges faded. Tiles tilt toward the cursor; clicking empty space sends a flip wave. Text sits on solid panels on top of it.
 - **Magnetic buttons**: the hero CTA follows the cursor slightly (fine pointers only).
 - **Parallax**: hero text and demo at different speeds (desktop only). Section headings drift at most 40px, so they can't touch the content below.
-- **How it works**: not pinned to scroll any more, so the page never stalls on it. The preview autoplays brief, draft, live while the section is on screen; clicking a step jumps to it and stops the autoplay.
-- **Section jumps** (`js/motion.js`): in-page links glide with a vertical-only motion blur. Link jumps only; manual scrolling is untouched and any wheel, touch or key cancels the glide.
+- **Scrollytelling** ("How it works"): one pinned scene, the preview goes from brief to draft to live.
+- **Section jumps** (`js/motion.js`): in-page links glide with a vertical-only motion blur and skip the pinned "How it works" span, so a link jump never stalls on it. Scrolling yourself still plays the scrollytelling. Any wheel, touch or key cancels the glide.
 - **Scroll-driven reveals** and the demo skeleton.
 - **Scroll Velocity band**: copy in it only repeats facts already on the page. Sentence case, `/` separators in violet mono.
 - **Click Spark** is the one exception to "no sparkles": it only fires on a click, never sits on screen.

@@ -582,13 +582,6 @@ details[open]>summary{margin-bottom:10px}
 
 @media (prefers-reduced-motion:reduce){.sv-scroller{will-change:auto}}
 
-/* "How it works" is no longer pinned: it scrolls like any other section and the steps autoplay */
-.story-scroll{height:auto}
-.story-sticky{position:relative;top:auto;height:auto;padding:112px 0}
-.stage-progress i{transition:transform .6s var(--rb-spring,ease)}
-@media (max-width:900px){.story-sticky{padding:80px 0}}
-@media (prefers-reduced-motion:reduce){.stage-progress i{transition:none}}
-
 /* Markdown editor on "Tell me about it" */
 .md-field{display:grid;gap:6px;font-size:.9rem;font-weight:500}
 .md-head{display:flex;align-items:end;justify-content:space-between;gap:12px}

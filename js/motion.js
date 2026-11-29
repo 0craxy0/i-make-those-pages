@@ -28,8 +28,7 @@
   const sub = document.querySelector(".hero .sub");
   const depth = [...document.querySelectorAll("[data-depth]")].map(el => ({ el, k: +el.dataset.depth, y: 0 }));
 
-  // "How it works": no longer pinned to scroll. Steps play on their own while it's on screen,
-  // and clicking a step jumps to it (and stops the autoplay).
+  // Scrollytelling: one pinned scene, scroll position picks the step
   const scene = document.querySelector(".story-scroll");
   const stage = document.getElementById("stage");
   const storyNav = document.getElementById("storyNav");
@@ -40,30 +39,12 @@
     "You get a live preview link. Point at what you want changed and I change it. Happy with it? Pay the other half.",
     "I hand over the finished page and the code. Put it on your own domain. It's yours."
   ];
-  let current = -1, autoplay = !still, timer = 0;
-  let sidebar = null;
-  const setStep = i => {
-    if (!stage || i === current) return;
-    current = i;
-    stage.dataset.stage = String(i + 1);
-    scene.style.setProperty("--p", ((i + 1) / beats.length).toFixed(4));
-    if (sidebar) sidebar.setActive(i);
-    if (storyDesc) storyDesc.textContent = STEP_TEXT[i];
+  const jumpTo = i => {
+    const span = scene.offsetHeight - innerHeight;
+    scrollTo({ top: scene.offsetTop + span * ((i + 0.5) / beats.length), behavior: still ? "auto" : "smooth" });
   };
-  const STEP_MS = 4200;
-  const play = () => {
-    clearTimeout(timer);
-    if (!autoplay) return;
-    timer = setTimeout(() => { setStep((current + 1) % beats.length); play(); }, STEP_MS);
-  };
-  sidebar = storyNav && window.RB ? window.RB.lineSidebar(storyNav, {
-    defaultActive: 0, proximityRadius: 90,
-    onItemClick: i => { autoplay = false; clearTimeout(timer); setStep(i); }
-  }) : null;
-  if (scene) {
-    setStep(0);
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) play(); else clearTimeout(timer); }, { threshold: 0.4 }).observe(scene);
-  }
+  const sidebar = storyNav && window.RB ? window.RB.lineSidebar(storyNav, { defaultActive: 0, proximityRadius: 90, onItemClick: jumpTo }) : null;
+  let current = 0;
 
   let sy = scrollY;           // smoothed scroll
   let running = false;
@@ -90,6 +71,20 @@
       d.el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)`;
     }
 
+    // Story progress
+    if (scene) {
+      const top = scene.offsetTop, span = scene.offsetHeight - vh;
+      const p = clamp((sy - top) / span);
+      scene.style.setProperty("--p", p.toFixed(4));
+      const idx = Math.min(beats.length - 1, Math.floor(p * beats.length * 0.999));
+      if (idx !== current) {
+        current = idx;
+        stage.dataset.stage = String(idx + 1);
+        if (sidebar) sidebar.setActive(idx);
+        if (storyDesc) storyDesc.textContent = STEP_TEXT[idx];
+      }
+    }
+
     if (Math.abs(target - sy) > 0.3) requestAnimationFrame(frame); else running = false;
   }
   const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
@@ -99,10 +94,12 @@
 
 })();
 
-// Section jumps: clicking a "#section" link glides there with a vertical motion blur.
-// Only for link jumps. Manual scrolling is never touched, and any wheel/touch/key cancels the glide.
+// Section jumps: clicking a "#section" link glides there with a vertical motion blur,
+// and skips straight past the pinned "How it works" scene instead of stalling on it.
+// Only for link jumps; scrolling yourself still plays the scrollytelling as normal. Manual scrolling is never touched, and any wheel/touch/key cancels the glide.
 (() => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scene = document.querySelector(".story-scroll");
   const layers = [...document.querySelectorAll(".hero-wrap, main, .contact-wrap, .foot-wrap")];
   const MAX_BLUR = 10;
 
@@ -124,6 +121,17 @@
     if (!blurOn) { layers.forEach(l => { l.style.filter = "url(#jump-blur)"; }); blurOn = true; }
   };
 
+  // The pinned span of the story scene: the stretch of scroll where the screen doesn't move
+  const pinned = () => {
+    if (!scene) return null;
+    const start = scene.getBoundingClientRect().top + scrollY;
+    const span = scene.offsetHeight - innerHeight;
+    return span > 0 ? { start, span } : null;
+  };
+  // "Virtual" scroll positions leave the pinned span out, so the glide jumps over it
+  const toVirtual = (y, p) => (!p || y <= p.start ? y : y >= p.start + p.span ? y - p.span : p.start);
+  const toReal = (v, p) => (!p || v <= p.start ? v : v + p.span);
+
   const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let raf = 0;
   const cancel = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } setBlur(0); };
@@ -131,7 +139,8 @@
 
   const glide = (targetY, onDone) => {
     cancel();
-    const from = scrollY, to = targetY;
+    const p = pinned();
+    const from = toVirtual(scrollY, p), to = toVirtual(targetY, p);
     const dist = Math.abs(to - from);
     if (still || dist < 2) { scrollTo({ top: targetY, behavior: "instant" }); onDone(); return; }
     const duration = Math.min(1100, Math.max(450, 380 + dist * 0.18));
@@ -140,7 +149,7 @@
     const step = now => {
       const t = Math.min(1, (now - start) / duration);
       const v = from + (to - from) * ease(t);
-      scrollTo({ top: v, behavior: "instant" });
+      scrollTo({ top: toReal(v, p), behavior: "instant" });
       const speed = Math.abs(v - lastV) / Math.max(1, now - lastT);   // px per ms
       lastV = v; lastT = now;
       setBlur(t < 1 ? Math.min(MAX_BLUR, speed * 1.6) : 0);
