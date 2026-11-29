@@ -53,6 +53,11 @@ From the Obsidian vault "Diagrams", ported from React to plain JS in `js/react-b
 | Animated List | "The deal" terms; its pop-in spring for new chat messages | `[data-animated-list]`, `RB.popIn` |
 | Specular Button | Hero, minibar and send buttons | `[data-specular]` |
 | Slide Commit | Pay deposit and balance on `order.html` | `RB.slideCommit` in `js/order.js` |
+| Scroll Velocity | Two-row word band under the hero, speeds up and skews with scroll, pauses on hover | `[data-scroll-velocity]` |
+| Glare Hover | Violet light streak across the example cards on hover | `[data-glare]` |
+| Click Spark | Violet sparks from every main button on click | `[data-spark]` |
+| Count Up | Bento figures count up when they scroll in | `[data-count-to]` |
+| Scroll Reveal | Section leads fade in and un-blur word by word, scrubbed to scroll | `[data-scroll-reveal]` |
 
 Held for later, with the reason:
 - **Depth Carousel, Drift Wall**: need real client work to show. Use for a portfolio once there are 3+ shipped pages.
@@ -71,6 +76,8 @@ All of it is off under `prefers-reduced-motion`.
 - **Parallax**: hero text and demo at different speeds (desktop only). Section headings drift at most 40px, so they can't touch the content below.
 - **Scrollytelling** ("How it works"): one pinned scene, the preview goes from brief to draft to live.
 - **Scroll-driven reveals** and the demo skeleton.
+- **Scroll Velocity band**: copy in it only repeats facts already on the page. Sentence case, `/` separators in violet mono.
+- **Click Spark** is the one exception to "no sparkles": it only fires on a click, never sits on screen.
 
 ## Logo
 A violet page with a folded corner and a sun rising from its bottom corner: pages, plus the sunset the brand started with. Concept from Gemini, redrawn as clean vector.

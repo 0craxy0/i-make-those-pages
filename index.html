@@ -27,7 +27,7 @@
 <div class="minibar" id="minibar" aria-hidden="true">
   <div class="wrap minibar-in">
     <a href="#" class="brand" tabindex="-1"><img src="assets/logo-mark.svg" alt="" width="28" height="28">I Make Those Pages</a>
-    <a href="#contact" class="btn small" tabindex="-1" data-specular>Get your page made</a>
+    <a href="#contact" class="btn small" tabindex="-1" data-specular data-spark>Get your page made</a>
   </div>
 </div>
 
@@ -40,7 +40,7 @@
       <li><a href="#deal">The deal</a></li>
       <li><a href="#work">Examples</a></li>
     </ul>
-    <a href="#contact" class="btn small">Contact me</a>
+    <a href="#contact" class="btn small" data-spark>Contact me</a>
   </nav>
 
   <div class="wrap hero">
@@ -48,7 +48,7 @@
       <h1><span class="line">Your startup</span> <span class="line">needs a page.</span> <span class="line">I make those.</span></h1>
       <p class="sub">Clean, fast landing pages that explain what you do in five seconds. You tell me the idea, I build it, you own it.</p>
       <div class="ctas">
-        <a href="#contact" class="btn" data-magnet data-specular>Get your page made</a>
+        <a href="#contact" class="btn" data-magnet data-specular data-spark>Get your page made</a>
         <a href="#how" class="link">See how it works</a>
       </div>
     </div>
@@ -82,10 +82,15 @@
 </header>
 
 <main>
+  <div class="scroll-velocity" data-scroll-velocity aria-hidden="true">
+    <div class="sv-row" data-sv-row="Startup pages | Redesigns | Rush jobs | Draft first"></div>
+    <div class="sv-row sv-outline" data-sv-row="Price up front | You own the code | No logins | Plain HTML"></div>
+  </div>
+
   <section id="what" class="wrap section">
     <div class="split" data-depth="0.08">
       <h2>What you get</h2>
-      <p class="lead">One page that makes your startup look legit on day one, and nothing it doesn't need.</p>
+      <p class="lead" data-scroll-reveal>One page that makes your startup look legit on day one, and nothing it doesn't need.</p>
     </div>
     <div class="magic-bento" data-bento>
       <div class="magic-bento__cell span-2 row-2"><div class="magic-bento__card">
@@ -110,7 +115,7 @@
         <span class="magic-bento__light"></span>
         <div class="magic-bento__content">
           <div class="magic-bento__header"><img class="magic-bento__icon" src="assets/icons/fast.svg" alt="" width="16" height="16"><span class="magic-bento__label">This page, measured</span></div>
-          <div class="magic-bento__visual"><p class="bento-figure">&lt;290 KB</p></div>
+          <div class="magic-bento__visual"><p class="bento-figure" data-count-to="310" data-prefix="&lt;" data-suffix=" KB">&lt;310 KB</p></div>
           <div class="magic-bento__text"><h3 class="magic-bento__title">Loads fast</h3><p class="magic-bento__description">The whole page, fonts included.</p></div>
         </div>
         <span class="magic-bento__rim"></span><span class="magic-bento__border"></span>
@@ -138,7 +143,7 @@
         <div class="magic-bento__content bento-row">
           <div class="bento-row__text">
             <div class="magic-bento__header"><span class="magic-bento__label">This page, measured</span></div>
-            <p class="bento-figure">8 files</p>
+            <p class="bento-figure" data-count-to="8" data-suffix=" files">8 files</p>
             <h3 class="magic-bento__title">Plain HTML, CSS and JS</h3>
             <p class="magic-bento__description">No frameworks and nothing to install. Every file opens in any editor, and once you've paid, they're yours.</p>
           </div>
@@ -190,7 +195,7 @@
   <section id="deal" class="wrap section deal-layout">
     <div class="deal-head" data-depth="0.08">
       <h2>The deal</h2>
-      <p class="lead">Loads of people online promise a site then vanish. Here's how I work instead.</p>
+      <p class="lead" data-scroll-reveal>Loads of people online promise a site then vanish. Here's how I work instead.</p>
     </div>
     <div class="animated-list" data-animated-list id="dealList" aria-label="The deal">
       <div class="animated-list__track">
@@ -207,18 +212,18 @@
   <section id="work" class="wrap section">
     <div class="split" data-depth="0.08">
       <h2>Example pages</h2>
-      <p class="lead">Three made-up orders, built start to finish the same way I'd build yours. Open one up and click around.</p>
+      <p class="lead" data-scroll-reveal>Three made-up orders, built start to finish the same way I'd build yours. Open one up and click around.</p>
     </div>
     <div class="work-grid">
-      <a class="work-card" href="work/halfmoon/" target="_blank" rel="noopener">
+      <a class="work-card" data-glare href="work/halfmoon/" target="_blank" rel="noopener">
         <div class="work-shot" aria-hidden="true"><iframe src="work/halfmoon/" loading="lazy" tabindex="-1" title="Halfmoon Coffee preview"></iframe></div>
         <div class="work-meta"><span class="work-tag">New page</span><h3>Halfmoon Coffee</h3><p>A tiny roastery with only an Instagram. This week's roast curve up top, the coffees as bag labels, and a monthly bag. I wrote the words.</p><span class="work-price">Quoted £165</span></div>
       </a>
-      <a class="work-card" href="work/tallyhook/" target="_blank" rel="noopener">
+      <a class="work-card" data-glare href="work/tallyhook/" target="_blank" rel="noopener">
         <div class="work-shot" aria-hidden="true"><iframe src="work/tallyhook/" loading="lazy" tabindex="-1" title="Tallyhook preview"></iframe></div>
         <div class="work-meta"><span class="work-tag">Redesign</span><h3>Tallyhook</h3><p>A SaaS swapping a Carrd template for a real launch page. Drag the tone slider to rewrite the reminder, then watch it get paid.</p><span class="work-price">Quoted £210</span></div>
       </a>
-      <a class="work-card" href="work/fade-street/" target="_blank" rel="noopener">
+      <a class="work-card" data-glare href="work/fade-street/" target="_blank" rel="noopener">
         <div class="work-shot" aria-hidden="true"><iframe src="work/fade-street/" loading="lazy" tabindex="-1" title="Fade Street Barbers preview"></iframe></div>
         <div class="work-meta"><span class="work-tag">Rush job</span><h3>Fade Street Barbers</h3><p>A barber opening a new shop in two weeks. The price list on a letter board, the barbers, hours and a booking form.</p><span class="work-price">Quoted £195</span></div>
       </a>
@@ -252,14 +257,14 @@
       <label>Tell me about it<textarea name="description" minlength="20" maxlength="4000" required aria-describedby="e-description" placeholder="What your startup does, who it's for, what the page needs to say, and any sites you like."></textarea><span class="err" id="e-description" hidden>Tell me a bit more about your startup (at least 20 characters).</span></label>
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <p class="fine">Hosting, your domain, and keeping the site updated against security vulnerabilities aren't included. I can do those for an extra fee.</p>
-      <button class="btn" type="submit" id="sendBtn" data-specular>Send my order <img src="assets/icons/send.svg" alt="" width="16" height="16"></button>
+      <button class="btn" type="submit" id="sendBtn" data-specular data-spark>Send my order <img src="assets/icons/send.svg" alt="" width="16" height="16"></button>
       <p class="err" id="formErr" role="alert" hidden></p>
       <p class="note">Sending is free. Nothing is charged until you accept a quote. See the <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
     </form>
   </div>
 </section>
 
-<a href="#contact" class="btn mcta" id="mcta">Get your page made</a>
+<a href="#contact" class="btn mcta" id="mcta" data-spark>Get your page made</a>
 
 <footer class="foot-wrap">
 <p class="wrap signoff" aria-hidden="true">I make those.</p>

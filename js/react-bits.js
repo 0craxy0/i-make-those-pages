@@ -466,3 +466,287 @@ void main() {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
 })();
+
+/* ==== More React Bits, ported from React to plain JS ====
+   Scroll Velocity, Glare Hover, Click Spark, Count Up and Scroll Reveal.
+   Same maths as the React versions, minus the React/motion/gsap wrappers. */
+(() => {
+  const RB = (window.RB = window.RB || {});
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const clamp01 = v => Math.min(1, Math.max(0, v));
+  const smootherstep = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const smoothstep = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const wrap = (min, max, v) => { const r = max - min; return ((((v - min) % r) + r) % r) + min; };
+
+  /* Scroll Velocity: rows of text that drift and speed up with your scroll */
+  const FADE_STEPS = Array.from({ length: 9 }, (_, i) => i / 8);
+  const FADE_MASK = `linear-gradient(to right, ${[
+    ...FADE_STEPS.map(t => `rgba(0,0,0,${smootherstep(t).toFixed(3)}) ${(t * 12).toFixed(1)}%`),
+    ...FADE_STEPS.map(t => `rgba(0,0,0,${smootherstep(1 - t).toFixed(3)}) ${(88 + t * 12).toFixed(1)}%`)
+  ].join(", ")})`;
+
+  RB.scrollVelocity = (root, o = {}) => {
+    const velocity = o.velocity ?? 60, damping = o.damping ?? 50, stiffness = o.stiffness ?? 400;
+    const numCopies = o.numCopies ?? 4, skewWith = o.skewWithVelocity ?? 6;
+    root.style.webkitMaskImage = root.style.maskImage = FADE_MASK;
+    let hovered = false;
+    root.addEventListener("pointerenter", () => { hovered = true; });
+    root.addEventListener("pointerleave", () => { hovered = false; });
+
+    const rows = [...root.querySelectorAll("[data-sv-row]")].map((row, i) => {
+      const items = row.dataset.svRow.split("|").map(s => s.trim()).filter(Boolean);
+      const copy = items.map(t => `<span class="sv-item">${t}</span><span class="sv-sep">/</span>`).join("");
+      const scroller = document.createElement("div");
+      scroller.className = "sv-scroller";
+      scroller.innerHTML = Array.from({ length: numCopies }, () => `<span class="sv-copy">${copy}</span>`).join("");
+      row.appendChild(scroller);
+      return { scroller, copy: scroller.firstElementChild, base: i % 2 ? -velocity : velocity, x: 0, dir: 1, pace: 1, skew: 0, width: 0 };
+    });
+    const measure = () => rows.forEach(r => { r.width = r.copy.offsetWidth; });
+    measure();
+    new ResizeObserver(measure).observe(root);
+    if (still) return;
+
+    // motion's useVelocity(scrollY) -> useSpring({ damping, stiffness }) -> map [0,1000] to [0,5]
+    let lastY = scrollY, sv = 0, svVel = 0, last = 0, raf = 0, visible = false;
+    const frame = now => {
+      const delta = Math.min(now - last || 16, 64); last = now;
+      const dt = delta / 1000;
+      const raw = (scrollY - lastY) / Math.max(dt, 0.001); lastY = scrollY;
+      const steps = Math.max(1, Math.ceil(dt / (1 / 240))), h = dt / steps;
+      for (let s = 0; s < steps; s++) { svVel += (stiffness * (raw - sv) - damping * svVel) * h; sv += svVel * h; }
+      const factor = (sv / 1000) * 5;
+      for (const r of rows) {
+        r.pace += ((hovered ? 0 : 1) - r.pace) * (1 - Math.exp(-delta / 150));
+        if (factor < 0) r.dir = -1; else if (factor > 0) r.dir = 1;
+        let moveBy = r.dir * r.base * dt;
+        moveBy += r.dir * moveBy * factor;
+        const travel = moveBy * r.pace;
+        r.x += travel;
+        const surge = Math.tanh(Math.abs(sv) / 1600) * r.pace;
+        const heading = Math.sign(travel) || r.dir * Math.sign(r.base);
+        r.skew += (-heading * skewWith * surge - r.skew) * (1 - Math.exp(-delta / 110));
+        const x = r.width ? wrap(-r.width, 0, r.x) : 0;
+        r.scroller.style.transform = `translate3d(${x.toFixed(2)}px,0,0) skewX(${r.skew.toFixed(3)}deg)`;
+      }
+      raf = visible ? requestAnimationFrame(frame) : 0;
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = performance.now(); lastY = scrollY; raf = requestAnimationFrame(frame); }
+    }).observe(root);
+  };
+
+  /* Glare Hover: a light streak sweeps across the card when you hover it */
+  const bump = (t, c, half) => { const d = Math.abs(t - c); return d >= half ? 0 : smootherstep(1 - d / half); };
+  const glareGradient = (color, opacity, softness) => {
+    const stops = Array.from({ length: 33 }, (_, i) => {
+      const t = i / 32;
+      const a = Math.round(Math.min(1, (bump(t, 0.5, 0.06 + 0.16 * softness) + 0.32 * bump(t, 0.5, 0.5)) * opacity) * 1000) / 10;
+      return `color-mix(in srgb, ${color} ${a}%, transparent) ${(t * 100).toFixed(1)}%`;
+    });
+    return `linear-gradient(90deg, ${stops.join(", ")})`;
+  };
+  const sweepEase = t => (1 - Math.cos(Math.PI * t)) / 2;
+
+  RB.glareHover = (root, o = {}) => {
+    const angle = o.glareAngle ?? -45, size = o.glareSize ?? 30, duration = o.transitionDuration ?? 650;
+    const color = o.glareColor ?? "#A88BFA", opacity = o.glareOpacity ?? 0.4, softness = o.softness ?? 0.6;
+    root.classList.add("glare-hover");
+    root.style.setProperty("--gh-glare", glareGradient(color, opacity, softness));
+    root.style.setProperty("--gh-rim", glareGradient(color, Math.min(1, opacity * 1.8), softness));
+    const glare = document.createElement("span");
+    glare.className = "glare-hover__glare"; glare.setAttribute("aria-hidden", "true");
+    glare.innerHTML = '<span class="glare-hover__band"></span><span class="glare-hover__rim"><span class="glare-hover__band glare-hover__band--rim"></span></span>';
+    root.appendChild(glare);
+    const bands = [...glare.querySelectorAll(".glare-hover__band")];
+    const geo = { reach: 0, ux: 0, uy: -1 };
+    const state = { pos: -1e4, sweep: null };
+    let raf = 0;
+    const write = () => {
+      const tf = `translate(-50%,-50%) rotate(${angle - 90}deg) translateX(${state.pos.toFixed(2)}px)`;
+      bands.forEach(b => { b.style.transform = tf; });
+    };
+    const measure = () => {
+      const w = root.clientWidth, h = root.clientHeight, rad = (angle * Math.PI) / 180;
+      const ux = Math.sin(rad), uy = -Math.cos(rad), diag = Math.hypot(w, h);
+      const band = Math.max(8, (diag * size) / 100);
+      Object.assign(geo, { ux, uy, reach: (Math.abs(w * ux) + Math.abs(h * uy)) / 2 + band / 2 + 2 });
+      bands.forEach(b => { b.style.width = `${band}px`; b.style.height = `${diag + band}px`; });
+      if (!state.sweep) state.pos = state.pos > 0 ? geo.reach : -geo.reach;
+      write();
+    };
+    const frame = now => {
+      const s = state.sweep, t = Math.min(1, (now - s.start) / s.duration);
+      state.pos = s.from + (s.to - s.from) * sweepEase(t);
+      if (t >= 1) state.sweep = null;
+      write();
+      raf = state.sweep ? requestAnimationFrame(frame) : 0;
+    };
+    const sweep = sign => {
+      if (still || !geo.reach) return;
+      const end = sign * geo.reach;
+      const from = state.sweep || Math.abs(state.pos) < geo.reach ? state.pos : -end;
+      if (from === end) return;
+      state.sweep = { from, to: end, start: performance.now(), duration: Math.max(120, duration * (Math.abs(end - from) / (2 * geo.reach))) };
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    const along = e => {
+      const r = root.getBoundingClientRect();
+      return (e.clientX - (r.left + r.width / 2)) * geo.ux + (e.clientY - (r.top + r.height / 2)) * geo.uy;
+    };
+    root.addEventListener("pointerenter", e => sweep(along(e) > 0 ? -1 : 1));
+    root.addEventListener("pointerleave", e => sweep(along(e) > 0 ? 1 : -1));
+    root.addEventListener("focusin", e => { if (e.target.matches?.(":focus-visible")) sweep(1); });
+    new ResizeObserver(measure).observe(root);
+    measure();
+  };
+
+  /* Click Spark: little lines burst out from where you click. One shared overlay canvas. */
+  let sparkLayer = null;
+  const bursts = [];
+  let sparkRaf = 0;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const sparkFrame = now => {
+    const { canvas, ctx } = sparkLayer;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.ceil(innerWidth * ratio) || canvas.height !== Math.ceil(innerHeight * ratio)) {
+      canvas.width = Math.ceil(innerWidth * ratio); canvas.height = Math.ceil(innerHeight * ratio);
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.lineCap = "round";
+    for (const b of [...bursts]) {
+      const elapsed = now - b.start;
+      let alive = false;
+      for (const sp of b.sparks) {
+        const life = still ? 320 : b.s.duration * sp.life, p = elapsed / life;
+        if (p >= 1) continue;
+        alive = true;
+        const e = still ? 0.55 : easeOut(clamp01(p));
+        const dist = b.s.radius * sp.reach * e;
+        const len = Math.max(0.01, b.s.size * sp.scale * (still ? 0.5 : Math.pow(1 - p, 1.6)));
+        const fade = still ? 1 - p : 1 - smoothstep(0.55, 1, p);
+        const cx = Math.cos(sp.angle), cy = Math.sin(sp.angle);
+        ctx.globalAlpha = fade;
+        ctx.strokeStyle = sp.color;
+        ctx.lineWidth = b.s.width * sp.scale;
+        ctx.beginPath();
+        ctx.moveTo(b.x + cx * dist, b.y + cy * dist);
+        ctx.lineTo(b.x + cx * (dist + len), b.y + cy * (dist + len));
+        ctx.stroke();
+      }
+      if (!alive) bursts.splice(bursts.indexOf(b), 1);
+    }
+    ctx.globalAlpha = 1;
+    sparkRaf = bursts.length ? requestAnimationFrame(sparkFrame) : 0;
+    if (!bursts.length) ctx.clearRect(0, 0, canvas.width, canvas.height);
+  };
+  RB.clickSpark = (root, o = {}) => {
+    const s = {
+      colors: o.colors ?? ["#A88BFA", "#DADADA", "#C9B6FF"], size: o.sparkSize ?? 14, radius: o.sparkRadius ?? 40,
+      count: o.sparkCount ?? 9, width: o.sparkWidth ?? 2, duration: o.duration ?? 480, randomness: o.randomness ?? 0.3
+    };
+    if (!sparkLayer) {
+      const canvas = document.createElement("canvas");
+      canvas.className = "click-spark-layer"; canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+      sparkLayer = { canvas, ctx: canvas.getContext("2d") };
+    }
+    const spawn = (x, y) => {
+      const step = (Math.PI * 2) / s.count, offset = (Math.random() * s.colors.length) | 0;
+      bursts.push({
+        x, y, start: performance.now(), s,
+        sparks: Array.from({ length: s.count }, (_, i) => ({
+          angle: -Math.PI / 2 + step * i + (Math.random() - 0.5) * s.randomness * step * 0.9,
+          reach: 1 + (Math.random() - 0.5) * 0.7 * s.randomness,
+          scale: 1 + (Math.random() - 0.5) * 0.8 * s.randomness,
+          life: 1 + (Math.random() - 0.5) * 0.5 * s.randomness,
+          color: s.colors[(i + offset) % s.colors.length]
+        }))
+      });
+      if (bursts.length > 32) bursts.shift();
+      if (!sparkRaf) sparkRaf = requestAnimationFrame(sparkFrame);
+    };
+    let lastPress = -1e9;
+    root.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      lastPress = performance.now(); spawn(e.clientX, e.clientY);
+    });
+    root.addEventListener("click", e => {
+      if (performance.now() - lastPress < 700) return;
+      if (e.detail === 0) { const r = root.getBoundingClientRect(); spawn(r.left + r.width / 2, r.top + r.height / 2); }
+      else spawn(e.clientX, e.clientY);
+    });
+  };
+
+  /* Count Up: the number counts up once it scrolls into view */
+  const expo = t => (t >= 1 ? 1 : (1 - Math.pow(2, -10 * t)) / (1 - Math.pow(2, -10)));
+  RB.countUp = (el, o = {}) => {
+    const to = +el.dataset.countTo, from = +(el.dataset.countFrom || 0), duration = (o.duration ?? 1.6) * 1000;
+    const prefix = el.dataset.prefix || "", suffix = el.dataset.suffix || "";
+    const final = `${prefix}${to}${suffix}`;
+    const sr = document.createElement("span"), out = document.createElement("span");
+    sr.className = "sr-only"; sr.textContent = final;
+    out.className = "count-up"; out.setAttribute("aria-hidden", "true"); out.textContent = final;
+    el.replaceChildren(sr, out);
+    if (still) return;
+    out.textContent = `${prefix}${from}${suffix}`;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const tick = now => {
+        const t = clamp01((now - start) / duration);
+        out.textContent = `${prefix}${Math.round(from + (to - from) * expo(t))}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(el);
+  };
+
+  /* Scroll Reveal: each word fades in and un-blurs as you scroll (scrubbed) */
+  const revealers = [];
+  let revealRaf = 0;
+  const revealFrame = () => {
+    revealRaf = 0;
+    const vh = innerHeight;
+    for (const r of revealers) {
+      const top = r.el.getBoundingClientRect().top;
+      const p = clamp01((vh * r.start - top) / (vh * (r.start - r.end)));
+      if (p === r.p) continue;
+      r.p = p;
+      const at = p * (r.span + Math.max(0, r.pieces.length - 1) * r.stagger);
+      r.pieces.forEach((piece, i) => {
+        const t = clamp01((at - i * r.stagger) / r.span);
+        piece.style.opacity = t >= 1 ? "" : (r.baseOpacity + (1 - r.baseOpacity) * t).toFixed(3);
+        piece.style.filter = t < 1 ? `blur(${(r.blur * (1 - t)).toFixed(2)}px)` : "";
+      });
+    }
+  };
+  const queueReveal = () => { if (!revealRaf) revealRaf = requestAnimationFrame(revealFrame); };
+  RB.scrollReveal = (el, o = {}) => {
+    if (still) return;
+    const text = el.textContent.trim();
+    el.innerHTML = `<span class="sr-only">${el.innerHTML}</span><span aria-hidden="true">` +
+      text.split(/(\s+)/).map(w => (w.trim() ? `<span class="scroll-reveal-piece">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>` : w)).join("") + "</span>";
+    revealers.push({
+      el, pieces: [...el.querySelectorAll(".scroll-reveal-piece")], p: -1,
+      baseOpacity: o.baseOpacity ?? 0.12, blur: o.blurStrength ?? 4, stagger: o.stagger ?? 0.05, span: 0.5,
+      start: o.start ?? 0.92, end: o.end ?? 0.5
+    });
+    if (revealers.length === 1) { addEventListener("scroll", queueReveal, { passive: true }); addEventListener("resize", queueReveal); }
+    queueReveal();
+  };
+
+  const ready = () => {
+    document.querySelectorAll("[data-scroll-velocity]").forEach(el => RB.scrollVelocity(el));
+    document.querySelectorAll("[data-glare]").forEach(el => RB.glareHover(el));
+    document.querySelectorAll("[data-spark]").forEach(el => RB.clickSpark(el));
+    document.querySelectorAll("[data-count-to]").forEach(el => RB.countUp(el));
+    document.querySelectorAll("[data-scroll-reveal]").forEach(el => RB.scrollReveal(el));
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+})();

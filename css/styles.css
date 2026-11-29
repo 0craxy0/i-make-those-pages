@@ -550,3 +550,34 @@ details[open]>summary{margin-bottom:10px}
 .work-price{margin-top:auto;padding-top:10px;font-weight:600}
 .work-note{color:var(--muted);font-size:.9rem;margin-top:20px}
 @media(max-width:900px){.work-grid{grid-template-columns:1fr}}
+
+/* ==== More React Bits: Scroll Velocity, Glare Hover, Click Spark, Count Up, Scroll Reveal ==== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Scroll Velocity band between the hero and "What you get" */
+.scroll-velocity{padding:28px 0;border-bottom:1px solid var(--line);overflow:hidden;user-select:none}
+.sv-row{position:relative;overflow:hidden}
+.sv-row + .sv-row{margin-top:6px}
+.sv-scroller{display:flex;white-space:nowrap;will-change:transform;font:800 clamp(2.2rem,6vw,4.6rem)/1.08 var(--display);letter-spacing:-.04em;color:var(--ink)}
+.sv-copy{display:inline-flex;align-items:center;flex-shrink:0}
+.sv-item{padding:0 .35em}
+.sv-sep{font:400 .5em var(--mono);color:var(--sun);padding:0 .35em}
+.sv-row.sv-outline .sv-item{-webkit-text-fill-color:transparent;-webkit-text-stroke:max(1px,.028em) var(--muted)}
+
+/* Glare Hover on the example cards */
+.glare-hover{position:relative;isolation:isolate}
+.glare-hover__glare{position:absolute;inset:0;z-index:2;border-radius:inherit;mix-blend-mode:screen;pointer-events:none;overflow:hidden}
+.glare-hover__band{position:absolute;top:50%;left:50%;background:var(--gh-glare);will-change:transform}
+.glare-hover__rim{position:absolute;inset:0;padding:1px;border-radius:inherit;
+  -webkit-mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);-webkit-mask-clip:content-box,border-box;-webkit-mask-composite:xor;
+  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-clip:content-box,border-box;mask-composite:exclude}
+.glare-hover__band--rim{background:var(--gh-rim)}
+
+/* Click Spark: one overlay for the whole page */
+.click-spark-layer{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+
+/* Count Up and Scroll Reveal */
+.count-up{font-variant-numeric:tabular-nums}
+.scroll-reveal-piece{display:inline-block;will-change:opacity,filter}
+
+@media (prefers-reduced-motion:reduce){.sv-scroller{will-change:auto}}
