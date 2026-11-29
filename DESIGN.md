@@ -94,3 +94,6 @@ A violet page with a folded corner and a sun rising from its bottom corner: page
 
 ## Orders
 Order form on the home page, the buyer's `order.html` and the owner's `admin.html` use the same panels, checklist and buttons. Messages on both pages use the same thread: the sender's own bubbles sit right in faint violet, the other side's sit left on `--field`, with a 4px corner pointing at the sender. Payment and setup details are in `ORDERS.md`.
+
+## Markdown description
+"Tell me about it" on the contact form is a Markdown editor: toolbar (bold, italic, heading, lists, quote, link, code), Ctrl+B / Ctrl+I / Ctrl+K, lists carry on when you press Enter, and a Write / Preview tab. `RB.markdown` in `js/react-bits.js` renders it: it escapes all HTML first, then adds a fixed set of tags, and links only allow http(s) and mailto. The order page renders the description the same way. The admin page and the auto-quote prompt keep the raw Markdown text.

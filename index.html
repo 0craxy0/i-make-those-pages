@@ -115,7 +115,7 @@
         <span class="magic-bento__light"></span>
         <div class="magic-bento__content">
           <div class="magic-bento__header"><img class="magic-bento__icon" src="assets/icons/fast.svg" alt="" width="16" height="16"><span class="magic-bento__label">This page, measured</span></div>
-          <div class="magic-bento__visual"><p class="bento-figure" data-count-to="310" data-prefix="&lt;" data-suffix=" KB">&lt;310 KB</p></div>
+          <div class="magic-bento__visual"><p class="bento-figure" data-count-to="330" data-prefix="&lt;" data-suffix=" KB">&lt;330 KB</p></div>
           <div class="magic-bento__text"><h3 class="magic-bento__title">Loads fast</h3><p class="magic-bento__description">The whole page, fonts included.</p></div>
         </div>
         <span class="magic-bento__rim"></span><span class="magic-bento__border"></span>
@@ -254,7 +254,33 @@
           <option value="unsure">Not sure yet, let's chat</option>
         </select>
       </label>
-      <label>Tell me about it<textarea name="description" minlength="20" maxlength="4000" required aria-describedby="e-description" placeholder="What your startup does, who it's for, what the page needs to say, and any sites you like."></textarea><span class="err" id="e-description" hidden>Tell me a bit more about your startup (at least 20 characters).</span></label>
+      <div class="md-field" data-md-editor>
+        <div class="md-head">
+          <label for="description">Tell me about it</label>
+          <div class="md-tabs" role="tablist" aria-label="Description view">
+            <button type="button" role="tab" class="md-tab" aria-selected="true" data-md-tab="write">Write</button>
+            <button type="button" role="tab" class="md-tab" aria-selected="false" data-md-tab="preview">Preview</button>
+          </div>
+        </div>
+        <div class="md-box">
+          <div class="md-toolbar" role="toolbar" aria-label="Formatting" aria-controls="description">
+            <button type="button" data-md="bold" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+            <button type="button" data-md="italic" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+            <button type="button" data-md="heading" title="Heading" aria-label="Heading">H</button>
+            <span class="md-sep" aria-hidden="true"></span>
+            <button type="button" data-md="ul" title="Bullet list" aria-label="Bullet list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg></button>
+            <button type="button" data-md="ol" title="Numbered list" aria-label="Numbered list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M3.5 14.5c.6-1.2 3-1.1 3 .3 0 1.1-3 2.2-3 3.7h3"/></svg></button>
+            <button type="button" data-md="quote" title="Quote" aria-label="Quote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5v14M10 8h9M10 12h9M10 16h6"/></svg></button>
+            <span class="md-sep" aria-hidden="true"></span>
+            <button type="button" data-md="link" title="Link (Ctrl+K)" aria-label="Link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button>
+            <button type="button" data-md="code" title="Code" aria-label="Code"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+          </div>
+          <textarea id="description" name="description" minlength="20" maxlength="4000" required aria-describedby="e-description md-help" placeholder="What your startup does, who it's for, what the page needs to say, and any sites you like."></textarea>
+          <div class="md-preview" role="tabpanel" aria-label="Preview" tabindex="0" hidden></div>
+        </div>
+        <p class="md-help" id="md-help">Use **bold**, *italic*, # headings, - lists and [links](https://example.com).</p>
+        <span class="err" id="e-description" hidden>Tell me a bit more about your startup (at least 20 characters).</span>
+      </div>
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <p class="fine">Hosting, your domain, and keeping the site updated against security vulnerabilities aren't included. I can do those for an extra fee.</p>
       <button class="btn" type="submit" id="sendBtn" data-specular data-spark>Send my order <img src="assets/icons/send.svg" alt="" width="16" height="16"></button>

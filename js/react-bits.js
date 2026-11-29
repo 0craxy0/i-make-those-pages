@@ -750,3 +750,160 @@ void main() {
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
 })();
+
+/* ==== Markdown: a small, safe renderer and a write/preview editor ====
+   Renderer escapes every bit of HTML first, then adds a fixed set of tags.
+   Links only allow http(s) and mailto. Used on the contact form and the order page. */
+(() => {
+  const RB = (window.RB = window.RB || {});
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  const inline = text => {
+    const codes = [];
+    let s = esc(text).replace(/`([^`\n]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`);
+    s = s.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
+      const u = url.replace(/&amp;/g, "&");
+      if (!/^(https?:\/\/|mailto:)/i.test(u)) return m;
+      return `<a href="${esc(u)}" target="_blank" rel="noopener nofollow ugc">${label}</a>`;
+    });
+    s = s.replace(/(^|[\s(])(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g, (m, pre, url) =>
+      `${pre}<a href="${url}" target="_blank" rel="noopener nofollow ugc">${url}</a>`);
+    s = s.replace(/\*\*(?=\S)([^\n]*?\S)\*\*/g, "<strong>$1</strong>").replace(/__(?=\S)([^\n]*?\S)__/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*\w])\*(?=\S)([^*\n]*?\S)\*(?!\*)/g, "$1<em>$2</em>").replace(/(^|[^_\w])_(?=\S)([^_\n]*?\S)_(?!\w)/g, "$1<em>$2</em>");
+    s = s.replace(/~~(?=\S)([^\n]*?\S)~~/g, "<del>$1</del>");
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[+i]}</code>`);
+  };
+
+  RB.markdown = src => {
+    const lines = String(src || "").replace(/\r\n?/g, "\n").split("\n");
+    const out = [];
+    let para = [], list = null, quote = [];
+    const flushPara = () => { if (para.length) { out.push(`<p>${para.map(inline).join("<br>")}</p>`); para = []; } };
+    const flushList = () => { if (list) { out.push(`<${list.tag}>${list.items.map(i => `<li>${inline(i)}</li>`).join("")}</${list.tag}>`); list = null; } };
+    const flushQuote = () => { if (quote.length) { out.push(`<blockquote>${RB.markdown(quote.join("\n"))}</blockquote>`); quote = []; } };
+    const flushAll = () => { flushPara(); flushList(); flushQuote(); };
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (/^```/.test(line)) {
+        flushAll();
+        const code = [];
+        while (++i < lines.length && !/^```/.test(lines[i])) code.push(lines[i]);
+        out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`);
+        continue;
+      }
+      let m;
+      if (/^\s*>/.test(line)) { flushPara(); flushList(); quote.push(line.replace(/^\s*>\s?/, "")); continue; }
+      flushQuote();
+      if (!line.trim()) { flushPara(); flushList(); continue; }
+      if ((m = /^(#{1,3})\s+(.+)$/.exec(line))) { flushAll(); const n = m[1].length + 2; out.push(`<h${n}>${inline(m[2])}</h${n}>`); continue; }
+      if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { flushAll(); out.push("<hr>"); continue; }
+      if ((m = /^\s*[-*+]\s+(.*)$/.exec(line)) || (m = /^\s*\d+[.)]\s+(.*)$/.exec(line))) {
+        flushPara();
+        const tag = /^\s*\d/.test(line) ? "ol" : "ul";
+        if (list && list.tag !== tag) flushList();
+        if (!list) list = { tag, items: [] };
+        list.items.push(m[1]);
+        continue;
+      }
+      if (list && /^\s{2,}\S/.test(line)) { list.items[list.items.length - 1] += " " + line.trim(); continue; }
+      flushList();
+      para.push(line);
+    }
+    flushAll();
+    return out.join("");
+  };
+
+  RB.mdEditor = root => {
+    const ta = root.querySelector("textarea"), preview = root.querySelector(".md-preview");
+    const tabs = [...root.querySelectorAll("[data-md-tab]")], toolbar = root.querySelector(".md-toolbar");
+
+    const replace = (start, end, text, selStart, selEnd) => {
+      ta.focus();
+      ta.setSelectionRange(start, end);
+      // execCommand keeps the browser's undo history; fall back to setRangeText
+      if (!document.execCommand || !document.execCommand("insertText", false, text)) ta.setRangeText(text, start, end, "end");
+      ta.setSelectionRange(selStart, selEnd);
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+    const wrap = (before, after, placeholder) => {
+      const { selectionStart: a, selectionEnd: b, value } = ta;
+      const sel = value.slice(a, b);
+      if (sel && value.slice(a - before.length, a) === before && value.slice(b, b + after.length) === after) {
+        replace(a - before.length, b + after.length, sel, a - before.length, b - before.length); return;   // toggle off
+      }
+      const inner = sel || placeholder;
+      replace(a, b, before + inner + after, a + before.length, a + before.length + inner.length);
+    };
+    const prefixLines = make => {
+      const { selectionStart: a, selectionEnd: b, value } = ta;
+      const ls = value.lastIndexOf("\n", a - 1) + 1;
+      let le = value.indexOf("\n", b); if (le < 0) le = value.length;
+      const lines = value.slice(ls, le).split("\n");
+      const marks = lines.map((l, i) => make(i));
+      const all = lines.every((l, i) => l.startsWith(marks[i]));
+      const next = lines.map((l, i) => (all ? l.slice(marks[i].length) : marks[i] + l.replace(/^(#{1,3} |[-*+] |\d+[.)] |> )/, ""))).join("\n");
+      if (a === b) replace(ls, le, next, ls + next.length, ls + next.length); else replace(ls, le, next, ls, ls + next.length);
+    };
+    const actions = {
+      bold: () => wrap("**", "**", "bold text"),
+      italic: () => wrap("*", "*", "italic text"),
+      code: () => wrap("`", "`", "code"),
+      heading: () => prefixLines(() => "## "),
+      ul: () => prefixLines(() => "- "),
+      ol: () => prefixLines(i => `${i + 1}. `),
+      quote: () => prefixLines(() => "> "),
+      link: () => {
+        const { selectionStart: a, selectionEnd: b, value } = ta;
+        const sel = value.slice(a, b) || "link text";
+        const text = `[${sel}](https://)`;
+        replace(a, b, text, a + sel.length + 3, a + sel.length + 11);
+      }
+    };
+    toolbar.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });   // keep the selection
+    toolbar.addEventListener("click", e => {
+      const btn = e.target.closest("[data-md]");
+      if (btn && actions[btn.dataset.md]) { if (!preview.hidden) show(false); actions[btn.dataset.md](); }
+    });
+    ta.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey) {
+        const k = { b: "bold", i: "italic", k: "link" }[e.key.toLowerCase()];
+        if (k) { e.preventDefault(); actions[k](); return; }
+      }
+      if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey) {   // carry lists on to the next line
+        const { selectionStart: a, selectionEnd: b, value } = ta;
+        if (a !== b) return;
+        const ls = value.lastIndexOf("\n", a - 1) + 1, line = value.slice(ls, a);
+        const m = /^(\s*)([-*+]|(\d+)[.)])\s+(.*)$/.exec(line);
+        if (!m) return;
+        e.preventDefault();
+        if (!m[4].trim()) { replace(ls, a, "", ls, ls); return; }   // empty item ends the list
+        const mark = m[3] ? `${+m[3] + 1}${m[2].slice(-1)}` : m[2];
+        const ins = `\n${m[1]}${mark} `;
+        replace(a, a, ins, a + ins.length, a + ins.length);
+      }
+    });
+
+    const show = asPreview => {
+      tabs.forEach(t => t.setAttribute("aria-selected", String((t.dataset.mdTab === "preview") === asPreview)));
+      if (asPreview) {
+        preview.style.minHeight = `${ta.offsetHeight}px`;
+        preview.innerHTML = ta.value.trim() ? RB.markdown(ta.value) : '<p class="md-empty">Nothing to preview yet.</p>';
+      }
+      preview.hidden = !asPreview; ta.hidden = asPreview;
+      root.classList.toggle("is-preview", asPreview);
+    };
+    tabs.forEach(t => {
+      t.addEventListener("click", () => { show(t.dataset.mdTab === "preview"); (t.dataset.mdTab === "preview" ? preview : ta).focus(); });
+      t.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const next = tabs[(tabs.indexOf(t) + 1) % tabs.length];
+        show(next.dataset.mdTab === "preview"); next.focus();
+      });
+    });
+    ta.form?.addEventListener("submit", () => show(false), true);   // errors focus the textarea, so it has to be visible
+    return { show };
+  };
+
+  const ready = () => document.querySelectorAll("[data-md-editor]").forEach(el => RB.mdEditor(el));
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+})();

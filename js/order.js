@@ -28,7 +28,8 @@
     $("headline").textContent = h; $("subline").textContent = s;
     $("mailBtn").href = `mailto:lennyvincentsingh@gmail.com?subject=${encodeURIComponent("Order " + o.ref)}`;
     $("need").textContent = NEED[o.need] + (o.startup ? ` for ${o.startup}` : "");
-    $("desc").textContent = o.description;
+    if (window.RB && RB.markdown) { $("desc").innerHTML = RB.markdown(o.description); $("desc").classList.add("md-body"); }
+    else $("desc").textContent = o.description;
 
     // Checklist: the first unticked step is the current one
     const current = o.status === "cancelled" ? -1 : o.steps.findIndex(st => !st.done);
