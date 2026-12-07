@@ -212,8 +212,20 @@ h1 .line{display:block;white-space:nowrap}
 .deal a{color:var(--ink);text-underline-offset:3px}
 .deal a:hover{color:var(--gold)}
 
+/* ---------- questions ---------- */
+.faq-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+.section-head-col .lead{margin-top:16px}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:700 1.12rem/1.3 var(--display);letter-spacing:-.01em;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:400 1.3rem var(--mono);color:var(--gold);width:1ch;text-align:center}
+.faq details[open] summary::after{content:"\2212"}
+.faq summary:hover{color:var(--gold)}
+.faq details p{color:var(--muted);padding:0 40px 22px 0;max-width:60ch}
+
 /* ---------- contact ---------- */
-.contact-wrap{background:var(--stone)}
+.contact-wrap{background:var(--stone);border-top:1px solid var(--line)}
 .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start;padding-top:120px;padding-bottom:120px}
 .contact-text{position:sticky;top:112px}
 .contact .sub{margin:20px 0 28px}
@@ -300,7 +312,8 @@ details[open]>summary{margin-bottom:10px}
 /* ---------- small screens ---------- */
 @media (max-width:900px){
   .nav ul{display:none}
-  .hero,.contact,.section-head{grid-template-columns:1fr}
+  .hero,.contact,.section-head,.faq-layout{grid-template-columns:1fr}
+  .faq-layout{gap:28px}
   .hero{gap:48px;padding-top:56px;padding-bottom:200px}
   .section{padding-top:88px;padding-bottom:88px}
   .section-tight{padding-top:0}
