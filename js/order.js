@@ -17,7 +17,7 @@
     complete: ["Done. It's yours.", "Your files and code have been handed over."],
     cancelled: ["This order's been cancelled", "If that's a mistake, email me."]
   };
-  const NEED = { new: "A brand new startup page", redesign: "A redesign of the current page", unsure: "Not sure yet, wants to chat" };
+  const NEED = { new: "A brand new startup page", redesign: "A redesign of your current page", unsure: "Not sure yet, let's chat" };
 
   function render(o) {
     $("loading").hidden = true; $("view").hidden = false;
@@ -27,7 +27,7 @@
     const [h, s] = HEADLINES[o.status] || HEADLINES.new;
     $("headline").textContent = h; $("subline").textContent = s;
     $("mailBtn").href = `mailto:lennyvincentsingh@gmail.com?subject=${encodeURIComponent("Order " + o.ref)}`;
-    $("need").textContent = NEED[o.need] + (o.startup ? ` for ${o.startup}` : "");
+    $("need").textContent = NEED[o.need] + (o.startup ? ` (${o.startup})` : "");
     if (window.RB && RB.markdown) { $("desc").innerHTML = RB.markdown(o.description); $("desc").classList.add("md-body"); }
     else $("desc").textContent = o.description;
 
@@ -242,7 +242,7 @@
       const d = await load();
       if ((d && done(d)) || ++tries > 10) {
         clearInterval(poll);
-        note.textContent = d && done(d) ? "Payment received. Thanks." : "Stripe's taking a moment. Refresh in a minute; if it still doesn't show, email me.";
+        note.textContent = d && done(d) ? "Payment received. Thanks." : "Stripe's taking a moment. Refresh in a minute. If it still doesn't show, email me.";
       }
     }, 3000);
   });
