@@ -158,7 +158,6 @@ h1 .line{display:block;white-space:nowrap}
 .work-meta p{color:var(--muted);font-size:.95rem}
 .work-tag{align-self:flex-start;font:400 .72rem var(--mono);color:var(--gold)}
 .work-price{margin-top:auto;padding-top:10px;font-weight:600}
-.work-note{color:var(--muted);font-size:.9rem;margin-top:20px}
 
 /* ---------- how it works ---------- */
 .band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
