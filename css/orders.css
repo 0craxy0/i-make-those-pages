@@ -8,7 +8,6 @@
 .order-side{display:grid;gap:24px}
 .save-link{border-color:var(--sun)}
 .paid-note{border-color:var(--leaf);color:var(--ink)}
-.notice{border-color:var(--gold)}
 .notice p{color:var(--muted)}
 
 .checklist{list-style:none;display:grid;gap:0;counter-reset:none}
@@ -56,7 +55,7 @@
 }
 .admin-steps input[type=checkbox]{width:20px;height:20px;flex:none;padding:0;margin:0;accent-color:var(--sun)}
 .admin-steps label{display:flex;flex-direction:row;justify-content:flex-start;font-size:.95rem}
-@media (max-width:900px){.order-side{order:-1}}
+@media (max-width:900px){.order-side{display:contents}#quoteBox{order:-1}.order-side>:not(#quoteBox){order:1}}
 /* ================= MESSAGES (order page and admin) ================= */
 .order-main{display:grid;gap:24px;min-width:0}
 .msgs h2{margin-bottom:0}
