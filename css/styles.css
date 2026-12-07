@@ -103,21 +103,28 @@ h1 .line{display:block;white-space:nowrap}
 .demo-inputs{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-bottom:16px}
 .demo-inputs label{font-size:.8rem;color:var(--muted)}
 .demo-inputs input{padding:9px 11px;font-size:.92rem}
+.demo-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.swatches{display:flex;gap:6px;border:0;padding:0 0 6px}
+.swatches label{display:block;cursor:pointer}
+.swatches input{position:absolute;opacity:0;width:1px;height:1px}
+.swatches span:not(.sr-only){display:block;width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--paper),0 0 0 3px transparent;transition:box-shadow .15s}
+.swatches input:checked+span{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--ink)}
+.swatches input:focus-visible+span{outline:2px solid var(--gold);outline-offset:4px}
 .tabs{display:flex;border:1px solid var(--line);border-bottom:0;border-radius:var(--r) var(--r) 0 0;width:max-content;overflow:hidden}
 .tabs button{font:400 .82rem var(--body);background:none;border:0;color:var(--muted);padding:7px 14px;cursor:pointer}
 .tabs button+button{border-left:1px solid var(--line)}
 .tabs button[aria-selected="true"]{background:var(--field);color:var(--ink)}
 .code{background:var(--field);border:1px solid var(--line);padding:16px 18px;font:400 .8rem/1.75 var(--mono);color:var(--muted);overflow:auto;min-height:238px;white-space:pre-wrap;word-break:break-word}
-.code .t{color:var(--gold)}.code .a{color:var(--leaf)}.code .s{color:#E0DEF4}.code .x{color:var(--ink)}
-.frame{position:relative;border:1px solid var(--line);background:var(--field);overflow:hidden}
+.code .c{color:var(--c)}.code .t{color:var(--gold)}.code .a{color:var(--leaf)}.code .s{color:#E0DEF4}.code .x{color:var(--ink)}
+.frame{--brand:var(--leaf);position:relative;border:1px solid var(--line);background:var(--field);overflow:hidden}
 .frame-bar{padding:8px 12px;border-bottom:1px solid var(--line);font:400 .74rem var(--mono);color:var(--muted)}
 .frame-body{padding:18px 20px 24px;display:grid;gap:12px}
 .f-nav{display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
 .f-nav b{font-family:var(--display);font-size:1rem}
-.f-nav i{font-style:normal;font-size:.76rem;border:1px solid var(--leaf);color:var(--leaf);padding:3px 10px;border-radius:var(--r);font-weight:600}
+.f-nav i{font-style:normal;font-size:.76rem;border:1px solid var(--brand);color:var(--brand);padding:3px 10px;border-radius:var(--r);font-weight:600}
 .f-h{font:800 1.7rem/1.08 var(--display);letter-spacing:-.03em;min-height:2.16em;overflow-wrap:anywhere}
 .f-p{font-size:.88rem;color:var(--muted)}
-.f-btn{justify-self:start;background:var(--leaf);color:var(--stone);font-weight:600;font-size:.86rem;padding:8px 16px;border-radius:var(--r)}
+.f-btn{justify-self:start;background:var(--brand);color:var(--stone);font-weight:600;font-size:.86rem;padding:8px 16px;border-radius:var(--r)}
 .skeleton{position:absolute;inset:31px 0 0;background:var(--field);padding:18px 20px;display:none;gap:14px;align-content:start}
 .skeleton i{display:block;height:14px;background:linear-gradient(90deg,#222 0,#2E2E2E 50%,#222 100%) 0 0/200% 100%;animation:shimmer 1s linear infinite}
 .skeleton i:nth-child(2){height:40px;width:85%}

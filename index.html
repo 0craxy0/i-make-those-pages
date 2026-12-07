@@ -51,14 +51,24 @@
     </div>
 
     <div class="demo">
-      <p class="demo-label">Try it. Type your startup in.</p>
+      <p class="demo-label">Try it. Type your startup in and pick a colour.</p>
       <div class="demo-inputs">
         <label>Name<input id="dName" value="Fernway" maxlength="24" autocomplete="off"></label>
         <label>What it does<input id="dLine" value="Expenses sorted before the van's back." maxlength="60" autocomplete="off"></label>
       </div>
-      <div class="tabs" role="tablist" aria-label="Demo view">
-        <button type="button" role="tab" id="tabPreview" aria-selected="true" aria-controls="frame">Preview</button>
-        <button type="button" role="tab" id="tabCode" aria-selected="false" aria-controls="codePanel" tabindex="-1">Code</button>
+      <div class="demo-row">
+        <div class="tabs" role="tablist" aria-label="Demo view">
+          <button type="button" role="tab" id="tabPreview" aria-selected="true" aria-controls="frame">Preview</button>
+          <button type="button" role="tab" id="tabCode" aria-selected="false" aria-controls="codePanel" tabindex="-1">Code</button>
+        </div>
+        <fieldset class="swatches">
+          <legend class="sr-only">Brand colour</legend>
+          <label title="Green"><input type="radio" name="dColor" value="#44CF6E" checked><span style="--c:#44CF6E"></span><span class="sr-only">Green</span></label>
+          <label title="Orange"><input type="radio" name="dColor" value="#FF8A4C"><span style="--c:#FF8A4C"></span><span class="sr-only">Orange</span></label>
+          <label title="Blue"><input type="radio" name="dColor" value="#5AB0FF"><span style="--c:#5AB0FF"></span><span class="sr-only">Blue</span></label>
+          <label title="Pink"><input type="radio" name="dColor" value="#FF7AB6"><span style="--c:#FF7AB6"></span><span class="sr-only">Pink</span></label>
+          <label title="Yellow"><input type="radio" name="dColor" value="#F5D547"><span style="--c:#F5D547"></span><span class="sr-only">Yellow</span></label>
+        </fieldset>
       </div>
       <pre class="code" id="codePanel" role="tabpanel" aria-labelledby="tabCode" hidden><code id="codeOut"></code></pre>
       <div class="frame" id="frame" role="tabpanel" aria-labelledby="tabPreview" aria-live="polite">

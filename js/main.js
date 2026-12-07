@@ -6,6 +6,7 @@ if (yr) yr.textContent = new Date().getFullYear();
 
 // Code tab: the actual HTML for the preview, highlighted
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+let brand = "#44CF6E";
 function renderCode(name, line) {
   const out = $("codeOut");
   if (!out) return;
@@ -14,6 +15,7 @@ function renderCode(name, line) {
   const a = (k, v) => ` <span class="a">${k}</span>=<span class="s">"${esc(v)}"</span>`;
   const x = s => `<span class="x">${esc(s)}</span>`;
   out.innerHTML = [
+    `${t("style")}:root { --brand: <span class="c" style="--c:${brand}">${brand}</span>; }${c("style")}`,
     `${t("header")}`,
     `  ${t("a", a("class", "logo"))}${x(name)}${c("a")}`,
     `  ${t("a", a("class", "btn") + a("href", "#start"))}${x("Get started")}${c("a")}`,
@@ -37,6 +39,11 @@ if (tabP && tabC) {
   }));
 }
 if ($("dName")) renderCode($("dName").value, $("dLine").value);
+document.querySelectorAll('input[name="dColor"]').forEach(r => r.addEventListener("change", () => {
+  brand = r.value;
+  $("frame").style.setProperty("--brand", brand);
+  renderCode($("dName").value.trim() || "Your startup", $("dLine").value.trim() || "Say what you do in one line.");
+}));
 
 // Live demo: type a startup in, the page rebuilds
 const frame = $("frame");
