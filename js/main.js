@@ -123,3 +123,25 @@ if (mcta) {
   const io = new IntersectionObserver(es => es.forEach(e => { seen[e.target.id === "contact" ? "contact" : "hero"] = e.isIntersecting; upd(); }));
   io.observe(document.querySelector(".hero-wrap")); io.observe($("contact"));
 }
+
+// How it works: each step shows that stage of an example order page
+const how = document.querySelector(".how-steps");
+if (how) {
+  const tabs = [...how.querySelectorAll('[role="tab"]')];
+  const panel = $("orderPreview");
+  const pick = (tab, focus) => {
+    tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    panel.dataset.stage = tab.dataset.stage;
+    panel.setAttribute("aria-labelledby", tab.id);
+    if (focus) tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => pick(t));
+    t.addEventListener("keydown", e => {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); }
+      else if (e.key === "Home") { e.preventDefault(); pick(tabs[0], true); }
+      else if (e.key === "End") { e.preventDefault(); pick(tabs[tabs.length - 1], true); }
+    });
+  });
+}

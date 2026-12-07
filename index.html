@@ -145,23 +145,66 @@
         <h2>How it works</h2>
         <p class="lead">Loads of people online promise a site then vanish. Here's how I work instead.</p>
       </div>
-      <ol class="steps">
-        <li>
-          <span class="step-num">01</span>
-          <h3>Order and get a quote</h3>
-          <p>Tell me what your startup does and who it's for. You get your own order page with a fixed quote. Pay half to start.</p>
-        </li>
-        <li>
-          <span class="step-num">02</span>
-          <h3>Check the draft</h3>
-          <p>You get a live preview link. Point at what you want changed and I change it. Happy with it? Pay the other half.</p>
-        </li>
-        <li>
-          <span class="step-num">03</span>
-          <h3>Go live</h3>
-          <p>I hand over the finished page and the code. Put it on your own domain. It's yours outright.</p>
-        </li>
-      </ol>
+      <div class="how">
+        <div class="how-steps" role="tablist" aria-label="Steps" aria-orientation="vertical">
+          <button type="button" role="tab" class="how-step" id="howTab1" aria-selected="true" aria-controls="orderPreview" data-stage="1">
+            <span class="step-num">01</span>
+            <span class="how-title">Order and get a quote</span>
+            <span class="how-desc">Tell me what your startup does and who it's for. You get your own order page with a fixed quote. Pay half to start.</span>
+          </button>
+          <button type="button" role="tab" class="how-step" id="howTab2" aria-selected="false" aria-controls="orderPreview" data-stage="2" tabindex="-1">
+            <span class="step-num">02</span>
+            <span class="how-title">Check the draft</span>
+            <span class="how-desc">You get a live preview link. Say what you want changed and I change it. Happy with it? Pay the other half.</span>
+          </button>
+          <button type="button" role="tab" class="how-step" id="howTab3" aria-selected="false" aria-controls="orderPreview" data-stage="3" tabindex="-1">
+            <span class="step-num">03</span>
+            <span class="how-title">Go live</span>
+            <span class="how-desc">I hand over the finished page and the code. Put it on your own domain. It's yours outright.</span>
+          </button>
+        </div>
+
+        <div class="op" id="orderPreview" role="tabpanel" aria-labelledby="howTab1" data-stage="1">
+          <div class="op-bar"><span>Your order page</span><span class="op-tag">Example: Fernway, made up</span></div>
+          <div class="op-body">
+            <div class="op-head">
+              <p class="op-ref">Order IMTP-0042</p>
+              <p class="op-h"><span data-on="1">Your quote's ready</span><span data-on="2">Your draft's ready</span><span data-on="3">Done. It's yours.</span></p>
+            </div>
+            <ol class="op-steps" aria-label="Progress">
+              <li class="d1"><i aria-hidden="true"></i>Order received</li>
+              <li class="d1"><i aria-hidden="true"></i>Quote ready</li>
+              <li class="c1 d2"><i aria-hidden="true"></i>Deposit paid</li>
+              <li class="d2"><i aria-hidden="true"></i>Build the page</li>
+              <li class="d2"><i aria-hidden="true"></i>Draft ready</li>
+              <li class="c2 d3"><i aria-hidden="true"></i>Rest paid</li>
+              <li class="d3"><i aria-hidden="true"></i>Handover</li>
+            </ol>
+            <div class="op-side">
+              <div class="op-card" data-on="1">
+                <p class="op-label">Your quote</p>
+                <p class="op-price">£180</p>
+                <p class="op-row"><span>Deposit to start</span><b>£90</b></p>
+                <p class="op-row"><span>Rest, after the draft</span><b>£90</b></p>
+                <span class="op-btn">Pay £90 deposit</span>
+              </div>
+              <div class="op-card" data-on="2">
+                <p class="op-label">Messages</p>
+                <p class="op-msg mine">Can the headline be bigger?</p>
+                <p class="op-msg">Done. Refresh the draft and have a look.</p>
+                <span class="op-btn">Approve and pay £90</span>
+              </div>
+              <div class="op-card" data-on="3">
+                <p class="op-label">Handed over</p>
+                <p class="op-row"><span>Paid</span><b>£180</b></p>
+                <p class="op-file">fernway/index.html</p>
+                <p class="op-file">fernway/styles.css</p>
+                <p class="op-note">Yours to put anywhere.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <dl class="deal" aria-label="The deal">
         <div><dt>No surprise fees</dt><dd>If a change would cost extra, I tell you before I do it.</dd></div>
         <div><dt>No logins</dt><dd>I never ask for your passwords or account details.</dd></div>
