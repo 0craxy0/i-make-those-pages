@@ -7,7 +7,7 @@ The voice stays blunt and friendly ("Your startup needs a page. I make those.").
 
 ## Rules
 - **One moving thing.** The ASCII sunset in the hero is the only animation on the home page, apart from the demo's loading shimmer and small hover changes. Don't add scroll effects, cursor effects, marquees or pinned sections. If a new idea needs motion to work, the idea isn't clear enough yet.
-- Purple is the only accent. The only other hue is the green inside the demo preview.
+- Purple is the only accent. Other hues only appear inside previews of a buyer's page: the demo's brand colour (green by default, or the swatch you pick) and the green "paid" note in the order page preview.
 - Structure comes from 1px `--line` rules and plain spacing. No cards inside cards, no glows, no glass, no drop shadows.
 - No emoji, fake testimonials, made-up stats or fake terminals. The code tab shows the real HTML of the preview.
 - "This page, measured" figures must be true. Re-measure after any change (see Weight).
@@ -30,7 +30,7 @@ The voice stays blunt and friendly ("Your startup needs a page. I make those.").
 ## Type
 - Display: Bricolage Grotesque 700/800, tracking -0.03em.
 - Body: Instrument Sans 400 and 600, 17px. (500 was dropped to save a font file.)
-- Labels, step numbers, the hero's small print, code: JetBrains Mono 400.
+- Labels, step numbers, the hero's small print, code: JetBrains Mono 400, subset to ASCII plus £ and curly quotes (21 KB to 5 KB). Add characters to the subset if a label needs them.
 All self-hosted in `assets/fonts/`.
 
 ## Shape
@@ -42,15 +42,16 @@ All self-hosted in `assets/fonts/`.
 
 ## Home page, top to bottom
 1. **Sticky top bar**: logo, four section links, "Get a quote".
-2. **Hero**: three-line headline, one-line pitch, two CTAs, two mono lines on how paying works. The live demo on the right: type a name and a line, see the page and its HTML.
+2. **Hero**: three-line headline, one-line pitch, two CTAs, two mono lines on price and how paying works ("£100 to £300, fixed before you pay", the range quotes are set in per ORDERS.md). The live demo on the right: type a name and a line, pick a brand colour, see the page and its real HTML (the colour shows up as a `--brand` variable).
 3. **What you get**: a 3×2 ruled grid. Mono label, title or figure, one line.
 4. **Example pages**: three made-up orders with their quotes. Static screenshots in `assets/work/`, so the home page doesn't load three whole sites. Re-shoot them if an example changes (1280×880 viewport, saved at 800×550 WebP).
-5. **How it works**: the "promise a site then vanish" line, three numbered columns on the raised band, then a strip of three promises that aren't said anywhere else (no surprise fees, no logins, open work). "The deal" used to be its own section; it repeated the steps, so it was folded in.
-6. **Contact**: pitch and email on the left (sticky on desktop), plain order form on a raised panel on the right. "Tell me about it" is a plain textarea.
-7. **Footer**: the huge "I make those." sign-off.
+5. **How it works**: the "promise a site then vanish" line on the raised band. The three steps are tabs; each one switches an example order page (real step names and headlines from `js/order.js`) to that stage: quote, draft with a message, handover. On phones the unpicked steps collapse to one line. Then a strip of three promises that aren't said anywhere else (no surprise fees, no logins, open work). "The deal" used to be its own section; it repeated the steps, so it was folded in.
+6. **Questions**: five answers in plain `<details>`, all from facts in the terms and order flow: price, what to send, draft changes, editing it yourself, hosting. Don't add an answer the site can't back up (no turnaround time until there's a real one).
+7. **Contact**: pitch and email on the left (sticky on desktop), plain order form on a raised panel on the right. "Tell me about it" is a plain textarea.
+8. **Footer**: the huge "I make those." sign-off.
 
 ## Weight
-Everything the home page loads, fonts and example pictures included: about 249 KB uncompressed (measured December 2026, was about 800 KB). The bento figure says "<250 KB". Measure by loading the page in a browser, scrolling to the bottom and adding up every response body.
+Everything the home page loads, fonts and example pictures included: about 245 KB uncompressed (measured December 2026, was about 800 KB). The bento figure says "<250 KB". Measure by loading the page in a browser, scrolling to the bottom and adding up every response body.
 
 Files the home page loads: `index.html`, `css/styles.css`, `js/main.js`, `js/consent.js`, `js/gradient-ascii.js`, four fonts, the logo SVGs, one icon and three example screenshots.
 
