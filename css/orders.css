@@ -20,7 +20,7 @@
 .checklist .txt{display:grid}
 .checklist small{color:var(--muted);font-size:.82rem}
 .checklist li.current strong{color:var(--gold)}
-.checklist li:not(.done):not(.current) strong{color:var(--muted);font-weight:500}
+.checklist li:not(.done):not(.current) strong{color:var(--muted);font-weight:400}
 
 .price{font:800 clamp(2.4rem,5vw,3.2rem)/1 var(--display);letter-spacing:-.03em;margin-bottom:12px}
 .split-pay{list-style:none;margin:16px 0;border-top:1px solid var(--line)}
@@ -38,7 +38,7 @@
 .order-list button{all:unset;box-sizing:border-box;display:grid;gap:2px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;font-size:.9rem}
 .order-list button:focus-visible{outline:3px solid var(--gold)}
 .order-list button.on{border-color:var(--sun);background:var(--field)}
-.order-list button.attention strong::after{content:"  needs you";color:var(--gold);font-weight:500;font-size:.78rem}
+.order-list button.attention strong::after{content:"  needs you";color:var(--gold);font-weight:400;font-size:.78rem}
 .order-list span,.order-list small{color:var(--muted)}
 .tag{font-size:.8rem;border:1px solid var(--line);border-radius:var(--r);padding:3px 8px;color:var(--gold);white-space:nowrap}
 .who{margin-top:4px}
@@ -60,7 +60,7 @@
 /* SlideCommit (order page payments) */
 .slide-commit{--sc-track:#161616;--sc-ink:#DADADA;--sc-ok:var(--leaf);--sc-no:#FB464C;position:relative;display:block;width:100%;max-width:380px;height:56px;margin:8px 0 12px}
 .slide-commit__track{position:relative;width:100%;height:100%;border-radius:28px;background:var(--sc-track);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.slide-commit__label{position:absolute;inset:0;display:grid;place-items:center;padding-left:48px;font-size:.92rem;font-weight:500;white-space:nowrap;pointer-events:none}
+.slide-commit__label{position:absolute;inset:0;display:grid;place-items:center;padding-left:48px;font-size:.92rem;font-weight:400;white-space:nowrap;pointer-events:none}
 .slide-commit__text{grid-area:1/1;color:color-mix(in srgb,var(--sc-ink) 60%,transparent);transition:opacity .2s,filter .2s;opacity:calc(1 - var(--sc-progress,0)*1.4)}
 .slide-commit__text--error{color:var(--sc-no);opacity:0}
 .slide-commit[data-phase=error] .slide-commit__text--plain{opacity:0}

@@ -27,6 +27,7 @@ const tabP = $("tabPreview"), tabC = $("tabCode");
 if (tabP && tabC) {
   const show = code => {
     tabP.setAttribute("aria-selected", String(!code)); tabC.setAttribute("aria-selected", String(code));
+    tabP.tabIndex = code ? -1 : 0; tabC.tabIndex = code ? 0 : -1;
     $("codePanel").hidden = !code; $("frame").hidden = code;
   };
   tabP.addEventListener("click", () => show(false));
@@ -36,17 +37,6 @@ if (tabP && tabC) {
   }));
 }
 if ($("dName")) renderCode($("dName").value, $("dLine").value);
-
-// Magnetic buttons (desktop pointers only)
-if (matchMedia("(pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll("[data-magnet]").forEach(el => {
-    el.addEventListener("pointermove", e => {
-      const r = el.getBoundingClientRect();
-      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-    });
-    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-  });
-}
 
 // Live demo: type a startup in, the page rebuilds
 const frame = $("frame");
@@ -99,7 +89,7 @@ if (form) {
     const bad = fields.filter(el => !check(el));
     if (bad.length) { bad[0].focus(); return; }
     const btn = $("sendBtn");
-    const labelNode = (btn.querySelector(".specular-button__label") || btn).firstChild;
+    const labelNode = btn.firstChild;
     const label = labelNode.textContent;
     btn.disabled = true; btn.classList.add("busy");
     labelNode.textContent = "Sending your order ";
@@ -133,18 +123,3 @@ if (mcta) {
   const io = new IntersectionObserver(es => es.forEach(e => { seen[e.target.id === "contact" ? "contact" : "hero"] = e.isIntersecting; upd(); }));
   io.observe(document.querySelector(".hero-wrap")); io.observe($("contact"));
 }
-
-// Compact bar once the hero's scrolled away
-const minibar = $("minibar");
-if (minibar) {
-  new IntersectionObserver(([e]) => {
-    const on = !e.isIntersecting;
-    minibar.classList.toggle("show", on);
-    minibar.setAttribute("aria-hidden", on ? "false" : "true");
-    minibar.querySelectorAll("a").forEach(a => a.tabIndex = on ? 0 : -1);
-  }, { rootMargin: "-80px 0px 0px 0px" }).observe(document.querySelector(".hero-wrap"));
-}
-
-
-// Example pages: scale each live preview to fit its card
-(function(){const shots=document.querySelectorAll('.work-shot');if(!shots.length)return;const fit=()=>shots.forEach(s=>s.style.setProperty('--work-scale',s.clientWidth/1280));fit();addEventListener('resize',fit)})();
