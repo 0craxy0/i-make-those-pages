@@ -161,23 +161,23 @@ h1 .line{display:block;white-space:nowrap}
 .step-num{font:400 .8rem var(--mono);color:var(--gold)}
 .steps p{color:var(--muted)}
 
-/* ---------- the deal ---------- */
-.deal{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
-.deal div{padding:22px 0 26px;border-top:1px solid var(--line)}
-.deal dt{font:700 1.15rem var(--display);letter-spacing:-.01em}
-.deal dd{color:var(--muted);margin-top:6px}
+/* ---------- the deal (under the steps) ---------- */
+.deal{display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px;margin-top:64px;padding:24px 28px;background:var(--stone);border:1px solid var(--line);border-radius:var(--card-r)}
+.deal div{padding:4px 0}
+.deal dt{font:700 1.05rem var(--display);letter-spacing:-.01em}
+.deal dd{color:var(--muted);margin-top:4px;font-size:.95rem}
 .deal a{color:var(--ink);text-underline-offset:3px}
 .deal a:hover{color:var(--gold)}
 
 /* ---------- contact ---------- */
-.contact-wrap{background:var(--paper);border-top:1px solid var(--line)}
+.contact-wrap{background:var(--stone)}
 .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start;padding-top:120px;padding-bottom:120px}
 .contact-text{position:sticky;top:112px}
 .contact .sub{margin:20px 0 28px}
 .contact-alt{color:var(--muted)}
 .mail{display:inline-block;font-weight:600;color:var(--ink);text-underline-offset:4px;word-break:break-all}
 .mail:hover{color:var(--gold)}
-.form{background:var(--stone);border:1px solid var(--line);border-radius:var(--card-r);padding:32px;display:grid;gap:18px}
+.form{background:var(--paper);border:1px solid var(--line);border-radius:var(--card-r);padding:32px;display:grid;gap:18px}
 .form .btn{justify-self:start}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .opt{color:var(--muted);font-weight:400;font-size:.8rem}
@@ -263,6 +263,7 @@ details[open]>summary{margin-bottom:10px}
   .section-tight{padding-top:0}
   .section-head{gap:12px;margin-bottom:36px}
   .spec,.work-grid,.steps,.deal{grid-template-columns:1fr}
+  .deal{row-gap:16px;margin-top:48px}
   .spec li{min-height:0}
   .steps{gap:28px}
   .contact{gap:40px;padding-top:88px;padding-bottom:88px}
@@ -272,7 +273,7 @@ details[open]>summary{margin-bottom:10px}
   .consent{left:12px;right:12px;bottom:12px;max-width:none}
 }
 @media (min-width:600px) and (max-width:900px){
-  .spec,.deal{grid-template-columns:1fr 1fr}
+  .spec{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){
   .row,.demo-inputs{grid-template-columns:1fr}
