@@ -20,9 +20,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 
 <header class="top" id="top">
   <nav class="wrap nav" aria-label="Main">
@@ -37,7 +39,7 @@
   </nav>
 </header>
 
-<section class="hero-wrap" aria-labelledby="heroTitle">
+<section class="hero-wrap" id="content" tabindex="-1" aria-labelledby="heroTitle">
   <div class="wrap hero">
     <div class="hero-text">
       <h1 id="heroTitle"><span class="line">Your startup</span> <span class="line">needs a page.</span> <span class="line">I make those.</span></h1>
@@ -90,12 +92,12 @@
       </li>
       <li>
         <span class="spec-label">Words</span>
-        <p class="rewrite" aria-label="Example rewrite"><s>Synergising expense workflows.</s> <span>Expenses, sorted.</span></p>
+        <p class="rewrite"><s>Synergising expense workflows.</s> <span>Expenses, sorted.</span></p>
         <p>I help you say what you do, in words your customers already use.</p>
       </li>
       <li>
         <span class="spec-label">Screens</span>
-        <h3>Checked on real phones</h3>
+        <h3>Checked on real screens</h3>
         <p>Phones, tablets and laptops, before you see the draft.</p>
       </li>
       <li>
