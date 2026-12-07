@@ -1,4 +1,4 @@
-/* Order page and admin only: progress checklist, quote, payments (Slide Commit), messages, admin list.
+/* Order page and admin only: progress checklist, quote, payments, messages, admin list.
    Loaded after styles.css on order.html and admin.html, so the homepage never downloads it. */
 .order{padding-top:48px;padding-bottom:96px;display:grid;gap:24px}
 .order-loading{color:var(--muted);padding:80px 0}
@@ -57,31 +57,6 @@
 .admin-steps input[type=checkbox]{width:20px;height:20px;flex:none;padding:0;margin:0;accent-color:var(--sun)}
 .admin-steps label{display:flex;flex-direction:row;justify-content:flex-start;font-size:.95rem}
 @media (max-width:900px){.order-side{order:-1}}
-/* SlideCommit (order page payments) */
-.slide-commit{--sc-track:#161616;--sc-ink:#DADADA;--sc-ok:var(--leaf);--sc-no:#FB464C;position:relative;display:block;width:100%;max-width:380px;height:56px;margin:8px 0 12px}
-.slide-commit__track{position:relative;width:100%;height:100%;border-radius:28px;background:var(--sc-track);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.slide-commit__label{position:absolute;inset:0;display:grid;place-items:center;padding-left:48px;font-size:.92rem;font-weight:400;white-space:nowrap;pointer-events:none}
-.slide-commit__text{grid-area:1/1;color:color-mix(in srgb,var(--sc-ink) 60%,transparent);transition:opacity .2s,filter .2s;opacity:calc(1 - var(--sc-progress,0)*1.4)}
-.slide-commit__text--error{color:var(--sc-no);opacity:0}
-.slide-commit[data-phase=error] .slide-commit__text--plain{opacity:0}
-.slide-commit[data-phase=error] .slide-commit__text--error{opacity:1}
-.slide-commit__fill{position:absolute;left:0;top:0;bottom:0;width:56px;border-radius:28px;background:rgba(168,139,250,.14);pointer-events:none}
-.slide-commit__handle{position:absolute;top:4px;left:4px;width:48px;height:48px;border-radius:24px;background:var(--sc-ink);color:#1E1E1E;display:grid;place-items:center;cursor:grab;outline:none;z-index:2;transition:background-color .2s}
-.slide-commit__handle:focus-visible{box-shadow:0 0 0 3px var(--gold)}
-.slide-commit[data-held] .slide-commit__handle{cursor:grabbing}
-.slide-commit__arrow,.slide-commit__spin{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s}
-.slide-commit__spin{opacity:0}
-.slide-commit[data-phase=pending] .slide-commit__arrow{opacity:0}
-.slide-commit[data-phase=pending] .slide-commit__spin{opacity:1}
-.slide-commit__spinner{animation:sc-spin .8s linear infinite}
-@keyframes sc-spin{to{transform:rotate(360deg)}}
-.slide-commit[data-phase=error] .slide-commit__handle{background:var(--sc-no);color:#fff}
-.slide-commit__done{position:absolute;inset:4px;border-radius:24px;background:var(--sc-ok);color:#0f1f15;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;opacity:0;transform:scale(.95);transition:opacity .25s,transform .45s var(--rb-spring);pointer-events:none;z-index:3}
-.slide-commit[data-phase=done] .slide-commit__done{opacity:1;transform:none}
-.slide-commit.shake{animation:sc-shake .45s cubic-bezier(.36,.07,.19,.97)}
-@keyframes sc-shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-.slide-commit__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.slide-commit__spinner{animation:none}.slide-commit.shake{animation:none}}
 /* ================= MESSAGES (order page and admin) ================= */
 .order-main{display:grid;gap:24px;min-width:0}
 .msgs h2{margin-bottom:0}

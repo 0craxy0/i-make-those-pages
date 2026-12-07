@@ -72,8 +72,8 @@
         a.className = "link"; a.textContent = "See your draft";
         const wrap = document.createElement("p"); wrap.append(a); q.append(wrap);
       }
-      if (o.status === "quoted") payButton(q, "deposit", `Slide to pay ${gbp(o.deposit_pence)} deposit`);
-      if (o.status === "draft_ready") payButton(q, "balance", `Slide to approve and pay ${gbp(o.balance_pence)}`);
+      if (o.status === "quoted") payButton(q, "deposit", `Pay ${gbp(o.deposit_pence)} deposit`);
+      if (o.status === "draft_ready") payButton(q, "balance", `Approve and pay ${gbp(o.balance_pence)}`);
       if (o.status === "quoted" || o.status === "draft_ready") {
         p("Payments go through Stripe. I never see your card details.", "fine");
         const agree = document.createElement("p"); agree.className = "fine";
@@ -90,23 +90,13 @@
       const res = await fetch(`${API}/pay`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, kind }) });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.url) throw new Error(data.error || "Couldn't start the payment.");
-      setTimeout(() => { location.href = data.url; }, 450);
+      location.href = data.url;
     };
-    if (window.RB) {
-      const host = document.createElement("div");
-      parent.append(host, err);
-      window.RB.slideCommit(host, {
-        label: text, doneLabel: "Opening secure checkout", errorLabel: "Couldn't start the payment",
-        onConfirm: startPay,
-        onError: e => { err.textContent = e.message; err.hidden = false; }
-      });
-      return;
-    }
     const b = document.createElement("button");
     b.type = "button"; b.className = "btn"; b.textContent = text;
     b.addEventListener("click", async () => {
-      b.disabled = true;
-      try { await startPay(); } catch (e) { err.textContent = e.message; err.hidden = false; b.disabled = false; }
+      b.disabled = true; b.textContent = "Opening secure checkout…";
+      try { await startPay(); } catch (e) { err.textContent = e.message; err.hidden = false; b.disabled = false; b.textContent = text; }
     });
     parent.append(b, err);
   }
