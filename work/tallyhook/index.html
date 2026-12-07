@@ -67,7 +67,9 @@ th:first-child,td:first-child{padding-left:0}
 thead th{font-size:15px;font-weight:500;color:var(--soft);vertical-align:bottom}
 thead th strong{display:block;font-size:30px;color:var(--ink);letter-spacing:-.03em;font-weight:800}
 td.y{color:var(--stamp);font-weight:700}
-td.n{color:var(--rule)}
+td.n{color:var(--soft)}
+thead th:not(:first-child),td.y,td.n{width:24%;white-space:nowrap}
+@media (max-width:520px){table{font-size:15px}th,td{padding:12px 8px}thead th strong{font-size:26px}}
 
 .faq{max-width:760px;margin-top:32px}
 details{border-bottom:1px solid var(--rule)}

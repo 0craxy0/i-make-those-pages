@@ -45,10 +45,9 @@ All self-hosted in `assets/fonts/`.
 2. **Hero**: three-line headline, one-line pitch, two CTAs, two mono lines on how paying works. The live demo on the right: type a name and a line, see the page and its HTML.
 3. **What you get**: a 3×2 ruled grid. Mono label, title or figure, one line.
 4. **Example pages**: three made-up orders with their quotes. Static screenshots in `assets/work/`, so the home page doesn't load three whole sites. Re-shoot them if an example changes (1280×880 viewport, saved at 800×550 WebP).
-5. **How it works**: three numbered columns on the raised band.
-6. **The deal**: six short promises in a ruled grid.
-7. **Contact**: pitch and email on the left (sticky on desktop), plain order form on the right. "Tell me about it" is a plain textarea.
-8. **Footer**: the huge "I make those." sign-off.
+5. **How it works**: the "promise a site then vanish" line, three numbered columns on the raised band, then a strip of three promises that aren't said anywhere else (no surprise fees, no logins, open work). "The deal" used to be its own section; it repeated the steps, so it was folded in.
+6. **Contact**: pitch and email on the left (sticky on desktop), plain order form on a raised panel on the right. "Tell me about it" is a plain textarea.
+7. **Footer**: the huge "I make those." sign-off.
 
 ## Weight
 Everything the home page loads, fonts and example pictures included: about 249 KB uncompressed (measured December 2026, was about 800 KB). The bento figure says "<250 KB". Measure by loading the page in a browser, scrolling to the bottom and adding up every response body.
@@ -71,6 +70,7 @@ Don't bring these back without a reason that beats the one below.
 - **Slide-to-pay** on the order page: Stripe Checkout already asks for confirmation. A normal button is faster and works better with a mouse.
 - **Live iframes for the example cards**: three whole sites loading and running inside the home page. Replaced with screenshots.
 - **Duplicate sticky mini bar**: the top bar is sticky now.
+- **Separate "The deal" section**: the payment terms were on the page four times. Say each thing once.
 
 ## Logo
 A violet page with a folded corner and a sun rising from its bottom corner.
