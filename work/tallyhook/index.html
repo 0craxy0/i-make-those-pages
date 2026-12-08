@@ -72,6 +72,7 @@ th:first-child,td:first-child{padding-left:0}
 thead th{font-size:15px;font-weight:600;vertical-align:bottom;border-bottom:2px solid var(--ink)}
 thead th strong{display:block;font-stretch:62%;font-size:56px;line-height:1;color:var(--pen);font-weight:800;margin:6px 0 2px}
 thead th span{font-weight:400;color:var(--soft)}
+thead td{border-bottom:2px solid var(--ink)}
 td.y{color:var(--stamp);font-weight:700}
 td.n{color:var(--soft)}
 thead th:not(:first-child),td.y,td.n{width:24%;white-space:nowrap}
@@ -95,6 +96,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--soft);display:flex;justify
 </style>
 </head>
 <body>
+<main>
 <div class="top"><div class="wrap">
   <header><a class="logo" href="#">tally<b>hook</b></a><a class="join" href="#join">Join the waitlist</a></header>
 
@@ -136,7 +138,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--soft);display:flex;justify
 <section><div class="wrap split">
   <h2 class="cond">Two plans, £6 or £15 a month</h2>
   <table>
-    <thead><tr><th></th><th>Solo<strong>£6</strong><span>a month</span></th><th>Studio<strong>£15</strong><span>a month</span></th></tr></thead>
+    <thead><tr><td></td><th>Solo<strong>£6</strong><span>a month</span></th><th>Studio<strong>£15</strong><span>a month</span></th></tr></thead>
     <tbody>
       <tr><td>Open invoices</td><td>Up to 20</td><td>Unlimited</td></tr>
       <tr><td>Sends from your own email</td><td class="y">Yes</td><td class="y">Yes</td></tr>
@@ -162,6 +164,7 @@ footer{padding:28px 0 44px;font-size:14px;color:var(--soft);display:flex;justify
   <form class="wl" onsubmit="return join(this)"><input type="email" required placeholder="you@studio.com" aria-label="Your email"><button>Join the waitlist</button></form>
 </div></section>
 
+</main>
 <div class="wrap"><footer><span>Tallyhook</span><span>Concept page by I Make Those Pages. Tallyhook is not a real product.</span></footer></div>
 
 <script>

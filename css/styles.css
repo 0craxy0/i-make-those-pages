@@ -338,6 +338,8 @@ details[open]>summary{margin-bottom:10px}
 }
 @media (min-width:600px) and (max-width:900px){
   .spec{grid-template-columns:1fr 1fr}
+  .work-card{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .work-meta{padding-top:0}
 }
 @media (max-width:520px){
   .op-body{grid-template-columns:1fr;padding:18px}
@@ -351,6 +353,8 @@ details[open]>summary{margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .skeleton i,.btn.busy img{animation:none}
+  .work-shot img,.work-shot{transition:none}
+  .work-card:hover .work-shot img{transform:none}
   .mcta{transition:none}
 }
 .panel h1{font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:10px}
