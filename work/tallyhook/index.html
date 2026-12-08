@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#EEF0F3;--white:#FFFFFF;--ink:#18224A;--soft:#4A5375;--rule:#C9CED8;--stamp:#1E8A4C;--hi:#FFF27A}
+:root{--paper:#FFFFFF;--white:#FFFFFF;--tint:#F4F6FA;--ink:#18224A;--soft:#4A5375;--rule:#DFE3EA;--stamp:#1A7741;--hi:#FFF27A}
 *{box-sizing:border-box;margin:0}
 body{background:var(--paper);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif}
 a{color:inherit}
@@ -21,30 +21,30 @@ header{display:flex;justify-content:space-between;align-items:center;padding:22p
 header a.join{font-weight:500;font-size:15px}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start;padding:48px 0 96px}
-h1{font-size:clamp(40px,5.2vw,64px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;padding:40px 0 64px}
+h1{font-size:clamp(40px,4.8vw,58px);line-height:1.03;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
 .lede{font-size:19px;color:var(--soft);margin:20px 0 28px;max-width:34ch}
 form.wl{display:flex;gap:8px;max-width:420px}
-.wl input{flex:1;min-width:0;padding:13px 14px;border:1.5px solid var(--rule);border-radius:6px;background:var(--white);font:16px inherit;font-family:inherit;color:var(--ink)}
+.wl input{flex:1;min-width:0;padding:13px 14px;border:1.5px solid #C9CED8;border-radius:6px;background:var(--white);font-family:inherit;font-size:16px;color:var(--ink)}
 .wl input:focus{border-color:var(--ink);outline:none}
-button,.btn{font:700 15px inherit;font-family:inherit;background:var(--ink);color:var(--white);border:0;border-radius:6px;padding:13px 18px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button,.btn{font-family:inherit;font-size:15px;font-weight:700;background:var(--ink);color:var(--white);border:0;border-radius:6px;padding:13px 18px;cursor:pointer;text-decoration:none;white-space:nowrap}
 button:hover{background:#243167}
 .fine{font-size:14px;color:var(--soft);margin-top:10px}
 .ok{font-weight:700;color:var(--stamp)}
 
 /* The demo email */
-.mail{background:var(--white);border:1px solid var(--rule);border-radius:10px;position:relative;overflow:hidden}
+.mail{background:var(--tint);border:1px solid var(--rule);border-radius:10px;position:relative;overflow:hidden}
 .mail-head{padding:18px 22px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--soft);display:grid;gap:3px}
 .mail-head b{color:var(--ink);font-weight:500}
-.mail-body{padding:22px;font-size:16px;min-height:228px}
+.mail-body{padding:22px;font-size:16px;min-height:228px;background:var(--white);border-bottom:1px solid var(--rule)}
 .mail-body p+p{margin-top:12px}
 mark{background:linear-gradient(transparent 12%,var(--hi) 12%,var(--hi) 88%,transparent 88%);color:inherit;padding:0 2px}
-.tone{padding:18px 22px;border-top:1px solid var(--rule);background:#F7F8FA}
+.tone{padding:18px 22px}
 .tone label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:8px}
 .tone output{color:var(--soft);font-weight:400}
 input[type=range]{width:100%;accent-color:var(--ink)}
 .stops{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
-.paybar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-top:1px solid var(--rule)}
+.paybar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 22px 18px}
 .paybar span{font-size:14px;color:var(--soft)}
 .paybar button{background:var(--stamp)}
 .stamp{position:absolute;right:28px;top:96px;border:4px solid var(--stamp);color:var(--stamp);font-weight:800;font-size:44px;letter-spacing:.04em;padding:2px 16px;border-radius:8px;transform:rotate(-12deg) scale(1);opacity:0;pointer-events:none;mix-blend-mode:multiply}
@@ -52,16 +52,17 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 @keyframes stamp{0%{opacity:0;transform:rotate(-12deg) scale(2.2)}100%{opacity:.9;transform:rotate(-12deg) scale(1)}}
 
 /* Sections */
-section{padding:88px 0;border-top:1px solid var(--rule)}
-h2{font-size:clamp(30px,3.6vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:20ch}
+section{padding:72px 0 88px}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:800;max-width:20ch;text-wrap:balance}
 .intro{color:var(--soft);max-width:52ch;margin-top:14px}
 ol.steps{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
-ol.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:18px}
-ol.steps li::before{content:counter(s);font-weight:800;font-size:15px;display:block;margin-bottom:10px}
+ol.steps li{counter-increment:s;border-top:1px solid var(--rule);padding-top:18px}
+ol.steps li::before{content:counter(s);font-weight:700;font-size:15px;color:var(--soft);display:block;margin-bottom:8px}
 ol.steps h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
 ol.steps p{color:var(--soft);font-size:16px}
 
-table{width:100%;max-width:760px;border-collapse:collapse;margin-top:40px;font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--rule)}
 th:first-child,td:first-child{padding-left:0}
 thead th{font-size:15px;font-weight:500;color:var(--soft);vertical-align:bottom}
@@ -71,15 +72,15 @@ td.n{color:var(--soft)}
 thead th:not(:first-child),td.y,td.n{width:24%;white-space:nowrap}
 @media (max-width:520px){table{font-size:15px}th,td{padding:12px 8px}thead th strong{font-size:26px}}
 
-.faq{max-width:760px;margin-top:32px}
+.faq{border-top:1px solid var(--rule)}
 details{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:18px}
 details p{color:var(--soft);padding-bottom:18px;max-width:60ch}
 
 .last{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
-footer{padding:32px 0 48px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{padding:28px 0 44px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-@media(max-width:880px){.hero,.last{grid-template-columns:1fr}.hero{gap:40px;padding-top:24px}ol.steps{grid-template-columns:1fr;gap:28px}form.wl{flex-direction:column}.stamp{top:120px;font-size:34px}}
+@media(max-width:880px){.hero,.last,.split{grid-template-columns:1fr}.split{gap:32px}section{padding:56px 0 64px}.hero{gap:40px;padding-top:24px}ol.steps{grid-template-columns:1fr;gap:28px}form.wl{flex-direction:column}.stamp{top:120px;font-size:34px}}
 @media(prefers-reduced-motion:reduce){.stamp.on{animation:none;opacity:.9}}
 </style>
 </head>
@@ -123,7 +124,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);font-size:14px;color
   </ol>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="wrap split">
   <h2>One late invoice costs more than a year of this.</h2>
   <table>
     <thead><tr><th></th><th>Solo<strong>£6</strong>a month</th><th>Studio<strong>£15</strong>a month</th></tr></thead>
@@ -137,7 +138,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--rule);font-size:14px;color
   </table>
 </div></section>
 
-<section><div class="wrap">
+<section><div class="wrap split">
   <h2>Questions people ask first</h2>
   <div class="faq">
     <details><summary>Will my clients know it's automated?</summary><p>The reminders come from your email address, signed with your name, in the tone you picked. They read like you wrote them.</p></details>
