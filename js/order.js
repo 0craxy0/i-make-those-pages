@@ -89,7 +89,7 @@
       err.hidden = true;
       const res = await fetch(`${API}/pay`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, kind }) });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.url) throw new Error(data.error || "Couldn't start the payment.");
+      if (!res.ok || !data.url) throw new Error(data.error || "Couldn't start the payment. Try again, or email me.");
       location.href = data.url;
     };
     const b = document.createElement("button");
