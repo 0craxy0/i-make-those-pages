@@ -12,6 +12,8 @@ The voice stays blunt and friendly ("Your startup needs a page. I make those.").
 - Structure comes from rules (2px ink above each "What you get" item, 1px `--line` elsewhere) and plain spacing. No boxed card grids, no glows, no glass, no drop shadows (the mobile sticky button's shadow is the one exception, so it reads over the violet demo).
 - **No small-label chrome.** No mono or caps labels above headings or items, no slash or middle-dot meta strings. Mono is for code and file names only.
 - The one dark panel is the demo's Code tab (`--code`).
+- **Order and admin pages** follow the same rules: panels are ruled sections (2px ink rule on top, no grey box). On the order page the quote is the violet folded sheet, the page's one loud thing, and the home page's order preview mirrors it.
+- Share image (`assets/og-image.png`) and app icons are the light versions: white ground, ink headline, violet folded sheet. Regenerate them if the look changes.
 - No emoji, fake testimonials, made-up stats or fake terminals. The code tab shows the real HTML of the preview.
 - "This page, measured" figures must be true. Re-measure after any change (see Weight).
 - No em dashes in copy, no "not X, it's Y" lines. Sentence case.

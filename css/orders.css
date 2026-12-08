@@ -80,3 +80,22 @@
 .badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:var(--r);background:var(--sun);color:#fff;font:600 .72rem/1.5 var(--body);font-style:normal;vertical-align:2px}
 @media (max-width:600px){.msg{max-width:92%}}
 .msg .bubble a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+
+/* Light direction (8 Dec): panels are ruled sections, not grey boxes.
+   The quote is the one loud thing: a violet page with a folded corner, like the logo and the home demo. */
+.order .panel,.admin .panel{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:18px 0 0}
+.order .save-link{border-top-color:var(--sun)}
+.order .paid-note{border-top-color:var(--leaf)}
+.order-grid{gap:48px}
+.order-main,.order-side{gap:44px}
+.order #quoteBox{--fold:44px;position:relative;background:var(--sun);color:#fff;border:0;border-radius:var(--card-r);padding:24px;clip-path:polygon(0 0,calc(100% - var(--fold)) 0,100% var(--fold),100% 100%,0 100%)}
+.order #quoteBox::before{content:"";position:absolute;top:0;right:0;width:var(--fold);height:var(--fold);background:linear-gradient(to bottom left,transparent 50%,#CFC3F7 50%);border-bottom-left-radius:6px}
+#quoteBox .muted,#quoteBox .fine,#quoteBox .split-pay li{color:#E9E3FF}
+#quoteBox .split-pay,#quoteBox .split-pay li{border-color:rgb(255 255 255 / .3)}
+#quoteBox .split-pay li strong,#quoteBox a{color:#fff}
+#quoteBox .split-pay li.paid strong{color:#C6F7D6}
+#quoteBox .btn{background:#fff;color:var(--sun)}
+#quoteBox .btn:hover{background:#EEE9FF}
+#quoteBox .err{color:#FFD9DE}
+#quoteBox :focus-visible{outline-color:#fff}
+.admin .unlock.panel{max-width:520px}
