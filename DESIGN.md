@@ -59,7 +59,7 @@ All self-hosted in `assets/fonts/`.
 8. **Footer**: the huge "I make those." sign-off.
 
 ## Weight
-Everything the home page loads, fonts and example pictures included: about 210 KB uncompressed (measured 8 December 2026 after the sunset script went; was about 800 KB in November). The bento figure says "<250 KB". Measure by loading the page in a browser, scrolling to the bottom and adding up every response body.
+Everything the home page loads, fonts and example pictures included: about 210 KB uncompressed (measured 8 December 2026 after the sunset script went; was about 800 KB in November). The "What you get" figure says "<250 KB". Measure by loading the page in a browser, scrolling to the bottom and adding up every response body.
 
 Files the home page loads: `index.html`, `css/styles.css`, `js/main.js`, `js/consent.js`, four fonts, the logo SVGs, one icon and three example screenshots.
 
