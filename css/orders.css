@@ -46,7 +46,7 @@
 .admin-steps input:disabled+span{color:var(--muted)}
 .quote-form{margin-top:22px;display:grid;gap:12px}
 .quote-form label{margin-bottom:10px}
-.danger{color:#FB464C;margin-top:18px}
+.danger{color:var(--error);margin-top:18px}
 .status-msg{min-height:1.2em;color:var(--gold)}
 
 @media (max-width:900px){
@@ -67,7 +67,7 @@
 .msg .bubble{background:var(--field);border:1px solid var(--line);border-radius:12px 12px 12px 4px;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;line-height:1.5;color:var(--ink)}
 .msg small{color:var(--muted);font-size:.78rem;padding:0 4px}
 .msg.mine{align-self:flex-end;justify-items:end;transform-origin:bottom right}
-.msg.mine .bubble{background:rgb(123 83 230 / .16);border-color:rgb(168 139 250 / .4);border-radius:12px 12px 4px 12px}
+.msg.mine .bubble{background:rgb(106 63 224 / .1);border-color:rgb(106 63 224 / .35);border-radius:12px 12px 4px 12px}
 .msg .seen{color:var(--gold);margin-top:-2px}
 .composer{display:grid;gap:10px;margin-top:12px}
 .thread+.composer{margin-top:0}

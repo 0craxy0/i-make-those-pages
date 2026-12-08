@@ -1,36 +1,42 @@
 # DESIGN.md: I Make Those Pages
 
-Theme: **a quiet, well-made document.** Obsidian dark colours, one violet accent, plain-spoken copy.
-The page should feel calm and sure of itself. It shows its craft by being fast, clear and honest, not by moving.
+Theme: **a plain white page with one violet page on it.** Black ink on white, one violet, plain-spoken copy.
+The site shows its craft by being fast, clear and honest. The one loud thing is the hero demo, which sits on a violet sheet with a folded corner, the same shape as the logo: the thing I make, shown as the thing I make.
 
-The voice stays blunt and friendly ("Your startup needs a page. I make those."). The look stays dark, violet and a bit developer. What changed in December 2026 is the feeling: the effects showroom is gone.
+The voice stays blunt and friendly ("Your startup needs a page. I make those."). On 8 December 2026 the site went from dark Obsidian to light, and the ASCII sunset and mono labels went with it (see "Removed").
 
 ## Rules
-- **One moving thing.** The ASCII sunset in the hero is the only animation on the home page, apart from the demo's loading shimmer and small hover changes. Don't add scroll effects, cursor effects, marquees or pinned sections. If a new idea needs motion to work, the idea isn't clear enough yet.
-- Purple is the only accent. Other hues only appear inside previews of a buyer's page: the demo's brand colour (green by default, or the swatch you pick) and the green "paid" note in the order page preview.
-- Structure comes from 1px `--line` rules and plain spacing. No cards inside cards, no glows, no glass, no drop shadows.
+- **One loud thing.** The violet folded sheet behind the hero demo. Nothing else on the page gets a coloured background block except the pale "How it works" band. Don't add a second violet slab.
+- **Nothing moves on its own.** Only the demo's loading shimmer and small hover changes. Don't add scroll effects, cursor effects, marquees, pinned sections or a background animation.
+- Violet is the only accent. Other hues only appear inside previews of a buyer's page: the demo's brand colour (green by default, or the swatch you pick) and the green "paid" notes.
+- Structure comes from rules (2px ink above each "What you get" item, 1px `--line` elsewhere) and plain spacing. No boxed card grids, no glows, no glass, no drop shadows (the mobile sticky button's shadow is the one exception, so it reads over the violet demo).
+- **No small-label chrome.** No mono or caps labels above headings or items, no slash or middle-dot meta strings. Mono is for code and file names only.
+- The one dark panel is the demo's Code tab (`--code`).
 - No emoji, fake testimonials, made-up stats or fake terminals. The code tab shows the real HTML of the preview.
 - "This page, measured" figures must be true. Re-measure after any change (see Weight).
 - No em dashes in copy, no "not X, it's Y" lines. Sentence case.
 
-## Colour (Obsidian default dark)
+## Colour (light)
+Token names are left over from the dark theme; the values are what count.
 | Token | Value | Role |
 |---|---|---|
-| `--stone` | #1E1E1E | Page background |
-| `--paper` | #262626 | Raised surfaces: demo, "How it works" band, contact section, panels |
-| `--field` | #161616 | Inputs, code panel, previews |
-| `--line` | #363636 | Borders and rules |
-| `--ink` | #DADADA | Text |
-| `--muted` | #A3A3A3 | Secondary text |
-| `--sun` | #7B53E6 | Violet fills: buttons, logo, first-step rule (white text on it is 5:1) |
-| `--gold` | #A88BFA | Light violet: mono labels, hovers, focus rings |
-| `--leaf` | #44CF6E | Green, only inside the demo preview and code attributes |
-| `--error` | #FB464C | Form errors |
+| `--stone` | #FFFFFF | Page background |
+| `--paper` | #F6F5F9 | Raised surfaces: "How it works" band, form panel, preview address bar, panels |
+| `--field` | #FFFFFF | Inputs and previews |
+| `--line` | #E2DFE8 | Borders and rules |
+| `--ink` | #17131F | Text, the 2px rules |
+| `--muted` | #5D5868 | Secondary text (6:1 on white) |
+| `--sun` | #6A3FE0 | Violet fills: the demo sheet, buttons, ticks, big figures (white text on it passes AA) |
+| `--gold` | #5B30D6 | Violet as text: hovers, highlights, focus |
+| `--leaf` | #1A7F45 | Green as text: paid notes. The demo's preview green is #44CF6E. |
+| `--code` | #17131F | The Code tab background |
+| `--error` | #C8283A | Form errors |
+Logo: violet #7B53E6 page, pale violet #CFC3F7 fold, white sun; wordmark text #17131F.
 
 ## Type
 - Display: Bricolage Grotesque 700/800, tracking -0.03em.
 - Body: Instrument Sans 400 and 600, 17px. (500 was dropped to save a font file.)
-- Labels, step numbers, the hero's small print, code: JetBrains Mono 400, subset to ASCII plus £ and curly quotes (21 KB to 5 KB). Add characters to the subset if a label needs them.
+- Code and file names only: JetBrains Mono 400, subset to ASCII plus £ and curly quotes (5 KB). Step numbers are Bricolage 800 in violet.
 All self-hosted in `assets/fonts/`.
 
 ## Shape
@@ -42,27 +48,29 @@ All self-hosted in `assets/fonts/`.
 
 ## Home page, top to bottom
 1. **Sticky top bar**: logo, four section links, "Get a quote".
-2. **Hero**: three-line headline, one-line pitch, two CTAs, two mono lines on price and how paying works ("£100 to £300, fixed before you pay", the range quotes are set in per ORDERS.md). The live demo on the right: type a name and a line, pick a brand colour, see the page and its real HTML (the colour shows up as a `--brand` variable).
-3. **What you get**: a 3×2 ruled grid. Mono label, title or figure, one line.
-4. **Example pages**: three made-up orders with their quotes. Static screenshots in `assets/work/`, so the home page doesn't load three whole sites. Re-shoot them if an example changes (1280×880 viewport, saved at 800×550 WebP).
-5. **How it works**: the "promise a site then vanish" line on the raised band. The three steps are tabs; each one switches an example order page (real step names and headlines from `js/order.js`) to that stage: quote, draft with a message, handover. On phones the unpicked steps collapse to one line. Then a strip of three promises that aren't said anywhere else (no surprise fees, no logins, open work). "The deal" used to be its own section; it repeated the steps, so it was folded in.
+2. **Hero**: three-line headline, one-line pitch, two CTAs, two short lines on price and how paying works behind a violet left rule ("£100 to £300, fixed before you pay", the range quotes are set in per ORDERS.md). The live demo on the right, on the violet folded sheet: type a name and a line, pick a brand colour, see the page and its real HTML (the colour shows up as a `--brand` variable).
+3. **What you get**: six items in three columns, each under a 2px ink rule. Title or a big violet figure, then one line. No labels.
+4. **Example pages**: three made-up orders. The screenshot is the card (bordered, rounded); name, one line and "New page, quoted £165" sit under it, no box. Static screenshots in `assets/work/`, so the home page doesn't load three whole sites. Re-shoot them if an example changes (1280×880 viewport, saved at 800×550 WebP).
+5. **How it works**: the "promise a site then vanish" line on the raised band. The three steps are tabs; each one switches an example order page (real step names and headlines from `js/order.js`) to that stage: quote, draft with a message, handover. On phones the unpicked steps collapse to one line. Then three promises under a plain rule, ones that aren't said anywhere else (no surprise fees, no logins, open work). "The deal" used to be its own section; it repeated the steps, so it was folded in.
 6. **Questions**: five answers in plain `<details>`, all from facts in the terms and order flow: price, what to send, draft changes, editing it yourself, hosting. Don't add an answer the site can't back up (no turnaround time until there's a real one).
 7. **Contact**: pitch and email on the left (sticky on desktop), plain order form on a raised panel on the right. "Tell me about it" is a plain textarea.
 8. **Footer**: the huge "I make those." sign-off.
 
 ## Weight
-Everything the home page loads, fonts and example pictures included: about 245 KB uncompressed (measured December 2026, was about 800 KB). The bento figure says "<250 KB". Measure by loading the page in a browser, scrolling to the bottom and adding up every response body.
+Everything the home page loads, fonts and example pictures included: about 210 KB uncompressed (measured 8 December 2026 after the sunset script went; was about 800 KB in November). The bento figure says "<250 KB". Measure by loading the page in a browser, scrolling to the bottom and adding up every response body.
 
-Files the home page loads: `index.html`, `css/styles.css`, `js/main.js`, `js/consent.js`, `js/gradient-ascii.js`, four fonts, the logo SVGs, one icon and three example screenshots.
+Files the home page loads: `index.html`, `css/styles.css`, `js/main.js`, `js/consent.js`, four fonts, the logo SVGs, one icon and three example screenshots.
 
 ## Motion
 All of it is off under `prefers-reduced-motion`.
-- **ASCII sunset** (`js/gradient-ascii.js`): React Bits' GradientASCII, ported to plain JS with its shaders untouched. Shape `rise`, Obsidian violets, slowed down and with no click wave. Characters scramble a little under the cursor. Falls back to a flat CSS sun without WebGL2.
 - **Demo shimmer**: a short skeleton while the preview "rebuilds" after typing.
 - **Hover**: colour changes, and example screenshots scale by 2%.
 
 ## Removed in December 2026, and why
 Don't bring these back without a reason that beats the one below.
+- **Dark Obsidian theme** (8 Dec): dark grey plus one violet read as a developer template, the same look as a thousand tool sites. A light page makes the violet demo sheet and the example screenshots the only colour, which is the point.
+- **ASCII sunset** (8 Dec): a WebGL shader under the hero, 31 KB of script for a mood. It said "dev toy", not "your page". The flat CSS sun stays on the 404 page only.
+- **Mono labels** (8 Dec): "Design", "This page, measured", "/ £100 to £300", work tags. Small caps-and-mono chrome above everything is a generated-page tell. The info moved into the sentences.
 - **Scroll Velocity band**: giant outlined words repeating facts already on the page. Filler.
 - **HoloMosaic** behind the contact form: a field of shiny tiles behind the one thing you want people to fill in.
 - **Pinned "How it works" scrollytelling**: took about two screens of scrolling to say three sentences, and needed a motion-blur hack to let links skip it.
