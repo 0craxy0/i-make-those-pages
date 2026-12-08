@@ -345,10 +345,24 @@ details[open]>summary{margin-bottom:10px}
   .op-body{grid-template-columns:1fr;padding:18px}
   .op-tag{display:none}
   .row,.demo-inputs{grid-template-columns:1fr}
-  .form{padding:22px}
   .brand{font-size:.95rem}
   .sun{width:340px;height:340px;margin-left:-170px;bottom:-170px}
-  .spec{gap:36px}
+  .spec{gap:28px}
+  .hero{gap:40px;padding-top:36px;padding-bottom:64px}
+  .hero .sub{margin:18px 0 26px}
+  .ctas{gap:18px}
+  .ctas .btn{flex:1 1 100%;padding:16px 24px}
+  .hero-fine{margin-top:26px}
+  .demo{--fold:40px;padding:20px 18px}
+  .section{padding-top:64px;padding-bottom:64px}
+  .section-tight{padding-top:0}
+  .contact{gap:28px;padding-top:64px;padding-bottom:72px}
+  .form{background:none;border:0;border-radius:0;border-top:2px solid var(--ink);padding:24px 0 0}
+  .op-steps li{padding:6px 0;font-size:.86rem}
+  .op-h{font-size:1.5rem}
+  .faq summary{padding:18px 0;font-size:1.05rem}
+  .signoff{padding-top:64px}
+  .form .btn{width:100%;padding:16px 24px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
