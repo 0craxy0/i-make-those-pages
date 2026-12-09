@@ -6,7 +6,8 @@ The site shows its craft by being fast, clear and honest. The one loud thing is 
 The voice stays blunt and friendly ("Your startup needs a page. I make those."). On 8 December 2026 the site went from dark Obsidian to light, and the ASCII sunset and mono labels went with it (see "Removed").
 
 ## Changelog
-- **9 Dec 2026, overnight run 1:** the violet sheet grew from a box behind the demo into the whole hero. Reason: on a phone the first screen was black text on white and the one memorable thing sat below the fold. Now the first thing anyone sees is the folded violet page. Don't undo: the hero sheet, white primary button on it, demo without its own sheet, white below the hero. Home-only (`.hero-sheet`); the 404 hero is unchanged.
+- **9 Dec 2026, overnight run 1:** the violet sheet grew from a box behind the demo into the whole hero. Reason: on a phone the first screen was black text on white and the one memorable thing sat below the fold. Now the first thing anyone sees is the folded violet page. Don't undo: the hero sheet, white primary button on it, demo without its own sheet, white below the hero. `.hero-sheet` is used on the home hero and the 404 page.
+- **9 Dec 2026, overnight run 2:** the 404 page is now the violet folded sheet too, with the white setting sun at the bottom, so it reads as the logo itself; the header sits on white above it. Share image redone as the violet hero. Example pages in `work/` keep their own made-up brands on purpose: they're buyers' pages, not this site.
 
 ## Rules
 - **One loud thing.** The hero is the violet folded sheet (`.hero-sheet`, inset 16px from the screen edge, 10px on phones, fold 72px / 44px). Headline, pitch and price lines are white on it; the primary button is white with violet text; the demo sits straight on the violet with no sheet of its own. Nothing else on the page gets a coloured background block except the pale "How it works" band. Don't add a second violet slab.
@@ -16,7 +17,7 @@ The voice stays blunt and friendly ("Your startup needs a page. I make those.").
 - **No small-label chrome.** No mono or caps labels above headings or items, no slash or middle-dot meta strings. Mono is for code and file names only.
 - The one dark panel is the demo's Code tab (`--code`).
 - **Order and admin pages** follow the same rules: panels are ruled sections (2px ink rule on top, no grey box). On the order page the quote is the violet folded sheet, the page's one loud thing, and the home page's order preview mirrors it.
-- Share image (`assets/og-image.png`) and app icons are the light versions: white ground, ink headline, violet folded sheet. Regenerate them if the look changes.
+- Share image (`assets/og-image.png`) is the hero: white headline on the violet folded sheet, inset on white. App icons are the logo mark on white. Regenerate them if the look changes.
 - No emoji, fake testimonials, made-up stats or fake terminals. The code tab shows the real HTML of the preview.
 - "This page, measured" figures must be true. Re-measure after any change (see Weight).
 - No em dashes in copy, no "not X, it's Y" lines. Sentence case.
