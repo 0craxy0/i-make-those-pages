@@ -102,11 +102,11 @@
   }
 
   async function load() {
-    if (!/^[a-f0-9]{48}$/.test(token)) return fail("That order link isn't complete.");
+    if (!/^[a-f0-9]{48}$/.test(token)) return fail("That order link isn't complete. Check you copied the whole link, or email me.");
     try {
       const res = await fetch(`${API}/get-order?t=${encodeURIComponent(token)}`, { cache: "no-store" });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) return fail(data.error || "Couldn't load your order.");
+      if (!res.ok) return fail(data.error || "Couldn't load your order. Refresh, or email me if it keeps happening.");
       render(data);
       return data;
     } catch {
