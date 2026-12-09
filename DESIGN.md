@@ -1,12 +1,15 @@
 # DESIGN.md: I Make Those Pages
 
 Theme: **a plain white page with one violet page on it.** Black ink on white, one violet, plain-spoken copy.
-The site shows its craft by being fast, clear and honest. The one loud thing is the hero demo, which sits on a violet sheet with a folded corner, the same shape as the logo: the thing I make, shown as the thing I make.
+The site shows its craft by being fast, clear and honest. The one loud thing is the hero itself: the whole first screen is a violet sheet with a folded top-right corner, the same shape as the logo, with the white headline and the live demo on it. The page you land on is a page. Everything under it is white and quiet.
 
 The voice stays blunt and friendly ("Your startup needs a page. I make those."). On 8 December 2026 the site went from dark Obsidian to light, and the ASCII sunset and mono labels went with it (see "Removed").
 
+## Changelog
+- **9 Dec 2026, overnight run 1:** the violet sheet grew from a box behind the demo into the whole hero. Reason: on a phone the first screen was black text on white and the one memorable thing sat below the fold. Now the first thing anyone sees is the folded violet page. Don't undo: the hero sheet, white primary button on it, demo without its own sheet, white below the hero. Home-only (`.hero-sheet`); the 404 hero is unchanged.
+
 ## Rules
-- **One loud thing.** The violet folded sheet behind the hero demo. Nothing else on the page gets a coloured background block except the pale "How it works" band. Don't add a second violet slab.
+- **One loud thing.** The hero is the violet folded sheet (`.hero-sheet`, inset 16px from the screen edge, 10px on phones, fold 72px / 44px). Headline, pitch and price lines are white on it; the primary button is white with violet text; the demo sits straight on the violet with no sheet of its own. Nothing else on the page gets a coloured background block except the pale "How it works" band. Don't add a second violet slab.
 - **Nothing moves on its own.** Only the demo's loading shimmer and small hover changes. Don't add scroll effects, cursor effects, marquees, pinned sections or a background animation.
 - Violet is the only accent. Other hues only appear inside previews of a buyer's page: the demo's brand colour (green by default, or the swatch you pick) and the green "paid" notes.
 - Structure comes from rules (2px ink above each "What you get" item, 1px `--line` elsewhere) and plain spacing. No boxed card grids, no glows, no glass, no drop shadows (the mobile sticky button's shadow is the one exception, so it reads over the violet demo).
@@ -50,7 +53,7 @@ All self-hosted in `assets/fonts/`.
 
 ## Home page, top to bottom
 1. **Sticky top bar**: logo, four section links, "Get a quote".
-2. **Hero**: three-line headline, one-line pitch, two CTAs, two short lines on price and how paying works behind a violet left rule ("£100 to £300, fixed before you pay", the range quotes are set in per ORDERS.md). The live demo on the right, on the violet folded sheet: type a name and a line, pick a brand colour, see the page and its real HTML (the colour shows up as a `--brand` variable).
+2. **Hero** (on the violet sheet): three-line white headline, one-line pitch, two CTAs, two short lines on price and how paying works behind a white left rule ("£100 to £300, fixed before you pay", the range quotes are set in per ORDERS.md). The live demo on the right (below on phones), straight on the violet: type a name and a line, pick a brand colour, see the page and its real HTML (the colour shows up as a `--brand` variable).
 3. **What you get**: six items in three columns, each under a 2px ink rule. Title or a big violet figure, then one line. No labels.
 4. **Example pages**: three made-up orders. The screenshot is the card (bordered, rounded); name, one line and "New page, quoted £165" sit under it, no box. Static screenshots in `assets/work/`, so the home page doesn't load three whole sites. Re-shoot them if an example changes (1280×880 viewport, saved at 800×550 WebP).
 5. **How it works**: the "promise a site then vanish" line on the raised band. The three steps are tabs; each one switches an example order page (real step names and headlines from `js/order.js`) to that stage: quote, draft with a message, handover. On phones the unpicked steps collapse to one line. Then three promises under a plain rule, ones that aren't said anywhere else (no surprise fees, no logins, open work). "The deal" used to be its own section; it repeated the steps, so it was folded in.
