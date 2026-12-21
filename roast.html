@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website roaster | I Make Those Pages</title>
+<meta name="description" content="Paste your website and get a score out of 100, a roast and the three things to fix first. Free, no sign-up.">
+<link rel="canonical" href="https://i-make-those-pages.netlify.app/roast">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="I Make Those Pages">
+<meta property="og:title" content="Get your website roasted">
+<meta property="og:description" content="Paste your website and get a score out of 100, a roast and the three things to fix first. Free, no sign-up.">
+<meta property="og:url" content="https://i-make-those-pages.netlify.app/roast">
+<meta property="og:image" content="https://i-make-those-pages.netlify.app/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your startup needs a page. I make those. White text on a violet page with a folded corner.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/roast.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="legal-top"><nav class="wrap nav" aria-label="Main"><a href="/" class="brand"><img src="/assets/logo-mark.svg" alt="" width="30" height="30">I Make Those Pages</a><a href="/#contact" class="btn small">Get a quote</a></nav></header>
+
+<main id="content" tabindex="-1">
+  <section class="hero-wrap hero-sheet" aria-labelledby="roastTitle">
+    <div class="wrap roast-hero">
+      <h1 id="roastTitle">Get your website roasted</h1>
+      <p class="sub">Paste the address. You get a score, some honest abuse and the three things to fix first.</p>
+      <form id="roastForm" class="roast-form" novalidate>
+        <label for="roastUrl">Website address</label>
+        <div class="roast-row">
+          <input id="roastUrl" name="url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" maxlength="500" placeholder="yourbusiness.co.uk" aria-describedby="roastErr roastNote">
+          <button class="btn" type="submit" id="roastBtn">Roast it</button>
+        </div>
+        <p class="roast-err" id="roastErr" role="alert" hidden></p>
+        <p class="roast-note" id="roastNote">Free, no sign-up. AI reads the words and the code, so it can't judge your photos or colours.</p>
+      </form>
+    </div>
+  </section>
+
+  <p class="sr-only" id="roastStatus" role="status"></p>
+  <section class="wrap roast-out" id="roastOut" aria-labelledby="outVerdict" hidden>
+    <div class="roast-top">
+      <p class="roast-score"><span id="outScore"></span><small>out of 100</small></p>
+      <div>
+        <p class="muted" id="outSite"></p>
+        <h2 id="outVerdict" tabindex="-1"></h2>
+        <p class="roast-text" id="outRoast"></p>
+      </div>
+    </div>
+    <dl class="roast-scores" id="outScores"></dl>
+    <h2 class="roast-h">Fix these first</h2>
+    <ol class="roast-fixes" id="outFixes"></ol>
+    <details class="roast-checks"><summary id="outChecksSum"></summary><ul id="outChecks"></ul></details>
+    <div class="roast-end">
+      <h2>Want me to fix it?</h2>
+      <p class="sub">I rebuild pages for £100 to £300, price fixed before you pay. You see the draft before you pay the second half.</p>
+      <a class="btn" id="outOrder" href="/?need=redesign#contact">Get a quote</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <img src="/assets/logo.svg" alt="I Make Those Pages" width="200" height="40">
+  <nav aria-label="Footer"><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><button type="button" class="linkbtn" data-consent-open>Cookie settings</button><a href="https://github.com/0craxy0">GitHub</a></nav>
+  <span>© <span id="yr"></span></span>
+</footer>
+<script src="/js/main.js"></script>
+<script src="/js/roast.js"></script>
+<script src="/js/consent.js"></script>
+</body>
+</html>
