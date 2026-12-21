@@ -8,6 +8,8 @@ The page is its own site in `stateofthat/`, with its own look. It posts an addre
 3. Supabase, Edge Functions, Secrets: add `ANTHROPIC_API_KEY`.
 4. In `stateofthat/app.js`, set `LIVE` to `true`.
 5. Netlify: new site from this repo, publish folder `stateofthat`.
+6. Once the address is final, add `og:url` and `og:image` (`share.png`, full address) to `stateofthat/index.html`.
+7. Merge this branch so the privacy page and the pre-filled order form go live too.
 
 ## Limits
 5 roasts per visitor per hour, 300 a day in total, both in `start_roast` in the migration. The same page within 24 hours gets the saved roast, which is free.

@@ -7,6 +7,11 @@
 <meta name="claude:search" content="A website inspection page. You type in a web address and get a score out of 100, a blunt verdict and three repairs to make first. It looks like a council notice on a boarded-up shop: hazard yellow, thick black type and a red stamp. Also called a website roaster or site review tool.">
 <meta name="description" content="Put any website in and get a score out of 100, a blunt verdict and the three things to fix first. Free, no sign-up.">
 <meta name="theme-color" content="#FFD21A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Look at the state of that.">
+<meta property="og:description" content="Type in your website. You get a score out of 100, an insult and the three things to fix first.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,7 +25,7 @@
 <section class="band hero">
   <div class="pitch">
     <h1>Look at the state of that.</h1>
-    <p>Put a website in. It gets inspected, insulted and told what to fix first.</p>
+    <p>Type in your website. You get a score out of 100, an insult and the three things to fix first.</p>
     <form id="form" novalidate>
       <label for="url">Which website?</label>
       <div class="ask">
@@ -28,7 +33,7 @@
         <button id="go">Inspect it</button>
       </div>
       <p id="err" class="err" role="alert" hidden></p>
-      <p id="note" class="note">Free, no sign-up. It reads the words and the code. It can't see your photos, so they're safe for now.</p>
+      <p id="note" class="note">Free, no sign-up. An AI reads the words and the code. It can't see your photos, so they're safe for now.</p>
     </form>
   </div>
 
@@ -72,23 +77,30 @@
 <section class="band out" id="out" aria-labelledby="verdict">
   <article class="notice">
     <header>
-      <h2 id="kind">Inspection notice</h2>
-      <p id="eg">Example. This barber is made up.</p>
+      <h2 id="kind">Example inspection</h2>
+      <p id="eg">This barber is made up.</p>
     </header>
     <div class="result">
       <div class="score"><b id="score">43</b><span>out of 100</span></div>
       <div class="says">
         <p id="site" class="site">sharpish-barbers.co.uk</p>
         <h3 id="verdict" tabindex="-1">It says welcome four times and never says where you are.</h3>
-        <p id="roast">Your main heading welcomes me to a website I was already on. The prices are hiding, the address is missing and the opening hours are a rumour. The Book now button is carrying this whole place.</p>
+        <p id="roast">Your main heading welcomes me to a website I was already on. I still don't know what a haircut costs, what street you're on or when you open. At least there's a Book now button.</p>
       </div>
       <p class="stamp" id="stamp">Failed</p>
     </div>
     <dl id="scores"></dl>
-    <h3 class="big">Repairs needed</h3>
+    <h3 class="big" id="todo">Repairs needed</h3>
     <ol id="fixes"></ol>
     <details><summary id="sum"></summary><ul id="checks"></ul></details>
+    <p class="again" id="again" hidden><a href="#url">Inspect another website</a></p>
   </article>
+</section>
+
+<section class="band fix" id="fix">
+  <div><h2>Can't face fixing it?</h2>
+  <p>I'm the person behind this, and I rebuild pages too. £100 to £300, price fixed before you pay anything, and you see a draft before you pay the second half.</p></div>
+  <a class="btn" id="order" href="https://i-make-those-pages.netlify.app/?need=redesign#contact">Get a quote</a>
 </section>
 
 <section class="band marks" id="marks">
@@ -97,16 +109,10 @@
   <ul>
     <li><h3>Says what it is</h3><p>Can a stranger tell what you do and where, from the first few lines?</p></li>
     <li><h3>Reasons to trust it</h3><p>Prices, reviews, an address, opening hours. Proof you're real.</p></li>
-    <li><h3>Obvious next step</h3><p>One clear thing to press, not nine buttons fighting each other.</p></li>
+    <li><h3>Obvious next step</h3><p>One main button. If there are nine, nobody presses any of them.</p></li>
     <li><h3>Basics done right</h3><p>Secure, works on phones, has a title, and you can actually get in touch.</p></li>
   </ul>
   <p class="bars"><span>0 to 49 <b>Failed</b></span><span>50 to 74 <b>Scraped it</b></span><span>75 and up <b>Passed</b></span></p>
-</section>
-
-<section class="band fix" id="fix">
-  <div><h2>Can't face fixing it?</h2>
-  <p>I'm the person behind this, and I rebuild pages too. £100 to £300, price fixed before you pay anything, and you see a draft before you pay the second half.</p></div>
-  <a class="btn" id="order" href="https://i-make-those-pages.netlify.app/?need=redesign#contact">Get a quote</a>
 </section>
 </main>
 

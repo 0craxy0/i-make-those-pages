@@ -21,7 +21,9 @@
   const show = r => {
     lists(r);
     for (const k of ["score", "site", "verdict", "roast"]) $(k).textContent = r[k];
-    $("eg").hidden = true;
+    $("eg").hidden = true; $("again").hidden = false;
+    $("kind").textContent = "Inspection notice";
+    $("todo").textContent = r.score >= 75 ? "Small stuff to tidy" : "Repairs needed";
     const s = $("stamp");
     s.textContent = r.score >= 75 ? "Passed" : r.score >= 50 ? "Scraped it" : "Failed";
     s.className = "stamp " + (r.score >= 75 ? "pass" : r.score >= 50 ? "meh" : "");
@@ -36,7 +38,7 @@
     fixes: [
       { problem: "The first line doesn't say what you do", quote: "Welcome to our website", fix: "Just say it: “Barbers in town. Walk in or book online.” Nobody has ever needed welcoming to a website." },
       { problem: "No prices anywhere", quote: "", fix: "Put your main cuts and what they cost near the top. If people have to ring to find out, most won't." },
-      { problem: "Five buttons, all wanting something different", quote: "Learn more", fix: "Keep Book now. Move the rest into the menu, where they can argue in private." },
+      { problem: "Five buttons, all wanting something different", quote: "Learn more", fix: "Keep Book now. Move the rest into the menu." },
     ],
     checks: [ok("Secure connection (https)", true), ok("Set up for phones", true), ok("Has a page title", true), ok("Has a search description", false), ok("One main heading", true), ok("Tap-to-call, email link or form", false), ok("Pictures described for screen readers", false), ok("Page language set", false)],
   });
@@ -46,19 +48,21 @@
     const v = input.value.trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/.*$/, "");
     $("sign").textContent = !v ? "dodgysite.co.uk" : v.length > 26 ? v.slice(0, 25) + "…" : v;
   };
-  const fail = m => { err.textContent = m; err.hidden = false; input.setAttribute("aria-invalid", "true"); };
+  const fail = m => { err.textContent = m; err.className = "err"; err.hidden = false; input.setAttribute("aria-invalid", "true"); };
   const clear = () => { err.hidden = true; input.removeAttribute("aria-invalid"); };
   input.addEventListener("input", () => { clear(); sign(); });
   const asked = new URLSearchParams(location.search).get("url");
   if (asked) { input.value = asked.slice(0, 500); }
   sign();
 
+  $("again").addEventListener("click", e => { e.preventDefault(); input.focus({ preventScroll: true }); input.select(); scrollTo(0, 0); });
+
   $("form").addEventListener("submit", async e => {
     e.preventDefault();
     if (go.disabled) return;
     clear();
     if (!input.value.trim()) { fail("Give me a website first."); input.focus(); return; }
-    if (!LIVE) { fail("The inspector hasn't started work yet. Have a look at the example below."); return; }
+    if (!LIVE) { err.textContent = "The inspector hasn't started work yet. Scroll down to see an example."; err.className = "err soon"; err.hidden = false; return; }
     go.disabled = true; go.textContent = "Inspecting…"; $("status").textContent = "Inspecting the website. This takes a few seconds.";
     try {
       const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: input.value }) });
