@@ -95,8 +95,5 @@ A violet page with a folded corner and a sun rising from its bottom corner.
 - App icons and `og-image.png`: the mark on `--stone`.
 - Never recolour it beyond `--sun` and `--ink`, never add a gradient or glow, never stretch it.
 
-## Roaster page
-`roast.html` with `css/roast.css` and `js/roast.js`. The violet sheet holds the address box; the roast lands under it on white, with the score as the big violet figure and the fixes under 2px ink rules. Everything from the server is written with `textContent`, never as HTML, because it comes from strangers' websites.
-
 ## Orders
 The order form on the home page, the buyer's `order.html` and the owner's `admin.html` share `.panel`, buttons and inputs from `styles.css`, plus `orders.css`. Messages: the sender's own bubbles sit right in faint violet, the other side's sit left on `--field`. New messages pop in with `RB.popIn` from `js/react-bits.js`, which also holds `RB.markdown` for rendering order descriptions safely (escapes all HTML, links only http(s) and mailto). Payment and setup details are in `ORDERS.md`.

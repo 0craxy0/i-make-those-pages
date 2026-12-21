@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State Of That</title>
+<meta name="claude:search" content="A website inspection page. You type in a web address and get a score out of 100, a blunt verdict and three repairs to make first. It looks like a council notice on a boarded-up shop: hazard yellow, thick black type and a red stamp. Also called a website roaster or site review tool.">
+<meta name="description" content="Put any website in and get a score out of 100, a blunt verdict and the three things to fix first. Free, no sign-up.">
+<meta name="theme-color" content="#FFD21A">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <a class="mark" href="#main">State Of That</a>
+  <nav aria-label="Main"><a href="#marks">How it's marked</a><a href="#fix">Get it fixed</a></nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="band hero">
+  <div class="pitch">
+    <h1>Look at the state of that.</h1>
+    <p>Put a website in. It gets inspected, insulted and told what to fix first.</p>
+    <form id="form" novalidate>
+      <label for="url">Which website?</label>
+      <div class="ask">
+        <input id="url" name="url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" maxlength="500" placeholder="dodgysite.co.uk" aria-describedby="err note">
+        <button id="go">Inspect it</button>
+      </div>
+      <p id="err" class="err" role="alert" hidden></p>
+      <p id="note" class="note">Free, no sign-up. It reads the words and the code. It can't see your photos, so they're safe for now.</p>
+    </form>
+  </div>
+
+  <svg class="shop" viewBox="0 0 600 560" role="img" aria-label="A boarded-up shop shaped like a web browser window, with an inspection notice on the door">
+    <defs>
+      <pattern id="haz" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="44" height="44" fill="#FFD21A"/><rect width="22" height="44" fill="#17130E"/></pattern>
+      <clipPath id="wall"><rect x="40" y="96" width="490" height="420"/></clipPath>
+    </defs>
+    <path d="M530 516 600 560H110L40 516Z" fill="#C99C00"/>
+    <path d="M530 40 556 62V516H530Z" fill="#8B8172"/>
+    <rect x="40" y="96" width="490" height="420" fill="#EFE8DA"/>
+    <g clip-path="url(#wall)">
+      <path d="M40 96H530V124H40Z" fill="#CFC5B2"/>
+      <g fill="#B4472F"><path d="M40 392h34v16H40zM40 412h20v16H40zM64 412h38v16H64zM40 432h46v16H40zM90 432h18v16H90zM40 452h26v16H40zM70 452h30v16H70z"/><path d="M500 180h30v16h-30zM484 200h22v16h-22zM510 200h20v16h-20zM498 220h32v16h-32z"/></g>
+      <path d="M300 124l-10 26 14 18-12 24" fill="none" stroke="#A89D89" stroke-width="4"/>
+    </g>
+    <!-- roof is the browser bar, sign is the address -->
+    <path d="M28 52a16 16 0 0 1 16-16H526a16 16 0 0 1 16 16V104H28Z" fill="#17130E"/>
+    <g><circle cx="58" cy="70" r="9" fill="#D9261C"/><circle cx="84" cy="70" r="9" fill="#FFD21A"/><circle cx="110" cy="74" r="9" fill="#EFE8DA"/></g>
+    <g transform="rotate(2.5 140 50)"><rect x="140" y="46" width="374" height="46" rx="6" fill="#fff"/><text id="sign" x="158" y="78" font-size="26" fill="#17130E">dodgysite.co.uk</text></g>
+    <!-- window -->
+    <rect x="76" y="176" width="236" height="210" fill="#17130E"/>
+    <path d="M92 192h204v178H92z" fill="#39424A"/><path d="M92 192h90l-60 178H92z" fill="#4E5A63"/>
+    <path d="M214 192l-18 52 30 16-22 48 34 62" fill="none" stroke="#C9D3D8" stroke-width="3"/>
+    <g stroke="#6E4A1C" stroke-width="3"><path d="M62 210l262-22 3 36-262 22z" fill="#CF9A55"/><path d="M60 264l268 14-2 36-268-14z" fill="#BD8743"/><path d="M64 344l260-20 3 36-260 20z" fill="#CF9A55"/></g>
+    <g fill="#3A2609"><circle cx="78" cy="228" r="4"/><circle cx="312" cy="207" r="4"/><circle cx="76" cy="284" r="4"/><circle cx="312" cy="296" r="4"/><circle cx="80" cy="361" r="4"/><circle cx="312" cy="343" r="4"/></g>
+    <path d="M76 386h236v16H76z" fill="#CFC5B2"/>
+    <!-- door -->
+    <rect x="352" y="176" width="136" height="340" fill="#17130E"/><rect x="364" y="188" width="112" height="328" fill="#2F6B5E"/><path d="M364 188h112v10H374v318h-10z" fill="#4A8D7E"/>
+    <circle cx="462" cy="388" r="7" fill="#FFD21A"/>
+    <g transform="rotate(-4 420 270)"><rect x="378" y="216" width="86" height="116" fill="#0003"/><rect x="374" y="210" width="86" height="116" fill="#fff"/><rect x="374" y="210" width="86" height="24" fill="#D9261C"/><path d="M384 246h66M384 258h66M384 270h48" stroke="#17130E" stroke-width="5"/><text x="417" y="312" text-anchor="middle" font-size="30" fill="#D9261C">FAIL</text></g>
+    <path d="M30 470 540 408v32L30 502Z" fill="url(#haz)" stroke="#17130E" stroke-width="3"/>
+    <!-- weeds and a pigeon who has given up -->
+    <g fill="none" stroke="#3F6B2A" stroke-width="5" stroke-linecap="round"><path d="M122 516q-4-26-20-34M124 516q2-32 16-42M126 516q10-14 24-16"/><path d="M330 516q-2-20-14-26M332 516q4-22 14-28"/></g>
+    <g transform="translate(424 2)"><path d="M0 20q14-14 34-6l26 14-30 8q-22 4-30-16z" fill="#6D7680"/><path d="M18 16q14-2 26 8l-20 6z" fill="#4C545C"/><circle cx="4" cy="12" r="10" fill="#56606A"/><circle cx="1" cy="10" r="2.5" fill="#FFD21A"/><path d="M-6 12l-9 4 9 2z" fill="#17130E"/><path d="M22 34v4M30 34v4" stroke="#D9261C" stroke-width="3"/></g>
+  </svg>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<p class="sr" id="status" role="status"></p>
+<section class="band out" id="out" aria-labelledby="verdict">
+  <article class="notice">
+    <header>
+      <h2 id="kind">Inspection notice</h2>
+      <p id="eg">Example. This barber is made up.</p>
+    </header>
+    <div class="result">
+      <div class="score"><b id="score">43</b><span>out of 100</span></div>
+      <div class="says">
+        <p id="site" class="site">sharpish-barbers.co.uk</p>
+        <h3 id="verdict" tabindex="-1">It says welcome four times and never says where you are.</h3>
+        <p id="roast">Your main heading welcomes me to a website I was already on. The prices are hiding, the address is missing and the opening hours are a rumour. The Book now button is carrying this whole place.</p>
+      </div>
+      <p class="stamp" id="stamp">Failed</p>
+    </div>
+    <dl id="scores"></dl>
+    <h3 class="big">Repairs needed</h3>
+    <ol id="fixes"></ol>
+    <details><summary id="sum"></summary><ul id="checks"></ul></details>
+  </article>
+</section>
+
+<section class="band marks" id="marks">
+  <h2>How it's marked</h2>
+  <p class="lead">Four things, up to 25 points each. An AI judges the first three. The last one is plain yes or no checks.</p>
+  <ul>
+    <li><h3>Says what it is</h3><p>Can a stranger tell what you do and where, from the first few lines?</p></li>
+    <li><h3>Reasons to trust it</h3><p>Prices, reviews, an address, opening hours. Proof you're real.</p></li>
+    <li><h3>Obvious next step</h3><p>One clear thing to press, not nine buttons fighting each other.</p></li>
+    <li><h3>Basics done right</h3><p>Secure, works on phones, has a title, and you can actually get in touch.</p></li>
+  </ul>
+  <p class="bars"><span>0 to 49 <b>Failed</b></span><span>50 to 74 <b>Scraped it</b></span><span>75 and up <b>Passed</b></span></p>
+</section>
+
+<section class="band fix" id="fix">
+  <div><h2>Can't face fixing it?</h2>
+  <p>I'm the person behind this, and I rebuild pages too. £100 to £300, price fixed before you pay anything, and you see a draft before you pay the second half.</p></div>
+  <a class="btn" id="order" href="https://i-make-those-pages.netlify.app/?need=redesign#contact">Get a quote</a>
+</section>
+</main>
+
+<footer class="band foot">
+  <p>State Of That is made by <a href="https://i-make-those-pages.netlify.app/">I Make Those Pages</a>.</p>
+  <p><a href="https://i-make-those-pages.netlify.app/privacy.html">Privacy</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

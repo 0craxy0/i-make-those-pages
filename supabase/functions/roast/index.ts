@@ -1,4 +1,4 @@
-// POST { url } from roast.html. Reads the page's words, gets Haiku to roast them, sends back a score and three fixes.
+// POST { url } from stateofthat/. Reads the page's words, gets Haiku to roast them, sends back a score and three fixes.
 import { cors, db, json } from "./common.ts";
 import { cleanUrl, finish, isPublicIp, readPage, requestBody, RoastError, urlKey } from "./lib.ts";
 
@@ -43,7 +43,7 @@ async function getPage(start: URL): Promise<{ html: string; url: URL }> {
     await assertPublic(url.hostname);
     const res = await fetch(url, {
       redirect: "manual", signal,
-      headers: { "User-Agent": "IMTPRoaster/1.0 (+https://i-make-those-pages.netlify.app/roast)", Accept: "text/html", "Accept-Language": "en-GB,en" },
+      headers: { "User-Agent": "StateOfThat/1.0 (+https://i-make-those-pages.netlify.app)", Accept: "text/html", "Accept-Language": "en-GB,en" },
     });
     const next = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && next) {

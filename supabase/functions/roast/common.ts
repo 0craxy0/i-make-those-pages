@@ -2,7 +2,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
 export const SITE = Deno.env.get("SITE_URL") ?? "https://i-make-those-pages.netlify.app";
-const ORIGINS = new Set([SITE, "http://localhost:8766"]);
+const ORIGINS = new Set([SITE, "https://stateofthat.com", "https://www.stateofthat.com", "https://stateofthat.netlify.app", "http://localhost:8766"]);
 
 export function cors(req: Request): Record<string, string> {
   const origin = req.headers.get("origin") ?? "";

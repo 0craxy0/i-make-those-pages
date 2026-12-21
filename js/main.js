@@ -88,7 +88,7 @@ if (form) {
       if (err) { err.textContent = msg; err.hidden = false; }
     });
   };
-  // Coming from the roaster: fill in the site and pick "redesign"
+  // Coming from State Of That: fill in the site and pick "redesign"
   const from = new URLSearchParams(location.search);
   if (from.get("site")) form.elements.startup.value = from.get("site").slice(0, 120);
   if (from.get("need") === "redesign") form.elements.need.value = "redesign";

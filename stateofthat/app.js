@@ -1,0 +1,70 @@
+// State Of That. Flip LIVE to true once the "roast" function is deployed and has its key.
+{
+  const LIVE = false;
+  const API = "https://wydreptloanesxblcdra.supabase.co/functions/v1/roast";
+  const $ = id => document.getElementById(id);
+  // Everything from the server came from a stranger's site or an AI, so it only ever goes in as text.
+  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+  const input = $("url"), err = $("err"), go = $("go");
+
+  const names = { message: "Says what it is", trust: "Reasons to trust it", action: "Obvious next step", basics: "Basics done right" };
+  const lists = r => {
+    $("scores").replaceChildren(...Object.keys(names).map(k => { const d = el("div"); d.append(el("dt", names[k]), el("dd", `${r.scores[k]}/10`)); return d; }));
+    $("fixes").replaceChildren(...r.fixes.map(f => {
+      const li = el("li"), d = el("div");
+      if (f.quote) d.append(el("q", f.quote));
+      d.append(el("p", f.fix)); li.append(el("h4", f.problem), d); return li;
+    }));
+    $("sum").textContent = `Basics: ${r.checks.filter(c => c.ok).length} of ${r.checks.length} passed`;
+    $("checks").replaceChildren(...r.checks.map(c => { const li = el("li"); li.append(el("span", c.label), el("b", c.ok ? "Yes" : "No", c.ok ? "" : "no")); return li; }));
+  };
+  const show = r => {
+    lists(r);
+    for (const k of ["score", "site", "verdict", "roast"]) $(k).textContent = r[k];
+    $("eg").hidden = true;
+    const s = $("stamp");
+    s.textContent = r.score >= 75 ? "Passed" : r.score >= 50 ? "Scraped it" : "Failed";
+    s.className = "stamp " + (r.score >= 75 ? "pass" : r.score >= 50 ? "meh" : "");
+    void s.offsetWidth; s.classList.add("hit");
+    $("order").href = `https://i-make-those-pages.netlify.app/?need=redesign&site=${encodeURIComponent(r.site)}#contact`;
+    $("verdict").focus({ preventScroll: true });
+    $("out").scrollIntoView();
+  };
+  const ok = (label, v) => ({ label, ok: v });
+  lists({
+    scores: { message: 4, trust: 2, action: 6, basics: 5 },
+    fixes: [
+      { problem: "The first line doesn't say what you do", quote: "Welcome to our website", fix: "Just say it: “Barbers in town. Walk in or book online.” Nobody has ever needed welcoming to a website." },
+      { problem: "No prices anywhere", quote: "", fix: "Put your main cuts and what they cost near the top. If people have to ring to find out, most won't." },
+      { problem: "Five buttons, all wanting something different", quote: "Learn more", fix: "Keep Book now. Move the rest into the menu, where they can argue in private." },
+    ],
+    checks: [ok("Secure connection (https)", true), ok("Set up for phones", true), ok("Has a page title", true), ok("Has a search description", false), ok("One main heading", true), ok("Tap-to-call, email link or form", false), ok("Pictures described for screen readers", false), ok("Page language set", false)],
+  });
+
+  // The shop sign copies whatever address you type
+  const sign = () => {
+    const v = input.value.trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/.*$/, "");
+    $("sign").textContent = !v ? "dodgysite.co.uk" : v.length > 26 ? v.slice(0, 25) + "…" : v;
+  };
+  const fail = m => { err.textContent = m; err.hidden = false; input.setAttribute("aria-invalid", "true"); };
+  const clear = () => { err.hidden = true; input.removeAttribute("aria-invalid"); };
+  input.addEventListener("input", () => { clear(); sign(); });
+  const asked = new URLSearchParams(location.search).get("url");
+  if (asked) { input.value = asked.slice(0, 500); }
+  sign();
+
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (go.disabled) return;
+    clear();
+    if (!input.value.trim()) { fail("Give me a website first."); input.focus(); return; }
+    if (!LIVE) { fail("The inspector hasn't started work yet. Have a look at the example below."); return; }
+    go.disabled = true; go.textContent = "Inspecting…"; $("status").textContent = "Inspecting the website. This takes a few seconds.";
+    try {
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: input.value }) });
+      const r = await res.json().catch(() => ({}));
+      if (!res.ok || !r.fixes) fail(r.error || "Something broke on my end, not yours. Try again in a minute."); else show(r);
+    } catch { fail("Couldn't reach the inspector. Check your connection and try again."); }
+    go.disabled = false; go.textContent = "Inspect it"; $("status").textContent = "";
+  });
+}
