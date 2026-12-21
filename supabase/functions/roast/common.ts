@@ -25,31 +25,3 @@ export const db = () =>
   createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, {
     auth: { persistSession: false },
   });
-
-export const NEED_LABEL: Record<string, string> = {
-  new: "A brand new startup page",
-  redesign: "A redesign of their current page",
-  unsure: "Not sure yet, wants to chat",
-};
-
-export const pounds = (pence: number) => `£${(pence / 100).toFixed(2)}`;
-
-// Discord message to the owner's private channel. Never blocks or breaks the caller.
-export async function notify(content: string, embed?: Record<string, unknown>) {
-  const hook = Deno.env.get("DISCORD_WEBHOOK_URL");
-  if (!hook) return;
-  try {
-    await fetch(hook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        username: "I Make Those Pages",
-        content,
-        embeds: embed ? [embed] : [],
-        allowed_mentions: { parse: [] },
-      }),
-    });
-  } catch (e) {
-    console.error("discord notify failed", e);
-  }
-}

@@ -69,7 +69,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
   if (req.method !== "POST") return json(req, { error: "Use POST." }, 405);
   const key = Deno.env.get("ANTHROPIC_API_KEY");
-  if (!key) return json(req, { error: "The roaster isn't switched on yet. Come back soon." }, 503);
+  if (!key) return json(req, { error: "The inspector isn't switched on yet. Come back soon." }, 503);
 
   let id: number | null = null;
   try {
@@ -81,8 +81,8 @@ Deno.serve(async (req) => {
     // Counts the attempt before spending anything, or hands back today's roast of the same page.
     const { data, error } = await db().rpc("start_roast", { p_url: urlKey(url).slice(0, 500), p_ip_hash: ipHash });
     if (error) {
-      if (error.message.includes("rate_limited")) throw new RoastError("That's 5 roasts this hour. Go fix something, then come back.", 429);
-      if (error.message.includes("daily_cap")) throw new RoastError("The roaster's done for today. Try again tomorrow.", 429);
+      if (error.message.includes("rate_limited")) throw new RoastError("That's 5 inspections this hour. Go fix something, then come back.", 429);
+      if (error.message.includes("daily_cap")) throw new RoastError("The inspector's gone home for the day. Try again tomorrow.", 429);
       throw error;
     }
     if (data.result) return json(req, data.result);
@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
     const got = await getPage(url).catch((e) => { throw e instanceof RoastError ? e : cantOpen(); });
     const page = readPage(got.html, got.url);
     if (page.text.length < 150) {
-      throw new RoastError("There's barely any text I can read on that page. It's probably built so only a full browser can see the words, so I can't roast it fairly.");
+      throw new RoastError("There's barely any text I can read on that page. It's probably built so only a full browser can see the words, so I can't judge it fairly.");
     }
 
     const res = await fetch("https://api.anthropic.com/v1/messages", {
