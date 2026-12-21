@@ -109,14 +109,21 @@ fixes: exactly 3, most important first. Each has:
 - problem: what's wrong, at most 14 words
 - quote: a short piece of text copied exactly from the page that shows it, or "" if the problem is something missing
 - fix: what to do, 1 to 2 sentences. If it's about wording, write the better wording, using only facts that are on the page. Never invent prices, reviews or claims.
-If the page is already good, say so and make the fixes small ones.`;
+If the page is already good, say so and make the fixes small ones.
+
+after: the top of their page, rewritten by you so a stranger gets it in five seconds. Plain and specific, no jokes, no slogans, no welcome.
+- headline: at most 9 words. What it is, and where if the page says where.
+- line: at most 20 words. Who it's for or what they get.
+- button: at most 4 words. The one thing the page most wants people to do, and only something it already offers.
+Every fact in after must be on the page. If you don't know where they are or what it costs, leave it out.`;
 
 const str = { type: "string" }, int = { type: "integer" };
 export const SCHEMA = {
   type: "object", additionalProperties: false,
-  required: ["verdict", "roast", "message", "trust", "action", "fixes"],
+  required: ["verdict", "roast", "message", "trust", "action", "fixes", "after"],
   properties: {
     verdict: str, roast: str, message: int, trust: int, action: int,
+    after: { type: "object", additionalProperties: false, required: ["headline", "line", "button"], properties: { headline: str, line: str, button: str } },
     fixes: { type: "array", items: { type: "object", additionalProperties: false, required: ["problem", "quote", "fix"], properties: { problem: str, quote: str, fix: str } } },
   },
 };
@@ -137,6 +144,8 @@ export interface Roast {
   scores: { message: number; trust: number; action: number; basics: number };
   fixes: { problem: string; quote: string; fix: string }[];
   checks: Check[];
+  before: string;
+  after: { headline: string; line: string; button: string } | null;
 }
 
 // Never trust the model's shape or its quotes: check both.
@@ -155,11 +164,19 @@ export function finish(raw: string, p: Page): Roast {
   const all = norm([p.title, p.description, ...p.h1, ...p.headings, ...p.actions, p.text].join(" "));
   const basics = Math.round((10 * p.checks.filter((c) => c.ok).length) / p.checks.length);
   const scores = { message: n(o.message), trust: n(o.trust), action: n(o.action), basics };
+  // The rewrite is dropped if it's incomplete or has a number in it that isn't on their page.
+  let after: Roast["after"] = null;
+  if (o.after && typeof o.after === "object") {
+    const a = { headline: s(o.after.headline, 120), line: s(o.after.line, 220), button: s(o.after.button, 40) };
+    const known = new Set(all.match(/\d+/g) ?? []);
+    const nums = Object.values(a).join(" ").match(/\d+/g) ?? [];
+    if (a.headline && a.line && a.button && nums.every((x) => known.has(x))) after = a;
+  }
   const verdict = s(o.verdict, 200), roast = s(o.roast, 700);
   if (!verdict || !roast) throw new Error("empty roast");
   return {
     score: Math.round((scores.message + scores.trust + scores.action + scores.basics) * 2.5),
-    verdict, roast, scores, checks: p.checks,
+    verdict, roast, scores, checks: p.checks, before: p.h1[0] || p.title, after,
     fixes: o.fixes.slice(0, 3).map((f: Record<string, unknown>) => {
       const quote = s(f.quote, 200);
       return { problem: s(f.problem, 200), quote: quote && all.includes(norm(quote)) ? quote : "", fix: s(f.fix, 500) };

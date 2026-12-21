@@ -21,6 +21,8 @@
   const show = r => {
     lists(r);
     for (const k of ["score", "site", "verdict", "roast"]) $(k).textContent = r[k];
+    $("swap").hidden = !r.after;
+    if (r.after) { $("was").textContent = r.before || "(no heading at all)"; $("nHead").textContent = r.after.headline; $("nLine").textContent = r.after.line; $("nBtn").textContent = r.after.button; }
     $("eg").hidden = true; $("again").hidden = false;
     $("kind").textContent = "Inspection notice";
     $("todo").textContent = r.score >= 75 ? "Small stuff to tidy" : "Repairs needed";
@@ -36,7 +38,7 @@
   lists({
     scores: { message: 4, trust: 2, action: 6, basics: 5 },
     fixes: [
-      { problem: "The first line doesn't say what you do", quote: "Welcome to our website", fix: "Just say it: “Barbers in town. Walk in or book online.” Nobody has ever needed welcoming to a website." },
+      { problem: "The first line doesn't say what you do", quote: "Welcome to our website", fix: "Say what you are and where, before anything else. Nobody has ever needed welcoming to a website." },
       { problem: "No prices anywhere", quote: "", fix: "Put your main cuts and what they cost near the top. If people have to ring to find out, most won't." },
       { problem: "Five buttons, all wanting something different", quote: "Learn more", fix: "Keep Book now. Move the rest into the menu." },
     ],
@@ -55,6 +57,11 @@
   if (asked) { input.value = asked.slice(0, 500); }
   sign();
 
+  $("copy").addEventListener("click", async () => {
+    const b = $("copy"), t = ["nHead", "nLine", "nBtn"].map(i => $(i).textContent).join("\n");
+    try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { b.textContent = "Couldn't copy. Select the words instead"; }
+    setTimeout(() => { b.textContent = "Copy the words"; }, 2500);
+  });
   $("again").addEventListener("click", e => { e.preventDefault(); input.focus({ preventScroll: true }); input.select(); scrollTo(0, 0); });
 
   $("form").addEventListener("submit", async e => {

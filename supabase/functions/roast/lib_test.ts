@@ -20,11 +20,14 @@ Deno.test("reading a page", () => {
   eq(page.text.includes("secret"), false);
   eq(page.checks.map((c) => c.ok), [true, true, true, false, true, true, false, true]);
 });
-const good = { verdict: "Ok \u2014 fine", roast: "r", message: 99, trust: 0, action: 5, fixes: [{ problem: "a", quote: "welcome to our website", fix: "b" }, { problem: "a", quote: "made up line", fix: "b" }, { problem: "a", quote: "", fix: "b" }] };
+const good = { after: { headline: "Haircuts in Watford", line: "Walk in or call.", button: "Call us" }, verdict: "Ok \u2014 fine", roast: "r", message: 99, trust: 0, action: 5, fixes: [{ problem: "a", quote: "welcome to our website", fix: "b" }, { problem: "a", quote: "made up line", fix: "b" }, { problem: "a", quote: "", fix: "b" }] };
 Deno.test("checking the model's answer", () => {
   const r = finish(JSON.stringify(good), page);
   eq(r.scores, { message: 10, trust: 0, action: 5, basics: 8 }); eq(r.score, 58); eq(r.verdict, "Ok, fine");
   eq(r.fixes.map((f) => f.quote), ["welcome to our website", "", ""]);
+  eq(r.before, "Welcome to our website"); eq(r.after?.headline, "Haircuts in Watford");
+  eq(finish(JSON.stringify({ ...good, after: { headline: "Haircuts for £12", line: "x", button: "y" } }), page).after, null);
+  eq(finish(JSON.stringify({ ...good, after: { headline: "", line: "x", button: "y" } }), page).after, null);
   throws(() => finish("nope", page), "junk");
   throws(() => finish(JSON.stringify({ ...good, fixes: [] }), page), "no fixes");
   throws(() => finish(JSON.stringify({ ...good, trust: "9" }), page), "text score");

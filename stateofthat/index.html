@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#FFD21A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Look at the state of that.">
-<meta property="og:description" content="Type in your website. You get a score out of 100, an insult and the three things to fix first.">
+<meta property="og:description" content="Type in your website. You get a score out of 100, an insult and a better version of your first line.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -25,7 +25,7 @@
 <section class="band hero">
   <div class="pitch">
     <h1>Look at the state of that.</h1>
-    <p>Type in your website. You get a score out of 100, an insult and the three things to fix first.</p>
+    <p>Type in your website. You get a score out of 100, an insult and a better version of your first line.</p>
     <form id="form" novalidate>
       <label for="url">Which website?</label>
       <div class="ask">
@@ -90,6 +90,15 @@
       <p class="stamp" id="stamp">Failed</p>
     </div>
     <dl id="scores"></dl>
+    <section class="swap" id="swap" aria-labelledby="swapT">
+      <h3 class="big" id="swapT">The top of your page, fixed</h3>
+      <p>Same business, same facts, better words. Nick it if you like.</p>
+      <div class="pair">
+        <figure><figcaption>Now</figcaption><div class="win now"><i aria-hidden="true"></i><p id="was">Welcome to our website</p></div></figure>
+        <figure><figcaption>Fixed</figcaption><div class="win done"><i aria-hidden="true"></i><p id="nHead">Barbers. Walk in or book online.</p><p id="nLine">Cuts, fades and beard trims for men and boys.</p><span id="nBtn">Book now</span></div></figure>
+      </div>
+      <button type="button" class="copy" id="copy">Copy the words</button>
+    </section>
     <h3 class="big" id="todo">Repairs needed</h3>
     <ol id="fixes"></ol>
     <details><summary id="sum"></summary><ul id="checks"></ul></details>
@@ -98,7 +107,7 @@
 </section>
 
 <section class="band fix" id="fix">
-  <div><h2>Can't face fixing it?</h2>
+  <div><h2>Want the rest done like that?</h2>
   <p>I'm the person behind this, and I rebuild pages too. £100 to £300, price fixed before you pay anything, and you see a draft before you pay the second half.</p></div>
   <a class="btn" id="order" href="https://i-make-those-pages.netlify.app/?need=redesign#contact">Get a quote</a>
 </section>
