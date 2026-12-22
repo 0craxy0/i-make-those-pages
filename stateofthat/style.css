@@ -40,6 +40,15 @@ button:disabled{cursor:progress;background:var(--grey);color:var(--w)}
 .shop text{font-family:var(--d)}
 .tape{height:34px;background:repeating-linear-gradient(-45deg,var(--k) 0 28px,var(--y) 28px 56px);border-block:4px solid var(--k)}
 
+dialog{margin:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100vh - 32px);border:6px solid var(--k);padding:26px clamp(20px,5vw,32px) 30px;background:var(--w);color:var(--k)}
+dialog::backdrop{background:#17130EB8}
+dialog h2{font-size:clamp(1.4rem,5vw,1.8rem)}
+.which{font-weight:700;margin:10px 0 6px;overflow-wrap:anywhere}
+dialog div{display:grid;gap:10px;margin-top:22px}
+dialog button{font-size:1.05rem;padding:15px 18px;white-space:normal}
+#mineNo{background:var(--w);color:var(--k);box-shadow:inset 0 0 0 3px var(--k)}
+@media(hover:hover){#mineNo:hover{background:var(--k)!important;color:var(--w)}}
+
 .out{background:#D8D1C3}
 .notice{background:var(--w);max-width:1040px;margin:auto;border:6px solid var(--k);box-shadow:14px 14px 0 #A79E8C}
 .notice>header{background:var(--k);color:var(--w);padding:16px clamp(18px,4vw,44px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px}

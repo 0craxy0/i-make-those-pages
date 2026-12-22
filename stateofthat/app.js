@@ -23,7 +23,22 @@
     $("sum").textContent = `Basics: ${r.checks.filter(c => c.ok).length} of ${r.checks.length} passed`;
     $("checks").replaceChildren(...r.checks.map(c => { const li = el("li"); li.append(el("span", c.label), el("b", c.ok ? "Yes" : "No", c.ok ? "" : "no")); return li; }));
   };
-  const show = r => {
+  // Asked while the inspection runs, so it costs no time. The answer never goes to the inspector: it only decides if the quote form gets filled in.
+  const box = $("mine"), answers = {};
+  let settle = null;
+  const answer = v => { if (settle) { settle(v); settle = null; } if (box.open) box.close(); };
+  const isMine = site => {
+    if (site in answers) return Promise.resolve(answers[site]);
+    $("mineSite").textContent = site;
+    const p = new Promise(r => { settle = r; });
+    box.showModal();
+    return p.then(v => { if (v !== null) answers[site] = v; return v; });
+  };
+  $("mineYes").addEventListener("click", () => answer(true));
+  $("mineNo").addEventListener("click", () => answer(false));
+  box.addEventListener("close", () => answer(null)); // Esc: carry on, fill nothing in
+
+  const show = (r, mine) => {
     lists(r);
     for (const k of ["score", "site", "verdict", "roast"]) $(k).textContent = r[k];
     $("swap").hidden = !r.after;
@@ -35,7 +50,7 @@
     s.textContent = r.score >= 75 ? "Passed" : r.score >= 50 ? "Scraped it" : "Failed";
     s.className = "stamp " + (r.score >= 75 ? "pass" : r.score >= 50 ? "meh" : "");
     void s.offsetWidth; s.classList.add("hit");
-    $("order").href = `${FIX}?site=${encodeURIComponent(r.site)}&score=${r.score}`;
+    $("order").href = mine ? `${FIX}?site=${encodeURIComponent(r.site)}&score=${r.score}` : FIX;
     $("verdict").focus({ preventScroll: true });
     $("out").scrollIntoView();
   };
@@ -51,8 +66,9 @@
   });
 
   // The shop sign copies whatever address you type
+  const host = s => s.trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/[/?#].*$/, "").toLowerCase();
   const sign = () => {
-    const v = input.value.trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/.*$/, "");
+    const v = host(input.value);
     $("sign").textContent = !v ? "dodgysite.co.uk" : v.length > 26 ? v.slice(0, 25) + "…" : v;
   };
   const fail = m => { err.textContent = m; err.className = "err"; err.hidden = false; input.setAttribute("aria-invalid", "true"); };
@@ -80,9 +96,11 @@
     let i = 0; note.textContent = lines[0];
     const tick = setInterval(() => { note.textContent = lines[Math.min(++i, lines.length - 1)]; }, 3000);
     try {
+      const mine = isMine(host(input.value));
       const r = await ask(input.value);
-      if (!r.fixes) fail(r.error || "Something broke on my end, not yours. Try again in a minute."); else show(r);
-    } catch { fail("Couldn't reach the inspector. Check your connection and try again."); }
+      if (!r.fixes) answer(null); // nothing to show, so stop asking
+      if (!r.fixes) fail(r.error || "Something broke on my end, not yours. Try again in a minute."); else show(r, await mine);
+    } catch { answer(null); fail("Couldn't reach the inspector. Check your connection and try again."); }
     clearInterval(tick); note.textContent = was;
     go.disabled = false; go.textContent = "Inspect it"; $("status").textContent = "";
   });
