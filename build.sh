@@ -1,6 +1,6 @@
 #!/bin/sh
 # Copies only the public site into dist/, so notes and server code are never published.
-# Cloudflare Pages runs this on every push: build command "sh build.sh", output folder "dist".
+# Cloudflare runs this on every push. wrangler.jsonc tells it to publish dist/.
 set -e
 cd "$(dirname "$0")"
 rm -rf dist

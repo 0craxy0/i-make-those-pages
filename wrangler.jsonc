@@ -1,0 +1,12 @@
+{
+  // Cloudflare runs "sh build.sh", then "npx wrangler deploy", on every push to main. Only dist/ is published.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "i-make-those-pages",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
