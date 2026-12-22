@@ -9,6 +9,6 @@
 .fixform label span{font-weight:400}
 .fixform .err{margin-top:8px}.fixform button{justify-self:start;padding:18px 30px;font-size:1.25rem}
 .fixform .note{margin:0}
-.trap{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.trap{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .marks .three{grid-template-columns:repeat(3,1fr);margin-top:36px}
 @media(max-width:760px){.fixform .two,.marks .three{grid-template-columns:minmax(0,1fr)}.fixform button{width:100%}}

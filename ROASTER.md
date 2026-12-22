@@ -8,6 +8,9 @@ Live at https://i-make-those-pages.netlify.app/stateofthat/, served from this re
 ## Private preview
 The Claude artifact can't call outside servers, so `preview/bridge.js` goes through the owner's Supabase connector instead: `preview_start` sends the inspection, `preview_get` picks up the answer. The API key stays in Supabase. Don't put `bridge.js` on the public site.
 
+## Languages and reading options
+English is in the HTML. Romanian, Polish, Urdu and Portuguese are in `stateofthat/lang/`, one file each, same keys. `stateofthat/settings.js` swaps the words and runs the text size, plain letters and black-on-white options for both the inspector and `fix.html`. `?lang=ro` opens a page in that language, which is handy in emails. The order page and terms are English only. Change a line of English in the HTML and you have to change it in all four files too.
+
 ## Limits
 5 roasts per visitor per hour, 300 a day in total, both in `start_roast` in the migration. The same page within 24 hours gets the saved roast, which is free.
 

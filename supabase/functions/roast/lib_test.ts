@@ -1,5 +1,5 @@
 // deno test supabase/functions/roast/lib_test.ts
-import { cleanUrl, finish, isPublicIp, readPage, urlKey } from "./lib.ts";
+import { cleanUrl, finish, isPublicIp, readPage, requestBody, urlKey } from "./lib.ts";
 const eq = (a: unknown, b: unknown) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${JSON.stringify(a)} != ${JSON.stringify(b)}`); };
 const throws = (f: () => unknown, m: string) => { try { f(); } catch { return; } throw new Error(`should have refused ${m}`); };
 
@@ -35,4 +35,7 @@ Deno.test("checking the model's answer", () => {
   throws(() => finish("nope", page), "junk");
   throws(() => finish(JSON.stringify({ ...good, fixes: [] }), page), "no fixes");
   throws(() => finish(JSON.stringify({ ...good, trust: "9" }), page), "text score");
+});
+Deno.test("languages", () => {
+  eq(requestBody(page).system.includes("Language:"), false); eq(requestBody(page, "ro").system.includes("Romanian"), true); eq(requestBody(page, "constructor").system, requestBody(page).system);
 });

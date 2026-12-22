@@ -25,25 +25,28 @@
 <link rel="preload" href="fonts/cabin-700.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="band top">
   <a class="mark" href="#main">State Of That</a>
-  <nav aria-label="Main"><a href="#marks">How it's marked</a><a href="#fix">Get it fixed</a></nav>
+  <nav aria-label="Main"><a href="#marks" data-t="nav_marks">How it's marked</a><a href="#fix" data-t="nav_fix">Get it fixed</a></nav>
+  <div class="opts"><label class="sr" for="lang" data-t="lang">Language</label>
+    <select id="lang"><option value="en">English</option><option value="ro">Română</option><option value="pl">Polski</option><option value="ur">اردو</option><option value="pt">Português</option></select>
+    <button type="button" id="optsBtn" aria-haspopup="dialog" aria-label="Reading options" data-ta="opt">Aa</button></div>
 </header>
 
 <main id="main" tabindex="-1">
 <section class="band hero">
   <div class="pitch">
-    <h1>Look at the state of that.</h1>
-    <p>Type in your website. You get a score out of 100, an insult and a better version of your first line.</p>
+    <h1 data-t="h1">Look at the state of that.</h1>
+    <p data-t="lead">Type in your website. You get a score out of 100, an insult and a better version of your first line.</p>
     <form id="form" novalidate>
-      <label for="url">Which website?</label>
+      <label for="url" data-t="which">Which website?</label>
       <div class="ask">
         <input id="url" name="url" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="url" maxlength="500" placeholder="dodgysite.co.uk" aria-describedby="err note">
-        <button id="go">Inspect it</button>
+        <button id="go" data-t="go">Inspect it</button>
       </div>
       <p id="err" class="err" role="alert" hidden></p>
-      <p id="note" class="note">Free, no sign-up. It reads your words, not your photos, so those are safe for now.</p>
+      <p id="note" class="note" data-t="note">Free, no sign-up. It reads your words, not your photos, so those are safe for now.</p>
     </form>
   </div>
 
@@ -87,65 +90,76 @@
 <section class="band out" id="out" aria-labelledby="verdict">
   <article class="notice">
     <header>
-      <h2 id="kind">Example inspection</h2>
-      <p id="eg">This barber is made up.</p>
+      <h2 id="kind" data-t="ex_kind">Example inspection</h2>
+      <p id="eg" data-t="ex_eg">This barber is made up.</p>
     </header>
     <div class="result">
-      <div class="score"><b id="score">43</b><span>out of 100</span></div>
+      <div class="score"><b id="score">43</b><span id="outOf" data-t="out_of">out of 100</span></div>
       <div class="says">
         <p id="site" class="site">sharpish-barbers.co.uk</p>
-        <h3 id="verdict" tabindex="-1">It says welcome four times and never says where you are.</h3>
-        <p id="roast">Your main heading welcomes me to a website I was already on. I still don't know what a haircut costs, what street you're on or when you open. At least there's a Book now button.</p>
+        <h3 id="verdict" tabindex="-1" data-t="ex_verdict">It says welcome four times and never says where you are.</h3>
+        <p id="roast" data-t="ex_roast">Your main heading welcomes me to a website I was already on. I still don't know what a haircut costs, what street you're on or when you open. At least there's a Book now button.</p>
       </div>
-      <p class="stamp" id="stamp">Failed</p>
+      <p class="stamp" id="stamp" data-t="failed">Failed</p>
     </div>
+    <p class="aloud"><button type="button" class="copy" id="read" hidden data-t="read">Read it to me</button></p>
     <dl id="scores"></dl>
     <section class="swap" id="swap" aria-labelledby="swapT">
-      <h3 class="big" id="swapT">The top of your page, fixed</h3>
-      <p>Same business, same facts, better words. Nick it if you like.</p>
+      <h3 class="big" id="swapT" data-t="swap_h">The top of your page, fixed</h3>
+      <p data-t="swap_p">Same business, same facts, better words. Nick it if you like.</p>
       <div class="pair">
-        <figure><figcaption>Now</figcaption><div class="win now"><i aria-hidden="true"></i><p id="was">Welcome to our website</p></div></figure>
-        <figure><figcaption>Fixed</figcaption><div class="win done"><i aria-hidden="true"></i><p id="nHead">Barbers. Walk in or book online.</p><p id="nLine">Cuts, fades and beard trims for men and boys.</p><span id="nBtn">Book now</span></div></figure>
+        <figure><figcaption data-t="now">Now</figcaption><div class="win now"><i aria-hidden="true"></i><p id="was" data-t="ex_was">Welcome to our website</p></div></figure>
+        <figure><figcaption data-t="fixed">Fixed</figcaption><div class="win done"><i aria-hidden="true"></i><p id="nHead" data-t="ex_head">Barbers. Walk in or book online.</p><p id="nLine" data-t="ex_line">Cuts, fades and beard trims for men and boys.</p><span id="nBtn" data-t="ex_btn">Book now</span></div></figure>
       </div>
-      <button type="button" class="copy" id="copy">Copy the words</button>
+      <button type="button" class="copy" id="copy" data-t="copy">Copy the words</button>
     </section>
-    <h3 class="big" id="todo">Repairs needed</h3>
+    <h3 class="big" id="todo" data-t="todo">Repairs needed</h3>
     <ol id="fixes"></ol>
     <details><summary id="sum"></summary><ul id="checks"></ul></details>
-    <p class="again" id="again" hidden><a href="#url">Inspect another website</a></p>
+    <p class="again" id="again" hidden><a href="#url" data-t="again">Inspect another website</a></p>
   </article>
 </section>
 
 <section class="band fix" id="fix">
-  <div><h2>Want the rest done like that?</h2>
-  <p>I'm the person behind this, and I rebuild pages too. £100 to £300, price fixed before you pay anything, and you see a draft before you pay the second half.</p></div>
-  <a class="btn" id="order" href="https://i-make-those-pages.netlify.app/fix">Get a quote</a>
+  <div><h2 data-t="fix_h">Want the rest done like that?</h2>
+  <p data-t="fix_p">I'm the person behind this, and I rebuild pages too. £100 to £300, price fixed before you pay anything, and you see a draft before you pay the second half.</p></div>
+  <a class="btn" id="order" href="https://i-make-those-pages.netlify.app/fix" data-t="quote_btn">Get a quote</a>
 </section>
 
 <section class="band marks" id="marks">
-  <h2>How it's marked</h2>
-  <p class="lead">Four things, up to 25 points each. An AI judges the first three. The last one is plain yes or no checks.</p>
+  <h2 data-t="marks_h">How it's marked</h2>
+  <p class="lead" data-t="marks_p">Four things, up to 25 points each. An AI judges the first three. The last one is plain yes or no checks.</p>
   <ul>
-    <li><h3>Says what it is</h3><p>Can a stranger tell what you do and where, from the first few lines?</p></li>
-    <li><h3>Reasons to trust it</h3><p>Prices, reviews, an address, opening hours. Proof you're real.</p></li>
-    <li><h3>Obvious next step</h3><p>One main button. If there are nine, nobody presses any of them.</p></li>
-    <li><h3>Basics done right</h3><p>Secure, works on phones, has a title, and you can actually get in touch.</p></li>
+    <li><h3 data-t="s_message">Says what it is</h3><p data-t="m1p">Can a stranger tell what you do and where, from the first few lines?</p></li>
+    <li><h3 data-t="s_trust">Reasons to trust it</h3><p data-t="m2p">Prices, reviews, an address, opening hours. Proof you're real.</p></li>
+    <li><h3 data-t="s_action">Obvious next step</h3><p data-t="m3p">One main button. If there are nine, nobody presses any of them.</p></li>
+    <li><h3 data-t="s_basics">Basics done right</h3><p data-t="m4p">Secure, works on phones, has a title, and you can actually get in touch.</p></li>
   </ul>
-  <p class="bars"><span>0 to 49 <b>Failed</b></span><span>50 to 74 <b>Scraped it</b></span><span>75 and up <b>Passed</b></span></p>
+  <p class="bars"><span><i data-t="b1">0 to 49</i> <b data-t="failed">Failed</b></span><span><i data-t="b2">50 to 74</i> <b data-t="scraped">Scraped it</b></span><span><i data-t="b3">75 and up</i> <b data-t="passed">Passed</b></span></p>
 </section>
 </main>
 
 <dialog id="mine" aria-labelledby="mineT" aria-describedby="mineD">
-  <h2 id="mineT">Is this one yours?</h2>
+  <h2 id="mineT" data-t="mine_h">Is this one yours?</h2>
   <p class="which" id="mineSite"></p>
-  <p id="mineD">It won't change the score or what it says. It's getting insulted either way.</p>
-  <div><button type="button" id="mineYes">Yeah, it's mine</button><button type="button" id="mineNo">No, just being nosy</button></div>
+  <p id="mineD" data-t="mine_p">It won't change the score or what it says. It's getting insulted either way.</p>
+  <div><button type="button" id="mineYes" data-t="mine_yes">Yeah, it's mine</button><button type="button" id="mineNo" data-t="mine_no">No, just being nosy</button></div>
+</dialog>
+
+<dialog id="opts" aria-labelledby="optsT">
+  <h2 id="optsT" data-t="opt">Reading options</h2>
+  <fieldset><legend data-t="size">Text size</legend>
+    <label><input type="radio" name="size" value="0" checked><span data-t="size0">Normal</span></label><label><input type="radio" name="size" value="1"><span data-t="size1">Bigger</span></label><label><input type="radio" name="size" value="2"><span data-t="size2">Biggest</span></label></fieldset>
+  <label class="tick"><input type="checkbox" id="plain"><span data-t="plain">Plain letters, more space</span></label>
+  <label class="tick"><input type="checkbox" id="contrast"><span data-t="contrast">Black on white</span></label>
+  <div><button type="button" id="optsDone" data-t="done">Done</button></div>
 </dialog>
 
 <footer class="band foot">
-  <p>State Of That is made by <a href="https://i-make-those-pages.netlify.app/">I Make Those Pages</a>.</p>
-  <p><a href="https://i-make-those-pages.netlify.app/privacy.html">Privacy</a></p>
+  <p><span data-t="foot_by">State Of That is made by</span> <a href="https://i-make-those-pages.netlify.app/">I Make Those Pages</a></p>
+  <p><a href="https://i-make-those-pages.netlify.app/privacy.html" data-t="privacy">Privacy</a></p>
 </footer>
+<script src="settings.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

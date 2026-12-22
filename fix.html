@@ -17,28 +17,32 @@
 <link rel="stylesheet" href="/css/fix.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 <header class="band top">
   <span class="mark">State Of That</span>
-  <nav aria-label="Main"><a href="#next">What happens next</a></nav>
+  <nav aria-label="Main"><a href="#next" data-t="x_next">What happens next</a></nav>
+  <div class="opts"><label class="sr" for="lang" data-t="lang">Language</label>
+    <select id="lang"><option value="en">English</option><option value="ro">Română</option><option value="pl">Polski</option><option value="ur">اردو</option><option value="pt">Português</option></select>
+    <button type="button" id="optsBtn" aria-haspopup="dialog" aria-label="Reading options" data-ta="opt">Aa</button></div>
 </header>
 
 <main id="main" tabindex="-1">
 <section class="band hero fixhero">
   <div class="pitch">
-    <h1>Right, let's sort it out.</h1>
-    <p id="lead">Send me your website and I'll tell you what it costs to fix. Most come to between £100 and £300, and the price is fixed before you pay anything.</p>
+    <h1 data-t="x_h1">Right, let's sort it out.</h1>
+    <p id="lead" data-t="x_lead">Send me your website and I'll tell you what it costs to fix. Most come to between £100 and £300, and the price is fixed before you pay anything.</p>
     <form id="fixForm" class="fixform" novalidate>
-      <div><label for="startup">Your website</label><input id="startup" name="startup" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="yourbusiness.co.uk" aria-describedby="e-startup"><p class="err" id="e-startup" hidden></p></div>
+      <div><label for="startup" data-t="x_site">Your website</label><input id="startup" name="startup" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="yourbusiness.co.uk" aria-describedby="e-startup"><p class="err" id="e-startup" hidden></p></div>
       <div class="two">
-        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
-        <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div>
+        <div><label for="name" data-t="x_name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+        <div><label for="email" data-t="x_email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div>
       </div>
-      <div><label for="more">Anything I should know? <span>(optional)</span></label><textarea id="more" name="more" maxlength="3000" rows="3" placeholder="What's bugging you about it, or what it needs to do."></textarea></div>
+      <div><label for="more"><b data-t="x_more">Anything I should know?</b> <span data-t="x_opt">(optional)</span></label><textarea id="more" name="more" maxlength="3000" rows="3" placeholder="What's bugging you about it, or what it needs to do." data-tp="x_moreph"></textarea></div>
       <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-      <button id="send">Get my price</button>
+      <button id="send" data-t="x_send">Get my price</button>
       <p class="err" id="formErr" role="alert" hidden></p>
-      <p class="note">Sending is free. See the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+      <p class="note" id="langNote" data-t="x_en" hidden></p>
+      <p class="note"><span data-t="x_free">Sending is free. See the</span> <a href="/terms.html" data-t="x_terms">terms</a> <span data-t="x_and">and</span> <a href="/privacy.html" data-t="x_priv">privacy policy</a></p>
     </form>
   </div>
 
@@ -63,20 +67,30 @@
 <div class="tape" aria-hidden="true"></div>
 
 <section class="band marks" id="next">
-  <h2>What happens next</h2>
+  <h2 data-t="x_next">What happens next</h2>
   <ul class="three">
-    <li><h3>You get a price</h3><p>I look at your site and put a fixed price on your own private page. If you don't like it, walk away. It costs nothing.</p></li>
-    <li><h3>You see it first</h3><p>Pay half and I build it. You get a link to look at, and you tell me what to change.</p></li>
-    <li><h3>It's yours</h3><p>Pay the other half when you're happy, and I hand over the whole thing. Hosting and your web address cost extra if you want me to look after them.</p></li>
+    <li><h3 data-t="x_n1h">You get a price</h3><p data-t="x_n1p">I look at your site and put a fixed price on your own private page. If you don't like it, walk away. It costs nothing.</p></li>
+    <li><h3 data-t="x_n2h">You see it first</h3><p data-t="x_n2p">Pay half and I build it. You get a link to look at, and you tell me what to change.</p></li>
+    <li><h3 data-t="x_n3h">It's yours</h3><p data-t="x_n3p">Pay the other half when you're happy, and I hand over the whole thing. Hosting and your web address cost extra if you want me to look after them.</p></li>
   </ul>
 </section>
 <section class="band fix">
-  <div><h2>Want to see one?</h2><p>This barber is made up, but the page is real and I built it. Yours would be about your business, with your own prices and photos.</p></div>
-  <a class="btn" href="/work/fade-street/">See the barber</a>
+  <div><h2 data-t="x_see_h">Want to see one?</h2><p data-t="x_see_p">This barber is made up, but the page is real and I built it. Yours would be about your business, with your own prices and photos.</p></div>
+  <a class="btn" href="/work/fade-street/" data-t="x_see_b">See the barber</a>
 </section>
 </main>
 
-<footer class="band foot"><p>State Of That is made by I Make Those Pages. It's the same person fixing your site.</p><p><a href="/terms.html">Terms</a> &nbsp; <a href="/privacy.html">Privacy</a></p></footer>
+<dialog id="opts" aria-labelledby="optsT">
+  <h2 id="optsT" data-t="opt">Reading options</h2>
+  <fieldset><legend data-t="size">Text size</legend>
+    <label><input type="radio" name="size" value="0" checked><span data-t="size0">Normal</span></label><label><input type="radio" name="size" value="1"><span data-t="size1">Bigger</span></label><label><input type="radio" name="size" value="2"><span data-t="size2">Biggest</span></label></fieldset>
+  <label class="tick"><input type="checkbox" id="plain"><span data-t="plain">Plain letters, more space</span></label>
+  <label class="tick"><input type="checkbox" id="contrast"><span data-t="contrast">Black on white</span></label>
+  <div><button type="button" id="optsDone" data-t="done">Done</button></div>
+</dialog>
+
+<footer class="band foot"><p data-t="x_foot">State Of That is made by I Make Those Pages. It's the same person fixing your site.</p><p><a href="/terms.html" data-t="x_tlink">Terms</a> &nbsp; <a href="/privacy.html" data-t="privacy">Privacy</a></p></footer>
+<script src="/stateofthat/settings.js"></script>
 <script src="/js/fix.js"></script>
 </body>
 </html>

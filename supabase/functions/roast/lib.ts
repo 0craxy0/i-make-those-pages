@@ -3,12 +3,12 @@
 export const MAX_TEXT = 9000;
 
 export class RoastError extends Error {
-  constructor(message: string, public status = 422) { super(message); }
+  constructor(message: string, public code: string, public status = 422) { super(message); }
 }
 
 // Only normal public web addresses. No IP addresses, ports, logins or internal names.
 export function cleanUrl(input: string): URL {
-  const bad = new RoastError("That doesn't look like a website address. Try something like example.co.uk");
+  const bad = new RoastError("That doesn't look like a website address. Try something like example.co.uk", "bad_url");
   let s = input.trim();
   if (!s || s.length > 500) throw bad;
   if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(s)) s = `https://${s}`;
@@ -140,12 +140,19 @@ export const SCHEMA = {
   },
 };
 
-export function requestBody(p: Page) {
+export const LANGS: Record<string, string> = { ro: "Romanian", pl: "Polish", ur: "Urdu", pt: "European Portuguese" };
+const inLanguage = (l: string) => Object.hasOwn(LANGS, l) ? `
+
+Language. The reader speaks ${LANGS[l]}, and the page is probably in English. Don't slip into the page's language.
+In ${LANGS[l]}: verdict, roast, and every problem and every fix, all 3 of them, start to finish. Write it the way a native speaker would joke and talk. Don't translate English idioms word for word.
+In the page's own language: quote (copied exactly) and after, because those are words on their website. If a fix suggests wording for the site, only that wording, inside quotation marks, is in the page's language. The sentence around it is in ${LANGS[l]}.` : "";
+
+export function requestBody(p: Page, lang = "en") {
   return {
     model: "claude-haiku-5-5",
     max_tokens: 5000,
     thinking: { type: "adaptive" },
-    system: SYSTEM,
+    system: SYSTEM + inLanguage(lang),
     messages: [{ role: "user", content: JSON.stringify(p) }],
     output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
   };
