@@ -47,12 +47,13 @@ Deno.serve(async (req) => {
     case "get": {
       const { data: o, error } = await sb.from("orders").select("*").eq("ref", ref).maybeSingle();
       if (error || !o) return json(req, { error: "Order not found." }, 404);
-      const [{ data: steps }, { data: payments }, { data: thread }] = await Promise.all([
+      const [{ data: steps }, { data: payments }, { data: thread }, { data: sender }] = await Promise.all([
         sb.from("order_steps").select("position, code, label, done, done_at").eq("order_id", o.id).order("position"),
         sb.from("payments").select("kind, amount_pence, status, paid_at, created_at").eq("order_id", o.id).order("created_at"),
         sb.rpc("owner_messages", { p_ref: ref, p_after: 0 }),
+        sb.rpc("owner_order_sender", { p_ref: ref }),
       ]);
-      return json(req, { ...o, steps, payments, thread });
+      return json(req, { ...o, steps, payments, thread, sender });
     }
     case "quote":
       return run("set_quote", {

@@ -1,5 +1,6 @@
 // POST from the order form. Saves the order, pings Discord, returns the buyer's private order link.
 import { cors, db, json, notify, NEED_LABEL, SITE } from "./common.ts";
+import { sender } from "./sender.ts";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -40,6 +41,13 @@ Deno.serve(async (req) => {
     return json(req, { error: "Something broke on my end. Email me instead and I'll sort it." }, 500);
   }
   const { ref, token } = data[0];
+
+  // Nice to have. If it fails, the order still goes through.
+  try {
+    const from = await sender(req.headers, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { error: e } = await db().rpc("save_order_sender", { p_ref: ref, ...from });
+    if (e) console.error("sender not saved", e.message);
+  } catch (e) { console.error("sender not saved", e); }
 
   await notify(`New order **${ref}** from ${name}`, {
     title: `New order ${ref}`,

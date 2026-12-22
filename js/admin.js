@@ -90,6 +90,18 @@ Message the buyer (shows on their order page): select public.owner_send_message(
     return "\n\nMessages so far (oldest first):\n" + msgs.map(m => `${m.from === "buyer" ? "Buyer" : "Me"}: ${m.body}`).join("\n");
   }
 
+  // Where the order came from. A shared connection means the same wifi or network, not always the same person.
+  function senderText(o) {
+    const s = o.sender;
+    if (!s) return "No sender details for this order. They're only kept for 90 days.";
+    const place = s.country ? new Intl.DisplayNames(["en-GB"], { type: "region" }).of(s.country) : "";
+    let t = `Sent from: ${[s.device, place, s.language && `browser language ${s.language}`].filter(Boolean).join(", ")}. `;
+    if (!s.known) return t + "Couldn't tell which connection it came from.";
+    if (!s.same.length) return t + "No other orders from this connection.";
+    t += `Same connection as ${s.same.map(x => x.ref).join(", ")}.`;
+    return s.same.some(x => x.email !== o.email) ? t + " Careful, it used a different email there." : t;
+  }
+
   async function open(ref) {
     const d = $("detail");
     d.innerHTML = '<p class="muted">Loading…</p>';
@@ -100,6 +112,7 @@ Message the buyer (shows on their order page): select public.owner_send_message(
     d.innerHTML = `
       <div class="row-between"><h2></h2><span class="tag"></span></div>
       <p class="muted who"></p>
+      <p class="muted sender"></p>
       <p class="request"></p>
       <div class="btn-row">
         <button type="button" class="btn small" data-do="prompt">Copy prompt for Claude</button>
@@ -129,6 +142,7 @@ Message the buyer (shows on their order page): select public.owner_send_message(
     d.querySelector("h2").textContent = `${o.ref}  ${o.startup || ""}`;
     d.querySelector(".tag").textContent = STATUS[o.status];
     d.querySelector(".who").textContent = `${o.name} (${o.email}), ${NEED[o.need]}, ${when(o.created_at)}`;
+    d.querySelector(".sender").textContent = senderText(o);
     d.querySelector(".request").textContent = o.description;
     d.querySelector('[data-do="view"]').href = buyerUrl;
     d.querySelector('[data-f="draft"]').value = o.draft_url || "";
