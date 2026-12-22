@@ -1,7 +1,11 @@
-// State Of That. Flip LIVE to true once the "roast" function is deployed and has its key.
+// State Of That.
 {
-  const LIVE = false;
   const API = "https://wydreptloanesxblcdra.supabase.co/functions/v1/roast";
+  // The private preview page swaps this for its own way of asking (see preview/bridge.js)
+  const ask = window.previewAsk || (async url => {
+    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) });
+    return res.json().catch(() => ({}));
+  });
   const $ = id => document.getElementById(id);
   // Everything from the server came from a stranger's site or an AI, so it only ever goes in as text.
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -69,13 +73,16 @@
     if (go.disabled) return;
     clear();
     if (!input.value.trim()) { fail("Give me a website first."); input.focus(); return; }
-    if (!LIVE) { err.textContent = "The inspector hasn't started work yet. Scroll down to see an example."; err.className = "err soon"; err.hidden = false; return; }
-    go.disabled = true; go.textContent = "Inspecting…"; $("status").textContent = "Inspecting the website. This takes a few seconds.";
+    go.disabled = true; go.textContent = "Inspecting…"; $("status").textContent = "Inspecting the website. This takes about 15 seconds.";
+    const note = $("note"), was = note.textContent;
+    const lines = ["Knocking on the door. This takes about 15 seconds.", "Reading every word, sadly.", "Tutting.", "Tapping the walls.", "Writing up the notice.", "Finding the stamp."];
+    let i = 0; note.textContent = lines[0];
+    const tick = setInterval(() => { note.textContent = lines[Math.min(++i, lines.length - 1)]; }, 3000);
     try {
-      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: input.value }) });
-      const r = await res.json().catch(() => ({}));
-      if (!res.ok || !r.fixes) fail(r.error || "Something broke on my end, not yours. Try again in a minute."); else show(r);
+      const r = await ask(input.value);
+      if (!r.fixes) fail(r.error || "Something broke on my end, not yours. Try again in a minute."); else show(r);
     } catch { fail("Couldn't reach the inspector. Check your connection and try again."); }
+    clearInterval(tick); note.textContent = was;
     go.disabled = false; go.textContent = "Inspect it"; $("status").textContent = "";
   });
 }

@@ -35,7 +35,6 @@ button,.btn{border:0;border-radius:0;background:var(--k);color:var(--y);font:400
 @media(hover:hover){button:not(:disabled):hover{background:var(--r);color:var(--w)}}
 button:disabled{cursor:progress;background:var(--grey);color:var(--w)}
 .err{margin-top:12px;background:var(--r);color:var(--w);font-weight:650;padding:10px 14px}
-.err.soon{background:var(--k)}
 .note{margin-top:12px;font-size:.95rem;max-width:46ch}
 .shop{width:100%;height:auto;display:block}
 .shop text{font-family:var(--d)}
