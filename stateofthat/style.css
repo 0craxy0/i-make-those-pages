@@ -1,11 +1,16 @@
 /* State Of That. One fixed palette in light and dark: hazard yellow, soot black, notice white, stamp red. */
-@font-face{font-family:"Bowlby One";src:url(fonts/bowlby.woff2) format("woff2");font-display:swap}
+/* Fonts are preloaded in the page head. The headline waits a moment for its font; the body text shows at once in a stand-in
+   cut to the same size, so nothing jumps when the real one lands. */
+@font-face{font-family:"Bowlby One";src:url(fonts/bowlby.woff2) format("woff2");font-display:block}
 @font-face{font-family:Cabin;src:url(fonts/cabin-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Cabin;src:url(fonts/cabin-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
-:root{color-scheme:only light;--y:#FFD21A;--k:#17130E;--w:#fff;--r:#D9261C;--g:#1F7A3D;--grey:#5A5348;--d:"Bowlby One","Arial Black",sans-serif}
+@font-face{font-family:"Bowlby stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Liberation Sans Bold");size-adjust:110.6%;ascent-override:100.5%;descent-override:41.2%;line-gap-override:0%}
+@font-face{font-family:"Cabin stand-in";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Liberation Sans");font-weight:400;size-adjust:94.3%;ascent-override:102.3%;descent-override:26.5%;line-gap-override:0%}
+@font-face{font-family:"Cabin stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Liberation Sans Bold");font-weight:600 800;size-adjust:89.9%;ascent-override:107.4%;descent-override:27.8%;line-gap-override:0%}
+:root{color-scheme:only light;--y:#FFD21A;--k:#17130E;--w:#fff;--r:#D9261C;--g:#1F7A3D;--grey:#5A5348;--d:"Bowlby One","Bowlby stand-in","Arial Black",sans-serif}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{background:var(--y);color:var(--k);font:18px/1.5 Cabin,"Gill Sans",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--y);color:var(--k);font:18px/1.5 Cabin,"Cabin stand-in","Gill Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(48px,7vw,104px) max(5vw,20px)}
 @media(min-width:1360px){.band{padding-left:calc(50vw - 612px);padding-right:calc(50vw - 612px)}}
 h1,h2,.big,.mark{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
@@ -27,7 +32,7 @@ h1{font-size:clamp(2.35rem,5.9vw,5.1rem);line-height:1}
 .pitch>p{font-size:1.25rem;line-height:1.45;margin:22px 0 28px;max-width:36ch;font-weight:400}
 label{display:block;font-weight:700;margin-bottom:8px}
 .ask{display:flex;border:4px solid var(--k);background:var(--w)}
-input{flex:1;border:0;background:none;color:var(--k);font:400 1.15rem Cabin,"Gill Sans",sans-serif;padding:16px;border-radius:0}
+input{flex:1;border:0;background:none;color:var(--k);font:400 1.15rem Cabin,"Cabin stand-in","Gill Sans",sans-serif;padding:16px;border-radius:0}
 input::placeholder{color:#6F675B;opacity:1}
 input:focus{outline:none}
 .ask:focus-within{outline:3px solid var(--k);outline-offset:4px}
@@ -74,7 +79,7 @@ figure{margin:0}figcaption{font-weight:700;margin-bottom:8px}
 .now{background:#D8D1C3;color:var(--grey)}.now p{font-size:1.15rem;color:#4A443A}
 .done{background:var(--y)}.done #nHead{font:400 clamp(1.35rem,2.9vw,2rem)/1.1 var(--d);letter-spacing:-.01em;text-wrap:balance}
 .done #nLine{margin:10px 0 18px;font-size:1.1rem}.done span{display:inline-block;background:var(--k);color:var(--w);font-weight:700;padding:10px 18px}
-.copy{margin-top:18px;background:none;color:var(--k);font:700 1rem Cabin,"Gill Sans",sans-serif;text-transform:none;border:2px solid var(--k);padding:11px 18px;white-space:normal}
+.copy{margin-top:18px;background:none;color:var(--k);font:700 1rem Cabin,"Cabin stand-in","Gill Sans",sans-serif;text-transform:none;border:2px solid var(--k);padding:11px 18px;white-space:normal}
 #fixes{list-style:none;padding:0;margin-top:20px}
 #fixes li{display:grid;grid-template-columns:1fr 1.35fr;gap:8px 40px;padding:22px 0;border-top:2px solid var(--k)}
 #fixes h4{font-size:1.25rem;line-height:1.25;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}

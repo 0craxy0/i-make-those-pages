@@ -2,7 +2,7 @@
 .fixhero{align-items:start}.fixhero .shop{margin-top:24px}
 .fixhero h1{font-size:clamp(2.35rem,5.2vw,4.4rem)}
 .fixform{display:grid;gap:18px}.fixform .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.fixform input,.fixform textarea{display:block;width:100%;background:var(--w);border:3px solid var(--k);padding:13px 14px;color:var(--k);font:400 1.1rem/1.4 Cabin,"Gill Sans",sans-serif;border-radius:0}
+.fixform input,.fixform textarea{display:block;width:100%;background:var(--w);border:3px solid var(--k);padding:13px 14px;color:var(--k);font:400 1.1rem/1.4 Cabin,"Cabin stand-in","Gill Sans",sans-serif;border-radius:0}
 .fixform textarea{resize:vertical;min-height:96px}
 .fixform textarea::placeholder{color:#6F675B;opacity:1}
 .fixform :is(input,textarea):focus{outline:3px solid var(--k);outline-offset:3px}
