@@ -15,6 +15,10 @@ Deno.test("ips", () => {
 const html = `<!doctype html><html lang="en"><head><title>Fades &amp; Co</title><meta name="viewport" content="width=device-width"><script>var secret="<h1>no</h1>"</script></head>
 <body><h1>Welcome to <b>our</b> website</h1><img src=a.jpg><img src=b.jpg alt=""><a href="tel:01923">Call us</a><p>We cut hair in Watford.</p></body></html>`;
 const page = readPage(html, new URL("https://fades.co.uk"));
+Deno.test("crossed-out words and stray spaces", () => {
+  const p = readPage("<body><h1>Works as hard as <b>you do</b>.</h1><s>Old joke</s><span>Open</span><p>Prices from £5.50 today</p></body>", new URL("https://a.co"));
+  eq(p.h1, ["Works as hard as you do."]); eq(p.text, "Works as hard as you do. Open Prices from £5.50 today");
+});
 Deno.test("reading a page", () => {
   eq(page.title, "Fades & Co"); eq(page.h1, ["Welcome to our website"]); eq(page.actions, ["Call us"]);
   eq(page.text.includes("secret"), false);
