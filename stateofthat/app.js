@@ -6,6 +6,7 @@
     const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url }) });
     return res.json().catch(() => ({}));
   });
+  const FIX = window.previewFix || "https://i-make-those-pages.netlify.app/fix";
   const $ = id => document.getElementById(id);
   // Everything from the server came from a stranger's site or an AI, so it only ever goes in as text.
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
@@ -34,7 +35,7 @@
     s.textContent = r.score >= 75 ? "Passed" : r.score >= 50 ? "Scraped it" : "Failed";
     s.className = "stamp " + (r.score >= 75 ? "pass" : r.score >= 50 ? "meh" : "");
     void s.offsetWidth; s.classList.add("hit");
-    $("order").href = `https://i-make-those-pages.netlify.app/?need=redesign&site=${encodeURIComponent(r.site)}#contact`;
+    $("order").href = `${FIX}?site=${encodeURIComponent(r.site)}&score=${r.score}`;
     $("verdict").focus({ preventScroll: true });
     $("out").scrollIntoView();
   };

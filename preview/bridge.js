@@ -1,4 +1,6 @@
 // Private preview only. Runs real inspections through the owner's own Supabase connector.
+window.PREVIEW = true;
+window.previewFix = "fix.html";
 window.previewAsk = async url => {
   const mcp = await claude.use("mcp");
   if (!mcp) return { error: "This preview can't reach Supabase here. Open it in the Claude app or on claude.ai, signed in as you." };

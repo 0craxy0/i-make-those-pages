@@ -19,7 +19,17 @@
   };
   const NEED = { new: "A brand new startup page", redesign: "A redesign of your current page", unsure: "Not sure yet, let's chat" };
 
+  // Came from State Of That (js/fix.js tags the order)? Keep that look all the way through.
+  function dress() {
+    if (document.documentElement.classList.contains("sot")) return;
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "css/order-sot.css"; document.head.appendChild(l);
+    document.documentElement.classList.add("sot");
+    document.querySelector(".brand").lastChild.textContent = "State Of That"; document.querySelector(".brand").href = "fix.html";
+    const by = document.createElement("span"); by.textContent = "State Of That is made by I Make Those Pages"; document.querySelector(".foot").prepend(by);
+  }
+
   function render(o) {
+    if (String(o.description).startsWith("From State Of That.")) dress();
     $("loading").hidden = true; $("view").hidden = false;
     document.title = `Order ${o.ref} | I Make Those Pages`;
     $("ref").textContent = o.ref;

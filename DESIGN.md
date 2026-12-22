@@ -95,5 +95,8 @@ A violet page with a folded corner and a sun rising from its bottom corner.
 - App icons and `og-image.png`: the mark on `--stone`.
 - Never recolour it beyond `--sun` and `--ink`, never add a gradient or glow, never stretch it.
 
+## State Of That
+The website inspector (`stateofthat/`) has its own yellow look on purpose. `fix.html` is where its "Get a quote" goes, in the same look, so nobody lands on the violet startup page. Orders from there start with "From State Of That.", and `js/order.js` uses that to load `css/order-sot.css` on the order page. Don't bring the yellow into the rest of this site.
+
 ## Orders
 The order form on the home page, the buyer's `order.html` and the owner's `admin.html` share `.panel`, buttons and inputs from `styles.css`, plus `orders.css`. Messages: the sender's own bubbles sit right in faint violet, the other side's sit left on `--field`. New messages pop in with `RB.popIn` from `js/react-bits.js`, which also holds `RB.markdown` for rendering order descriptions safely (escapes all HTML, links only http(s) and mailto). Payment and setup details are in `ORDERS.md`.

@@ -1,0 +1,24 @@
+/* Order page look for people who came from State Of That (js/order.js switches it on). */
+@font-face{font-family:"Bowlby One";src:url(../stateofthat/fonts/bowlby.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cabin;src:url(../stateofthat/fonts/cabin-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cabin;src:url(../stateofthat/fonts/cabin-700.woff2) format("woff2");font-weight:600 800;font-display:swap}
+.sot{--sun:#17130E;--gold:#17130E;--ink:#17130E;--muted:#5A5348;--line:#CFC5B2;--display:"Bowlby One","Arial Black",sans-serif;--body:Cabin,"Gill Sans",system-ui,sans-serif;--r:0px;--card-r:0px;--btn-r:0px;font-size:18px}
+.sot .legal-top{background:#FFD21A;border-bottom:0;padding-bottom:20px;position:relative}
+.sot .legal-top::after{content:"";position:absolute;inset:auto 0 0;height:20px;background:repeating-linear-gradient(-45deg,#17130E 0 18px,#FFD21A 18px 36px)}
+.sot .brand{font-weight:400;text-transform:uppercase}.sot .brand img,.sot .foot img{display:none}
+.sot :is(h1,h2){font-weight:400;letter-spacing:-.01em;text-transform:uppercase;line-height:1.05}
+.sot .order-head h1{font-size:clamp(1.7rem,4vw,2.7rem)}.sot h2{font-size:clamp(1.15rem,2.2vw,1.5rem)}
+.sot .btn:hover{background:#D9261C;color:#fff}
+.sot .panel{border-top-width:4px}
+.sot .order #quoteBox{background:#FFD21A;color:#17130E;clip-path:none;border:4px solid #17130E}
+.sot .order #quoteBox::before{content:none}
+.sot #quoteBox :is(.muted,.fine,.split-pay li,.split-pay li strong,a){color:#17130E}
+.sot #quoteBox :is(.split-pay,.split-pay li){border-color:#17130E55}
+.sot #quoteBox .split-pay li.paid strong{color:#125A2B}
+.sot #quoteBox .btn{background:#17130E;color:#FFD21A}.sot #quoteBox .err{color:#9E1008}
+.sot #quoteBox .price{font-weight:400}
+.sot #quoteBox :focus-visible{outline-color:#17130E}
+.sot .msg.mine .bubble{background:#FFF3C2;border-color:#D9B200}
+.sot .msg .bubble{border-radius:0}
+.sot :is(input,textarea):focus{box-shadow:0 0 0 3px #FFD21A}
+.sot .save-link{margin-bottom:36px}.sot .copy-row{margin-top:14px}

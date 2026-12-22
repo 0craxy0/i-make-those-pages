@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get it fixed</title>
+<meta name="description" content="Failed your website inspection? Send me the address and I'll give you a fixed price to sort it. Most come to between £100 and £300.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD21A">
+<link rel="icon" href="/stateofthat/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stateofthat/style.css">
+<link rel="stylesheet" href="/css/fix.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <span class="mark">State Of That</span>
+  <nav aria-label="Main"><a href="#next">What happens next</a></nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="band hero fixhero">
+  <div class="pitch">
+    <h1>Right, let's sort it out.</h1>
+    <p id="lead">Send me your website and I'll tell you what it costs to fix. Most come to between £100 and £300, and the price is fixed before you pay anything.</p>
+    <form id="fixForm" class="fixform" novalidate>
+      <div><label for="startup">Your website</label><input id="startup" name="startup" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="120" placeholder="yourbusiness.co.uk" aria-describedby="e-startup"><p class="err" id="e-startup" hidden></p></div>
+      <div class="two">
+        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+        <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div>
+      </div>
+      <div><label for="more">Anything I should know? <span>(optional)</span></label><textarea id="more" name="more" maxlength="3000" rows="3" placeholder="What's bugging you about it, or what it needs to do."></textarea></div>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button id="send">Get my price</button>
+      <p class="err" id="formErr" role="alert" hidden></p>
+      <p class="note">Sending is free. See the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.</p>
+    </form>
+  </div>
+
+  <svg class="shop" viewBox="0 0 600 560" role="img" aria-label="The same shop, repaired: lights on, new awning, open sign on the door">
+    <path d="M530 516 600 560H110L40 516Z" fill="#C99C00"/>
+    <path d="M530 40 556 62V516H530Z" fill="#8B8172"/>
+    <rect x="40" y="96" width="490" height="420" fill="#FBF6EA"/><path d="M40 96H530V124H40Z" fill="#E4DAC6"/>
+    <path d="M28 52a16 16 0 0 1 16-16H526a16 16 0 0 1 16 16V104H28Z" fill="#17130E"/>
+    <circle cx="58" cy="70" r="9" fill="#D9261C"/><circle cx="84" cy="70" r="9" fill="#FFD21A"/><circle cx="110" cy="70" r="9" fill="#2E9E53"/>
+    <rect x="140" y="47" width="374" height="46" rx="6" fill="#fff"/><text id="sign" x="158" y="77" font-size="20" fill="#17130E">yourbusiness.co.uk</text>
+    <rect x="76" y="176" width="236" height="210" fill="#17130E"/><rect x="92" y="192" width="204" height="178" fill="#FFE79A"/><path d="M92 192h80l-54 178H92z" fill="#FFF3C9"/>
+    <g fill="#17130E"><path d="M192 192v26M262 192v26" stroke="#17130E" stroke-width="4"/><path d="M174 240a18 22 0 0 1 36 0zM244 240a18 22 0 0 1 36 0z"/></g>
+    <g><rect x="104" y="318" width="180" height="10" fill="#8A5A24"/><rect x="118" y="282" width="26" height="36" fill="#D9261C"/><rect x="152" y="294" width="34" height="24" fill="#2F6B5E"/><circle cx="212" cy="304" r="14" fill="#fff"/><rect x="238" y="276" width="22" height="42" fill="#17130E"/><rect x="104" y="328" width="180" height="42" fill="#A8712F"/></g>
+    <path d="M76 386h236v16H76z" fill="#E4DAC6"/>
+    <g><path d="M64 150H324L340 206H48Z" fill="#fff"/><path d="M64 150h37l-13 56H48zM138 150h37l-4 56h-42zM212 150h38l4 56h-42zM287 150h37l16 56h-42z" fill="#D9261C"/><path d="M48 206h40a20 14 0 0 1-40 0zM129 206h42a21 14 0 0 1-42 0zM212 206h42a21 14 0 0 1-42 0zM298 206h42a21 14 0 0 1-42 0z" fill="#D9261C"/><path d="M88 206h41a20 14 0 0 1-41 0zM171 206h41a20 14 0 0 1-41 0zM254 206h44a22 14 0 0 1-44 0z" fill="#fff"/></g>
+    <rect x="352" y="176" width="136" height="340" fill="#17130E"/><rect x="364" y="188" width="112" height="328" fill="#2F6B5E"/><path d="M364 188h112v10H374v318h-10z" fill="#4A8D7E"/><rect x="386" y="212" width="68" height="130" fill="#FFE79A"/><circle cx="462" cy="388" r="7" fill="#FFD21A"/>
+    <path d="M396 262l24-22 24 22" fill="none" stroke="#17130E" stroke-width="3"/><rect x="382" y="262" width="76" height="38" fill="#1F7A3D"/><text x="420" y="288" text-anchor="middle" font-size="19" fill="#fff">OPEN</text>
+    <g><path d="M322 516h-34l-6-40h46z" fill="#B4472F"/><g fill="#3F8B34"><circle cx="290" cy="458" r="16"/><circle cx="318" cy="456" r="17"/><circle cx="304" cy="440" r="18"/></g><g fill="#fff"><circle cx="296" cy="444" r="4"/><circle cx="316" cy="452" r="4"/><circle cx="288" cy="462" r="4"/></g></g>
+    <g transform="translate(424 2)"><path d="M0 20q14-14 34-6l26 14-30 8q-22 4-30-16z" fill="#6D7680"/><path d="M18 16q14-2 26 8l-20 6z" fill="#4C545C"/><circle cx="4" cy="12" r="10" fill="#56606A"/><circle cx="1" cy="10" r="2.5" fill="#FFD21A"/><path d="M-6 12l-9 4 9 2z" fill="#17130E"/><path d="M22 34v4M30 34v4" stroke="#D9261C" stroke-width="3"/></g>
+  </svg>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="band marks" id="next">
+  <h2>What happens next</h2>
+  <ul class="three">
+    <li><h3>You get a price</h3><p>I look at your site and put a fixed price on your own private page. If you don't like it, walk away. It costs nothing.</p></li>
+    <li><h3>You see it first</h3><p>Pay half and I build it. You get a link to look at, and you tell me what to change.</p></li>
+    <li><h3>It's yours</h3><p>Pay the other half when you're happy, and I hand over the whole thing. Hosting and your web address cost extra if you want me to look after them.</p></li>
+  </ul>
+</section>
+<section class="band fix">
+  <div><h2>Want to see one?</h2><p>This barber is made up, but the page is real and I built it. Yours would be about your business, with your own prices and photos.</p></div>
+  <a class="btn" href="/work/fade-street/">See the barber</a>
+</section>
+</main>
+
+<footer class="band foot"><p>State Of That is made by I Make Those Pages. It's the same person fixing your site.</p><p><a href="/terms.html">Terms</a> &nbsp; <a href="/privacy.html">Privacy</a></p></footer>
+<script src="/js/fix.js"></script>
+</body>
+</html>
