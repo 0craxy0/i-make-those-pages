@@ -2,7 +2,7 @@
 (() => {
   const API = "https://wydreptloanesxblcdra.supabase.co/functions/v1";
   const PROJECT = "wydreptloanesxblcdra";
-  const SITE = "https://i-make-those-pages.netlify.app";
+  const SITE = "https://i-make-those-pages.tinkerdevs.workers.dev";
   const $ = id => document.getElementById(id);
   const gbp = p => "£" + (p / 100).toFixed(2).replace(/\.00$/, "");
   const when = s => new Date(s).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });

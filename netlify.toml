@@ -1,0 +1,10 @@
+# The site lives on Cloudflare now. Netlify only sends old links to the new address.
+[build]
+  # Skip the build unless this file changed since the last one, so pushes don't use up credits.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml"
+
+[[redirects]]
+  from = "/*"
+  to = "https://i-make-those-pages.tinkerdevs.workers.dev/:splat"
+  status = 301
+  force = true

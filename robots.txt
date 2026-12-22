@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://i-make-those-pages.netlify.app/sitemap.xml
+Sitemap: https://i-make-those-pages.tinkerdevs.workers.dev/sitemap.xml

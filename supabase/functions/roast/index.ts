@@ -43,7 +43,7 @@ async function getPage(start: URL): Promise<{ html: string; url: URL }> {
     await assertPublic(url.hostname);
     const res = await fetch(url, {
       redirect: "manual", signal,
-      headers: { "User-Agent": "StateOfThat/1.0 (+https://i-make-those-pages.netlify.app)", Accept: "text/html", "Accept-Language": "en-GB,en" },
+      headers: { "User-Agent": "StateOfThat/1.0 (+https://i-make-those-pages.tinkerdevs.workers.dev)", Accept: "text/html", "Accept-Language": "en-GB,en" },
     });
     const next = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && next) {

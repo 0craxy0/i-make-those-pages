@@ -1,8 +1,10 @@
 // Shared helpers for the order functions.
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-export const SITE = Deno.env.get("SITE_URL") ?? "https://i-make-those-pages.netlify.app";
-const ORIGINS = new Set([SITE, "https://stateofthat.com", "https://www.stateofthat.com", "https://stateofthat.netlify.app", "http://localhost:8766"]);
+export const SITE = Deno.env.get("SITE_URL") ?? "https://i-make-those-pages.tinkerdevs.workers.dev";
+// The old Netlify address still works until it redirects here. Remove it once the redirect is live.
+const OLD_SITE = "https://i-make-those-pages.netlify.app";
+const ORIGINS = new Set([SITE, OLD_SITE, "https://stateofthat.com", "https://www.stateofthat.com", "https://stateofthat.netlify.app", "http://localhost:8766"]);
 
 export function cors(req: Request): Record<string, string> {
   const origin = req.headers.get("origin") ?? "";

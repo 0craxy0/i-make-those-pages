@@ -7,7 +7,7 @@
     const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, lang }) });
     return res.json().catch(() => ({}));
   });
-  const FIX = window.previewFix || "https://i-make-those-pages.netlify.app/fix";
+  const FIX = window.previewFix || "https://i-make-those-pages.tinkerdevs.workers.dev/fix";
   const $ = id => document.getElementById(id);
   // Everything from the server came from a stranger's site or an AI, so it only ever goes in as text.
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
