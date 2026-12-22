@@ -106,11 +106,12 @@ summary{font-weight:700;padding:14px 0;cursor:pointer}
   dl,.marks ul{grid-template-columns:1fr 1fr}
   dl div:nth-child(3){border-left:0;padding-left:0}dl div:nth-child(n+3){border-top:2px solid var(--k)}
   .notice{box-shadow:7px 7px 0 #A79E8C;border-width:4px}
-  .stamp{top:clamp(104px,27vw,160px);bottom:auto}
+  .stamp{top:52px;bottom:auto}
   .says{padding-bottom:0}
 }
 @media(max-width:480px){
   .top nav a:first-child{display:none}
+  .stamp{top:112px;font-size:1.15rem;border-width:4px;padding:6px 11px 7px}
   .ask{flex-direction:column}#go{padding:16px}
   .marks ul{grid-template-columns:1fr;gap:24px}
   .bars{grid-template-columns:1fr}
