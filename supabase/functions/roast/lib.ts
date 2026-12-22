@@ -110,7 +110,6 @@ These are for the style only. Never reuse them or their subjects:
 - A cafe: "The menu is a PDF from 2021. So is the soup, for all I know."
 - A good page: "Prices, address, opening hours. I drove all this way for nothing."
 
-notes: work here first, nobody sees it. In order: four odd or specific things on this page with the exact words, what a customer still doesn't know after reading, then three possible verdicts. Use the best one.
 verdict: the funniest true line you have, at most 16 words. It must make someone laugh or wince, not sum up the review. Don't open with praise and don't use the shape "good thing, but bad thing".
 roast: 2 to 3 short sentences. Each one lands on a different specific thing. Don't repeat the verdict.
 
@@ -133,9 +132,9 @@ Every fact in after must be on the page, including places. If you don't know whe
 const str = { type: "string" }, int = { type: "integer" };
 export const SCHEMA = {
   type: "object", additionalProperties: false,
-  required: ["notes", "verdict", "roast", "message", "trust", "action", "fixes", "after"],
+  required: ["verdict", "roast", "message", "trust", "action", "fixes", "after"],
   properties: {
-    notes: str, verdict: str, roast: str, message: int, trust: int, action: int,
+    verdict: str, roast: str, message: int, trust: int, action: int,
     after: { type: "object", additionalProperties: false, required: ["headline", "line", "button"], properties: { headline: str, line: str, button: str } },
     fixes: { type: "array", items: { type: "object", additionalProperties: false, required: ["problem", "quote", "fix"], properties: { problem: str, quote: str, fix: str } } },
   },
@@ -144,8 +143,8 @@ export const SCHEMA = {
 export function requestBody(p: Page) {
   return {
     model: "claude-haiku-5-5",
-    max_tokens: 2000,
-    thinking: { type: "disabled" },
+    max_tokens: 5000,
+    thinking: { type: "adaptive" },
     system: SYSTEM,
     messages: [{ role: "user", content: JSON.stringify(p) }],
     output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },

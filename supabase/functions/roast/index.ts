@@ -102,6 +102,10 @@ Deno.serve(async (req) => {
     if (!res.ok) throw new Error(`anthropic ${res.status}: ${(await res.text()).slice(0, 300)}`);
     const msg = await res.json();
     console.log("tokens", JSON.stringify({ in: msg.usage?.input_tokens, out: msg.usage?.output_tokens }));
+    if (msg.stop_reason === "refusal") {
+      console.error("refused", JSON.stringify(msg.stop_details));
+      throw new RoastError("The inspector won't touch that one. Try a different page.");
+    }
     if (msg.stop_reason !== "end_turn") throw new Error(`stopped: ${msg.stop_reason}`);
     const text = msg.content.filter((c: { type: string }) => c.type === "text").map((c: { text: string }) => c.text).join("");
     const result = { site: got.url.hostname.replace(/^www\./, ""), ...finish(text, page) };
