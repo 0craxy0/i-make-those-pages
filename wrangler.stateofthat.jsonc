@@ -4,6 +4,6 @@
   "name": "stateofthat",
   "compatibility_date": "2026-12-17",
   "workers_dev": true,
-  "preview_urls": false,
+  "preview_urls": true,
   "assets": { "directory": "./dist-stateofthat" }
 }
