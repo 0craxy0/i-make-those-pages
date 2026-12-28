@@ -22,6 +22,8 @@ The voice stays blunt and friendly ("Your startup needs a page. I make those.").
 - "This page, measured" figures must be true. Re-measure after any change (see Weight).
 - No em dashes in copy, no "not X, it's Y" lines. Sentence case.
 
+- **Touch.** On phones and iPads (`pointer:coarse`, at any width) the small buttons, demo tabs, colour swatches and footer links get bigger tap targets, about 44px tall. Inputs stay at 16px or more, or iOS zooms the page on focus.
+
 ## Colour (light)
 Token names are left over from the dark theme; the values are what count.
 | Token | Value | Role |
