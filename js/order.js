@@ -30,7 +30,7 @@
 
   function render(o) {
     if (String(o.description).startsWith("From State Of That.")) dress();
-    $("loading").hidden = true; $("view").hidden = false;
+    $("loading").hidden = true; $("failed").hidden = true; $("view").hidden = false;
     document.title = `Order ${o.ref} | I Make Those Pages`;
     $("ref").textContent = o.ref;
     $("placed").textContent = "placed " + date(o.created_at);
@@ -120,10 +120,11 @@
       render(data);
       return data;
     } catch {
-      if ($("view").hidden) fail("Couldn't reach the server. Check your connection and refresh.");
+      fail("Couldn't reach the server. Check your connection and refresh.");
     }
   }
-  function fail(msg) { $("loading").hidden = true; $("failed").hidden = false; $("failedMsg").textContent = msg; }
+  // Only for the first load. If a later refresh fails, the order already on screen stays as it is.
+  function fail(msg) { if (!$("view").hidden) return; $("loading").hidden = true; $("failed").hidden = false; $("failedMsg").textContent = msg; }
 
   // ---- Messages: the buyer and me, on this order ----
   const thread = $("thread"), box = $("msgBox"), sendBtn = $("msgSend"), msgErr = $("msgErr");
