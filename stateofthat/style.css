@@ -41,6 +41,7 @@ button,.btn{border:0;border-radius:0;background:var(--k);color:var(--y);font:400
 button:disabled{cursor:progress;background:var(--grey);color:var(--w)}
 .err{margin-top:12px;background:var(--r);color:var(--w);font-weight:650;padding:10px 14px}
 .note{margin-top:12px;font-size:.95rem;max-width:46ch}
+.offer{margin-top:18px;border-top:2px solid var(--k);font-weight:700}.offer a{display:block;padding:12px 0}
 .shop{width:100%;height:auto;display:block}
 .shop text{font-family:var(--d)}
 .tape{height:34px;background:repeating-linear-gradient(-45deg,var(--k) 0 28px,var(--y) 28px 56px);border-block:4px solid var(--k)}
@@ -109,6 +110,8 @@ figure{margin:0}figcaption{font-weight:700;margin-bottom:8px}
 .done{background:var(--y)}.done #nHead{font:400 clamp(1.35rem,2.9vw,2rem)/1.1 var(--d);letter-spacing:-.01em;text-wrap:balance}
 .done #nLine{margin:10px 0 18px;font-size:1.1rem}.done span{display:inline-block;background:var(--k);color:var(--w);font-weight:700;padding:10px 18px}
 .copy{margin-top:18px;background:none;color:var(--k);font:700 1rem Cabin,"Cabin stand-in","Gill Sans",sans-serif;text-transform:none;border:2px solid var(--k);padding:11px 18px;white-space:normal}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.acts .copy{margin:0}
+.acts .btn{display:inline-block;text-align:center}@media(hover:hover){.acts .btn:hover{background:var(--r);color:var(--w)}}
 #fixes{list-style:none;padding:0;margin-top:20px}
 #fixes li{display:grid;grid-template-columns:1fr 1.35fr;gap:8px 40px;padding:22px 0;border-top:2px solid var(--k)}
 #fixes h4{font-size:1.25rem;line-height:1.25;font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -143,8 +146,16 @@ summary{font-weight:700;padding:14px 0;cursor:pointer}
   .stamp{top:52px;bottom:auto}
   .says{padding-bottom:0}
 }
+/* iPad held upright: the form column is too narrow for a side-by-side button, and four marks get squashed */
+@media(min-width:761px) and (max-width:1000px){
+  .ask{flex-direction:column}#go{padding:16px}
+  .marks ul:not(.three){grid-template-columns:1fr 1fr}
+}
 @media(max-width:480px){
-  .top nav{display:none}
+  /* the links get their own line, so price and repairs are one tap away on a phone */
+  .top{flex-wrap:wrap}.top .mark{flex:1 1 0}
+  .top nav{order:4;flex:1 0 100%;flex-wrap:wrap;gap:0 24px;border-top:2px solid var(--k)}
+  .acts>*{width:100%}
   .stamp{top:112px;font-size:1.15rem;border-width:4px;padding:6px 11px 7px}
   .ask{flex-direction:column}#go{padding:16px}
   .marks ul{grid-template-columns:1fr;gap:24px}

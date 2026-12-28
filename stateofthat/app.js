@@ -95,7 +95,7 @@
     const q = new URLSearchParams();
     if (theirs && real) { q.set("site", real.site); q.set("score", real.score); }
     if (SOT.lang !== "en") q.set("lang", SOT.lang);
-    $("order").href = FIX + (q.size ? "?" + q : "");
+    document.querySelectorAll(".quote").forEach(a => { a.href = FIX + (q.size ? "?" + q : ""); });
   };
   SOT.onChange(() => link());
 
