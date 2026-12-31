@@ -61,7 +61,7 @@ All self-hosted in `assets/fonts/`.
 4. **Example pages**: three made-up orders. The screenshot is the card (bordered, rounded); name, one line and "New page, quoted £165" sit under it, no box. Static screenshots in `assets/work/`, so the home page doesn't load three whole sites. Re-shoot them if an example changes (1280×880 viewport, saved at 800×550 WebP).
 5. **How it works**: the "promise a site then vanish" line on the raised band. The three steps are tabs; each one switches an example order page (real step names and headlines from `js/order.js`) to that stage: quote, draft with a message, handover. On phones the unpicked steps collapse to one line. Then three promises under a plain rule, ones that aren't said anywhere else (no surprise fees, no logins, open work). "The deal" used to be its own section; it repeated the steps, so it was folded in.
 6. **Questions**: five answers in plain `<details>`, all from facts in the terms and order flow: price, what to send, draft changes, editing it yourself, hosting. Don't add an answer the site can't back up (no turnaround time until there's a real one).
-7. **Contact**: pitch and email on the left (sticky on desktop), plain order form on a raised panel on the right. "Tell me about it" is a plain textarea.
+7. **Contact**: pitch and email on the left (sticky on desktop), plain order form on a raised panel on the right. "Tell me about it" is a plain textarea. A name typed in the hero demo fills "Startup name or website", never over what someone typed there and never with the default "Fernway".
 8. **Footer**: the huge "I make those." sign-off.
 
 ## Weight

@@ -68,6 +68,17 @@ if (frame) {
   $("dLine").addEventListener("input", onType);
 }
 
+// Carry a name typed in the demo into the order form, never over something typed there
+const dName = $("dName"), startup = $("contactForm")?.elements.startup;
+if (dName && startup) {
+  let filled = "";
+  dName.addEventListener("input", () => {
+    if (startup.value && startup.value !== filled) return;
+    const name = dName.value.trim();
+    startup.value = filled = name === dName.defaultValue ? "" : name;
+  });
+}
+
 const API = "https://wydreptloanesxblcdra.supabase.co/functions/v1";
 
 const form = $("contactForm");
