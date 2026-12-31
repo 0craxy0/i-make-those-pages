@@ -101,6 +101,14 @@
 
   // The shop sign copies whatever address you type
   const host = s => s.trim().replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/[/?#].*$/, "").toLowerCase();
+  // Could this be a web address at all? The basics of cleanUrl in the roast function, which still has the final say. Never be stricter than it is.
+  const looksRight = s => {
+    s = s.trim();
+    try {
+      const u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s) ? s : "https://" + s), h = u.hostname.replace(/\.$/, "");
+      return /^https?:$/.test(u.protocol) && !u.username && !u.password && !u.port && h.includes(".") && !/^[\d.]+$|%/.test(h);
+    } catch { return false; }
+  };
   const sign = () => {
     const v = host(input.value);
     $("sign").textContent = !v ? "dodgysite.co.uk" : v.length > 26 ? v.slice(0, 25) + "…" : v;
@@ -125,6 +133,7 @@
     if (go.disabled) return;
     clear();
     if (!input.value.trim()) { fail("e_empty", "Give me a website first."); input.focus(); return; }
+    if (!looksRight(input.value)) { fail("e_bad_url", "That doesn't look like a website address. Try something like example.co.uk"); input.focus(); return; }
     go.disabled = true; put(go, "going", "Inspecting…"); $("status").textContent = t("w0", waiting[0]);
     const note = $("note"), was = note.dataset.en ?? "Free, no sign-up. It reads your words, not your photos, so those are safe for now.";
     let i = 0; put(note, "w0", waiting[0]);
